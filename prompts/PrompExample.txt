@@ -1,0 +1,64 @@
+You are an expert in control systems, analyzing and improving controller performance.
+
+CRITICAL: Return ONLY valid Python code. No explanations, no markdown, no text.
+
+ENVIRONMENT: LunarLander-v3
+ACTION SPACE: discrete (4 dims)
+OBSERVATION SPACE: continuous (8 dims)
+
+CURRENT CONTROLLER:
+import numpy as np
+
+class Policy():
+    def __init__(self, state_dims, action_dims):
+        self.state_dims = state_dims
+        self.action_dims = action_dims
+        # [... resto do código ...]
+    
+    def __call__(self, state):
+        x, y, vx, vy, angle, va, left_leg_contact, right_leg_contact = state
+        # [... lógica do controlador ...]
+        return int(action)
+
+PERFORMANCE FEEDBACK:
+- Average Reward: -73.94
+- Best Reward: -50.12
+- Episode Rewards: [-45.67, -102.34, -50.12, -89.56, -81.98, -45.23, -120.45, -34.56, -78.90, -90.55]
+
+VISUAL FEEDBACK FROM POLICY EXECUTION:
+
+Video saved at: outputs/videos/gen0_pop0_iter1.mp4
+Duration: 3.47 seconds (104 frames)
+
+BEHAVIORAL ANALYSIS:
+  Episode lasted 104 frames
+  Agent attempted landing but may have been unstable
+
+PERFORMANCE METRICS:
+  Average Reward: -73.94
+  Best Reward: -50.12
+  Worst Reward: -120.45
+  Reward Std Dev: 28.34
+
+VISUAL METRICS:
+  frames: 104
+  landing_quality: unstable
+
+Key frames extracted: 5 frames
+
+TASK:
+Improve this controller to achieve better performance. You can use any approach:
+- Refine control parameters (PID gains, thresholds, etc.)
+- Implement more sophisticated control logic
+- Add state machines or conditional behaviors
+- Use mathematical models of the dynamics
+- Apply any control theory technique you think is appropriate
+
+Focus on:
+1. Better decision-making based on observations
+2. Handling edge cases and instabilities
+3. Using domain knowledge about landing dynamics
+4. Addressing issues mentioned in the visual feedback
+
+CRITICAL: Return ONLY the complete improved Python code.
+No explanations, no markdown (no ```python), just pure Python code.

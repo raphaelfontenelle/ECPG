@@ -1,0 +1,59 @@
+# ============================================================
+# .gitignore - ECPG (Evolutionary Code Policy Generation)
+# ============================================================
+
+# --- Secrets: never commit ---
+.env
+sensitive_paths.txt
+
+# --- Experiment outputs (too large for the repo) ---
+outputs/
+langprop_outputs/
+ppo_baselines/
+trajectory_data/
+trajectory_plots/
+new_envs_studies/
+ablation_studies/
+ablation_studies*/
+experiments_final/
+benchmark_results/
+backup_corrupted/
+
+# --- Logs ---
+logs/
+slurm_logs/
+*.log
+*.err
+*.out
+nohup.out
+
+# --- Archives and models ---
+*.tar.gz
+*.zip
+*.pkl
+
+# --- Videos ---
+*.mp4
+videos/
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+*.egg-info/
+
+# --- Local backups ---
+*.backup
+*.backup_no_rl
+
+# --- IDE / OS ---
+.vscode/
+.vscode-server/
+.DS_Store
+
+# --- Dynamically generated SLURM jobs ---
+slurm_jobs_langprop/
+
+# --- Thesis (versioned in its own repository) ---
+latex/
