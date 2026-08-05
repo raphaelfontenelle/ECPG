@@ -22,6 +22,22 @@ mutation, and up to *N* per-individual refinement iterations, while
 the default is a fully local Ollama setup, with optional cloud providers
 (Anthropic, OpenAI, Gemini) selectable via CLI or the interactive menu.
 
+## Demonstrations
+
+Best policies discovered by ECPG (median of 21 deterministic episodes):
+
+### Pendulum-v1 (best median: -122.61)
+https://github.com/user-attachments/assets/fef8d610-8304-47bd-9333-62c6a2b6a96e
+
+### Reacher-v5 (best median: -5.43)
+https://github.com/user-attachments/assets/f38d4647-3677-4588-a346-57740f4cd01a
+
+### Swimmer-v5 (best median: 356.70)
+https://github.com/user-attachments/assets/96495990-4da7-423d-a206-7fb7a0ade89f
+
+### HalfCheetah-v5 (best median: 2855.76)
+https://github.com/user-attachments/assets/2c239ab6-adfb-452f-abaa-40f634ca818c
+
 ## Installation
 
 Requires Python 3.11+, [Ollama](https://ollama.com), and (for Box2D
