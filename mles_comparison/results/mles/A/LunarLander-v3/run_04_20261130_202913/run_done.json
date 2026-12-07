@@ -1,0 +1,9 @@
+{
+ "status": "completed",
+ "samples_registered": 720,
+ "elapsed_seconds": 5882.7,
+ "llm_calls": 748,
+ "llm_failures": 0,
+ "llm_refusals": 0,
+ "finished": "20261130_220715"
+}

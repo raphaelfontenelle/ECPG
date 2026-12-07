@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+logs/
+.DS_Store
+
+# The repository ignores archives and job outputs. The files of this kind in
+# this folder are results and must stay under version control.
+!*.tar.gz
+!*.out
