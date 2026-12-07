@@ -13,7 +13,9 @@ Writes  stats/noop_step.md
 The newest file of each kind is used. Conventions as in build_tables.py: score of a program on a block =
 median of its 21 returns; success = 200 or more; Mann-Whitney U two-sided between groups; Holm over the
 four planned tests; Fisher exact test on the runs at the success level; Cohen's d with the pooled standard
-deviation; Wilcoxon signed-rank (scipy's default method) for paired scores. Needs numpy and scipy.
+deviation; Wilcoxon signed-rank for paired scores, by wilcoxon_p of build_tables.py (zero differences
+dropped; exact for the groups of 10 runs; normal approximation for the 30 ECPG runs, which have zero
+differences, and for the sample of section 6). Needs numpy and scipy.
 """
 
 from __future__ import annotations
@@ -26,7 +28,7 @@ import numpy as np
 from scipy import stats
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_tables import cohen_d, holm, load  # noqa: E402
+from build_tables import cohen_d, holm, load, wilcoxon_p  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 CHECKS = ROOT / "checks"
@@ -62,8 +64,7 @@ def fisher(a, b) -> float:
 
 
 def paired(a, b) -> float:
-    a, b = np.asarray(a, float), np.asarray(b, float)
-    return float("nan") if np.all(a == b) else float(stats.wilcoxon(a, b).pvalue)
+    return wilcoxon_p(a, b)
 
 
 def p4(p: float) -> str:

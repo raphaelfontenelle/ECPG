@@ -5,6 +5,8 @@ Reads   results/                           through build_tables.load(), plus the
         checks/ecpg_published_cost_*.json  prompt files (LLM calls) of the published ECPG runs
         checks/pendulum_starts_*.json      the stored Pendulum-v1 returns by initial angle
                                            (evaluator_checks/pendulum_starts.py)
+        checks/seeding_check_*.json        the ECPG policies under the seeding rule and the action rule of the
+                                           MLES-side evaluators (evaluator_checks/seeding_check.py)
 Writes  stats/text_numbers.md
 
   python3 stats/build_text_numbers.py
@@ -23,7 +25,7 @@ import numpy as np
 from scipy import stats
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_tables import CONDITIONS, ENVS, RESULTS, SUCCESS, load  # noqa: E402
+from build_tables import CONDITIONS, ENVS, RESULTS, SUCCESS, holm, load, wilcoxon_p  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 CHECKS = ROOT / "checks"
@@ -48,9 +50,11 @@ def main() -> None:
     mles, ecpg, cost, caps, files = load()
     name_cost, published = newest("ecpg_published_cost_*.json")
     name_starts, starts = newest("pendulum_starts_*.json")
+    name_seeding, seeding = newest("seeding_check_*.json")
     out = ["# ECPG and MLES: numbers of the running text", "",
            f"Built by `stats/build_text_numbers.py` from `results/` (`{files['matched']}`, `{files['full']}`, `{files['ecpg']}`, "
-           f"`mles_runs.csv` and the evaluation records of each run), `checks/{name_cost}` and `checks/{name_starts}`.", ""]
+           f"`mles_runs.csv` and the evaluation records of each run), `checks/{name_cost}`, `checks/{name_starts}` and "
+           f"`checks/{name_seeding}`.", ""]
     say = out.append
 
     # ------------------------------------------------------------------ 1. budget
@@ -134,7 +138,7 @@ def main() -> None:
         groups += [(name, [(r["best"], r["held"]) for r in mles[("matched", cond, env)]]) for cond, name in CONDITIONS.items()]
         for name, pairs in groups:
             a, b = [x for x, _ in pairs], [y for _, y in pairs]
-            p = float(stats.wilcoxon(a, b).pvalue)
+            p = wilcoxon_p(a, b)
             won = [(x, y) for x, y in pairs if ok(x)]
             say(f"| {name} | {env} | {mean(a):.2f} | {mean(b):.2f} | {mean(a) - mean(b):.2f} | {p:.2g} | {len(won)} of {len(pairs)} | "
                 f"{sum(bool(ok(y)) for _, y in won)} |")
@@ -169,6 +173,103 @@ def main() -> None:
     say(f"Above the threshold, the three groups together at the matched budget: {totals['evaluation_above_threshold'][0]} of "
         f"{totals['evaluation_above_threshold'][1]} episodes on the evaluation seeds and {totals['heldout_above_threshold'][0]} of "
         f"{totals['heldout_above_threshold'][1]} on the held-out seeds. The ECPG policies are the same at both budgets. These shares are descriptive.")
+    say("")
+    # ------------------------------------------------------------------ 5. seeding rule and action rule
+    v = seeding["versions"]
+    say("## 5. The ECPG policies under the seeding rule and the action rule of the MLES-side evaluators")
+    say("")
+    say(f"Source: `checks/{name_seeding}`, made by `evaluator_checks/seeding_check.py` (python {v['python']}, gymnasium {v['gymnasium']}, "
+        f"numpy {v['numpy']}, Box2D {v['Box2D']}).")
+    say("")
+    say("Besides the no-op step, the evaluators of the two sides differ in two rules. The MLES-side evaluators seed numpy's and Python's "
+        "generators with the episode seed before every episode; the ECPG executor seeds nothing during a block (the comparison seeded the "
+        "generators with 42 once, before the policy was built). The MLES-side LunarLander-v3 evaluator fails a program that returns an action "
+        "outside 0 to 3, and the Pendulum-v1 one fails on a torque that is not finite; the ECPG executor clips the action (a torque beyond "
+        "-2 to 2 is clipped on both sides). None of the best MLES programs draws random numbers or returned an invalid action "
+        "(`stats/noop_step.md`), so the two rules cannot change an MLES score. Below, the best policy of each of the 30 published ECPG prop "
+        "runs per environment, on both seed blocks: \"as compared\" is the loop of the comparison, \"seeded before every episode\" the same loop "
+        "with the MLES-side seeding.")
+    say("")
+    say("| Environment | Policies | Mention `random` | A return changes with the seeding | Returned an action that fails on the MLES side | "
+        "Returned a torque beyond -2 to 2 (clipped on both sides) |")
+    say("|---|--:|--:|--:|--:|--:|")
+    median = lambda values: float(np.median(values))  # noqa: E731
+    blocks_of = ("evaluation", "heldout")
+    block_name = {"evaluation": "evaluation (42 to 62)", "heldout": "held-out (100 to 120)"}
+    moved_runs = {}
+    for env in ENVS:
+        group = sorted((q for q in seeding["policies"] if q["environment"] == env), key=lambda q: q["run"])
+        assert len(group) == 30, env
+        moved = [q for q in group if any(q[b]["as_compared"]["returns"] != q[b]["per_episode"]["returns"] for b in blocks_of)]
+        by_seed = [q for q in group if q["mentions_random"] and any(
+            returns != q[b]["as_compared"]["returns"] for b in blocks_of for returns in q[b]["other_seeds"].values())]
+        assert {q["run"] for q in moved} == {q["run"] for q in by_seed}, env
+        assert all(q["mentions_random"] for q in moved), env
+        moved_runs[env] = moved
+        outside = sum(any(q[b]["as_compared"]["outside_range"] for b in blocks_of) for q in group)
+        not_finite = sum(any(q[b]["as_compared"]["not_finite"] for b in blocks_of) for q in group)
+        fails, clipped = (outside, "not applicable") if env == "LunarLander-v3" else (not_finite, str(outside))
+        say(f"| {env} | {len(group)} | {sum(q['mentions_random'] for q in group)} | {len(moved)} | {fails} | {clipped} |")
+    say("")
+    say("The policies whose returns change with the seeding are the same ones whose returns change when the generators are seeded once with "
+        "0 to 9 in place of 42. In the other policies that mention `random`, the 21 returns of both blocks are the same under every seeding "
+        "tried: no draw reaches the action in these episodes.")
+    say("")
+    say("Scores of the ECPG group and tests against MLES at the matched budget (Mann-Whitney, two-sided; Holm over the four planned tests, "
+        "on the evaluation seeds):")
+    say("")
+    say("| Environment | Seeds | Seeding of the ECPG policies | ECPG mean | ECPG runs at the success level | A: p (Holm) | B: p (Holm) |")
+    say("|---|---|---|--:|--:|--:|--:|")
+    rows5, raw = [], {}
+    for mode, label in (("as_compared", "as compared"), ("per_episode", "before every episode")):
+        for env in ENVS:
+            ok, _ = SUCCESS[env]
+            group = sorted((q for q in seeding["policies"] if q["environment"] == env), key=lambda q: q["run"])
+            for b in blocks_of:
+                scores = [median(q[b][mode]["returns"]) for q in group]
+                cells = {}
+                for cond in CONDITIONS:
+                    other = [r["best"] if b == "evaluation" else r["held"] for r in mles[("matched", cond, env)]]
+                    cells[cond] = float(stats.mannwhitneyu(other, scores, alternative="two-sided").pvalue)
+                    if b == "evaluation":
+                        raw[(mode, cond, env)] = cells[cond]
+                rows5.append((env, b, mode, label, mean(scores), sum(bool(ok(x)) for x in scores), cells))
+    adjusted = {mode: holm({k[1:]: p for k, p in raw.items() if k[0] == mode}) for mode in ("as_compared", "per_episode")}
+    for env, b, mode, label, group_mean, won, cells in sorted(rows5, key=lambda r: (ENVS.index(r[0]), blocks_of.index(r[1]), r[2] != "as_compared")):
+        shown = [f"{cells[cond]:.4f}" + (f" ({adjusted[mode][(cond, env)]:.4f})" if b == "evaluation" else "") for cond in CONDITIONS]
+        say(f"| {env} | {block_name[b]} | {label} | {group_mean:.2f} | {won} of 30 | {shown[0]} | {shown[1]} |")
+    say("")
+    say("The policies whose returns change with the seeding, by score (median of the 21 returns; the last column is the range of the score "
+        "over the ten other seeds):")
+    say("")
+    say("| Environment | Run | Seeds | As compared | Seeded before every episode | Generators seeded once with 0 to 9 |")
+    say("|---|--:|---|--:|--:|--:|")
+    for env in ENVS:
+        for q in moved_runs[env]:
+            for b in blocks_of:
+                others = [median(returns) for returns in q[b]["other_seeds"].values()]
+                say(f"| {env} | {q['run']} | {block_name[b]} | {median(q[b]['as_compared']['returns']):.2f} | "
+                    f"{median(q[b]['per_episode']['returns']):.2f} | {min(others):.2f} to {max(others):.2f} |")
+    say("")
+    exact = seeding["stored_returns_must_be_equal_for"]
+    say(f"Check against the returns stored by the cluster. {' and '.join(exact)}: the returns as compared are equal to the stored ones "
+        f"(largest difference {seeding['largest_difference_from_stored'][exact[0]]:g}). Pendulum-v1: the machine of this check, with the same "
+        "library versions, reproduces the stored returns only approximately, in the last digits for most policies and by more for the "
+        "policies that never settle (the cause was not investigated):")
+    say("")
+    say("| Seeds | Policies whose 21 returns are within 0.00001 of the stored ones | Policies whose score is within 0.00001 | "
+        "Largest difference of a score | Group mean, stored | Group mean, as compared here |")
+    say("|---|--:|--:|--:|--:|--:|")
+    group = sorted((q for q in seeding["policies"] if q["environment"] == "Pendulum-v1"), key=lambda q: q["run"])
+    stored_mean = {"evaluation": mean([r["rerun"] for r in ecpg["Pendulum-v1"]]), "heldout": mean([r["held"] for r in ecpg["Pendulum-v1"]])}
+    for b in blocks_of:
+        say(f"| {block_name[b]} | {sum(q[b]['largest_difference_from_stored'] <= 1e-5 for q in group)} of 30 | "
+            f"{sum(q[b]['difference_of_the_median_from_stored'] <= 1e-5 for q in group)} of 30 | "
+            f"{max(q[b]['difference_of_the_median_from_stored'] for q in group):.2f} | {stored_mean[b]:.2f} | "
+            f"{mean([median(q[b]['as_compared']['returns']) for q in group]):.2f} |")
+    say("")
+    say("The two seeding rules are compared on returns computed in the same run of the script. What is not measured: what a search would "
+        "find under the rules of the other side; the numbers above are for the policies the runs produced.")
     say("")
     target = ROOT / "stats" / "text_numbers.md"
     target.write_text("\n".join(out) + "\n")
