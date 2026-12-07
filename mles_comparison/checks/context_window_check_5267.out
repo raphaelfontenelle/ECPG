@@ -1,0 +1,607 @@
+[2026-12-06 21:57:21] job 5267 on lvci-03, port 26267, CUDA_VISIBLE_DEVICES=0
+python 3.11.14
+cv2 4.12.0
+NVIDIA GeForce RTX 4090, 24564 MiB, 43 MiB
+[2026-12-06 21:57:23] model server ready at http://127.0.0.1:26267
+Reading the prompt folders of 780 published ECPG runs under /mnt/share/raphael/EUREKA/outputs ...
+Counting the largest code prompts with qwen3-coder:30b ...
+Sending the vision requests to qwen3-vl:8b ...
+====================================================================================================
+CONTEXT-WINDOW CHECK   20261206_215724   node lvci-03
+====================================================================================================
+
+1. THE CODE THAT RAN (/mnt/share/raphael/EUREKA)
+  config copy.py (modified 2025-12-19)
+         72: VIDEO_ANALYSIS_LLM_PROVIDER = 'ollama'
+         73: VIDEO_ANALYSIS_LLM_MODEL = 'qwen3-vl:32b'
+         74: CODE_GENERATION_LLM_PROVIDER = 'ollama'
+         75: CODE_GENERATION_LLM_MODEL = 'qwen3-vl:32b'
+        166: NUM_FRAMES_PER_VIDEO = 10  # Default: 20 frames conforme solicitado pelo orientador
+  config.py (modified 2025-12-19)
+         77: VIDEO_ANALYSIS_LLM_PROVIDER = 'ollama'
+         78: VIDEO_ANALYSIS_LLM_MODEL = 'qwen3-vl:8b'          # 8B para analise de video (leve, rapido)
+         79: CODE_GENERATION_LLM_PROVIDER = 'ollama'
+         80: CODE_GENERATION_LLM_MODEL = 'qwen3-coder:30b'     # 30B especializado em codigo (melhor qualidade)
+        123: NUM_FRAMES_PER_VIDEO = 10  # Default: 20 frames conforme solicitado pelo orientador
+  llava_video_manager.py (modified 2025-12-19)
+         68: indices = np.linspace(0, total_frames - 1, num_frames, dtype=int)
+         81: def analyze_video(
+        104: video_frames = self.read_video_pyav(video_path, num_frames=num_frames)
+        151: def analyze_video_behavior(
+        195: num_frames=8  # LLaVA works well with 8 frames
+  llm_factory.py (modified 2025-12-19)
+         82: def analyze_video(self, *args, **kwargs):
+  llm_manager.py (modified 2025-12-19)
+        106: def _extract_python_code(self, text: str) -> str:
+        189: def _extract_keyframes_from_video(self, video_path: str, num_frames: int = 5) -> List[str]:
+        213: indices = np.linspace(0, total_frames - 1, num_frames, dtype=int)
+        588: num_frames = getattr(config, 'NUM_FRAMES_PER_VIDEO', 20)
+        589: frames = self._extract_keyframes_from_video(video_path, num_frames=num_frames)
+        622: num_frames = getattr(config, 'NUM_FRAMES_PER_VIDEO', 20)
+        623: frames = self._extract_keyframes_from_video(video_path, num_frames=num_frames)
+       1067: keyframe_paths = self._extract_keyframes_from_video(video_path, num_frames=5)
+       1433: def analyze_video(self, video_path: str, env_info: Dict,
+       1454: num_frames = getattr(config, 'NUM_FRAMES_PER_VIDEO', 20)
+       1489: num_frames = getattr(config, 'NUM_FRAMES_PER_VIDEO', 20)
+  local_llm_wrapper.py (modified 2025-12-19)
+        155: def analyze_video(
+        199: frame_paths = extract_video_frames(
+        201: num_frames=config.NUM_FRAMES_PER_VIDEO,
+  ollama_wrapper.py (modified 2025-12-19)
+         90: def _call_ollama(
+        108: "options": {"num_ctx": 8192},
+        122: f"{self.host}/api/generate",
+        145: def _extract_frames_as_base64(self, video_path: str, num_frames: int = 10) -> List[str]:
+        154: '-vf', f'select=not(mod(n\\,5)),scale=480:-1',
+        514: def analyze_video(
+        539: num_frames = getattr(config, 'NUM_FRAMES_PER_VIDEO', 10)
+        540: frames = self._extract_frames_as_base64(video_path, num_frames)
+        988: num_frames = getattr(config, 'NUM_FRAMES_PER_VIDEO', 10)
+        989: video_content = self._extract_frames_as_base64(video_path, num_frames)
+  qwen3_vl_manager.py (modified 2025-12-19)
+        308: def analyze_video_from_frames(self, frame_paths: List[str], analysis_prompt: str) -> str:
+  run_ablation_study.py (modified 2026-01-08)
+         65: "VIDEO_ANALYSIS_LLM_PROVIDER": "ollama",
+         66: "VIDEO_ANALYSIS_LLM_MODEL": "qwen3-vl:8b",
+         67: "CODE_GENERATION_LLM_PROVIDER": "ollama",
+         68: "CODE_GENERATION_LLM_MODEL": "qwen3-coder:30b",
+         90: # RETEST DISTRIBUTION (after num_ctx fix):
+  video_analyzer.py (modified 2025-12-19)
+        160: indices = np.linspace(0, len(frames) - 1, num_keyframes, dtype=int)
+  video_frame_extractor.py (modified 2025-12-19)
+        112: start_time = duration * 0.05
+        113: end_time = duration * 0.95
+        230: def extract_video_frames(
+        253: num_frames=num_frames,
+        259: num_frames=num_frames,
+        273: num_frames = int(sys.argv[2]) if len(sys.argv) > 2 else 20
+        275: frames = extract_video_frames(video_path, num_frames=num_frames)
+  Launch scripts, lines that start the model server or set its variables:
+      rebalance_langprop.sh (2026-07-11) 99: OLLAMA_HOST=0.0.0.0:${PORT} OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_${JOBNAME}.log 2>&1 &
+      rebalance_langprop.sh (2026-07-11) 100: OLLAMA_PID=\$!
+      rebalance_langprop.sh (2026-07-11) 102: export OLLAMA_HOST=http://localhost:${PORT}
+      submit_hc_15_30.sh (2026-07-11) 63: OLLAMA_HOST=0.0.0.0:${PORT} OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_${JOBNAME}.log 2>&1 &
+      submit_hc_15_30.sh (2026-07-11) 64: OLLAMA_PID=\$!
+      submit_hc_15_30.sh (2026-07-11) 66: export OLLAMA_HOST=http://localhost:${PORT}
+      submit_langprop_11_30.sh (2026-07-11) 57: OLLAMA_HOST=0.0.0.0:${PORT} OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_${JOBNAME}.log 2>&1 &
+      submit_langprop_11_30.sh (2026-07-11) 58: OLLAMA_PID=\$!
+      submit_langprop_11_30.sh (2026-07-11) 60: export OLLAMA_HOST=http://localhost:${PORT}
+      submit_langprop_runs.sh (2026-07-09) 64: OLLAMA_HOST=0.0.0.0:${PORT} OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_${JOBNAME}.log 2>&1 &
+      submit_langprop_runs.sh (2026-07-09) 65: OLLAMA_PID=\$!
+      submit_langprop_runs.sh (2026-07-09) 67: export OLLAMA_HOST=http://localhost:${PORT}
+      lp_smoke.sh (2026-07-09) 22: OLLAMA_HOST=0.0.0.0:11434 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_lp_smoke.log 2>&1 &
+      lp_smoke.sh (2026-07-09) 23: OLLAMA_PID=$!
+      lp_smoke.sh (2026-07-09) 26: export OLLAMA_HOST=http://localhost:11434
+      slurm_sw_pod29_lvci05.sh (2026-04-24) 31: OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_fin_05.log 2>&1 &
+      slurm_sw_pod29_lvci05.sh (2026-04-24) 32: OLLAMA_PID=$!
+      slurm_sw_run18_lvci07.sh (2026-04-22) 31: OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_fin_07.log 2>&1 &
+      slurm_sw_run18_lvci07.sh (2026-04-22) 32: OLLAMA_PID=$!
+      slurm_sw_pod29_lvci06.sh (2026-04-21) 31: OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_fin_06.log 2>&1 &
+      slurm_sw_pod29_lvci06.sh (2026-04-21) 32: OLLAMA_PID=$!
+      slurm_sw_run18_lvci06.sh (2026-04-21) 31: OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_fin_06.log 2>&1 &
+      slurm_sw_run18_lvci06.sh (2026-04-21) 32: OLLAMA_PID=$!
+      slurm_sw_final_lvci07.sh (2026-04-17) 31: CUDA_VISIBLE_DEVICES=0 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_fin_07_gpu0.log 2>&1 &
+      slurm_sw_final_lvci07.sh (2026-04-17) 34: CUDA_VISIBLE_DEVICES=1 OLLAMA_HOST=http://0.0.0.0:11435 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_fin_0
+      slurm_sw_final_lvci07.sh (2026-04-17) 50: export OLLAMA_HOST=http://0.0.0.0:11435
+      slurm_sw_final_lvci05.sh (2026-04-16) 31: OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_fin_05.log 2>&1 &
+      slurm_sw_final_lvci05.sh (2026-04-16) 32: OLLAMA_PID=$!
+      slurm_sw_final_lvci06.sh (2026-04-15) 31: OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_fin_06.log 2>&1 &
+      slurm_sw_final_lvci06.sh (2026-04-15) 32: OLLAMA_PID=$!
+      slurm_sw_final_lvci03.sh (2026-04-15) 31: OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_fin_03.log 2>&1 &
+      slurm_sw_final_lvci03.sh (2026-04-15) 32: OLLAMA_PID=$!
+      slurm_sw_fix_lvci07.sh (2026-04-14) 39: CUDA_VISIBLE_DEVICES=0 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_fix_07_gpu0.log 2>&1 &
+      slurm_sw_fix_lvci07.sh (2026-04-14) 43: CUDA_VISIBLE_DEVICES=1 OLLAMA_HOST=0.0.0.0:11435 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_fix_07_gpu1.
+      slurm_sw_fix_lvci07.sh (2026-04-14) 62: export OLLAMA_HOST=0.0.0.0:11435
+      slurm_hc_fix_lvci03.sh (2026-04-14) 31: OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_hc_fix_03.log 2>&1 &
+      slurm_hc_fix_lvci03.sh (2026-04-14) 32: OLLAMA_PID=$!
+      slurm_pend_fix_lvci06.sh (2026-04-14) 31: OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_pend_fix_06.log 2>&1 &
+      slurm_pend_fix_lvci06.sh (2026-04-14) 32: OLLAMA_PID=$!
+      slurm_swimmer_lvci05.sh (2026-04-13) 40: OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_05.log 2>&1 &
+      slurm_swimmer_lvci05.sh (2026-04-13) 41: OLLAMA_PID=$!
+      slurm_hc_v3_lvci03.sh (2026-04-13) 26: OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_hc_03.log 2>&1 &
+      slurm_hc_v3_lvci03.sh (2026-04-13) 27: OLLAMA_PID=$!
+      slurm_swim_v3_lvci07.sh (2026-04-10) 41: CUDA_VISIBLE_DEVICES=0 OLLAMA_HOST=0.0.0.0:11435 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_v3_07_gpu0.l
+      slurm_swim_v3_lvci07.sh (2026-04-10) 45: CUDA_VISIBLE_DEVICES=1 OLLAMA_HOST=0.0.0.0:11436 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_v3_07_gpu1.l
+      slurm_swim_v3_lvci07.sh (2026-04-10) 49: OLLAMA_HOST=http://localhost:11435 ~/bin/ollama list
+      slurm_swim_v3_lvci07.sh (2026-04-10) 50: OLLAMA_HOST=http://localhost:11436 ~/bin/ollama list
+      slurm_abl_fix_lvci06.sh (2026-04-09) 38: OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_abl_fix_06.log 2>&1 &
+      slurm_abl_fix_lvci06.sh (2026-04-09) 39: OLLAMA_PID=$!
+      slurm_abl_fix_lvci05.sh (2026-04-09) 38: OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_abl_fix_05.log 2>&1 &
+      slurm_abl_fix_lvci05.sh (2026-04-09) 39: OLLAMA_PID=$!
+      slurm_swimmer_lvci03.sh (2026-04-07) 40: OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_03.log 2>&1 &
+      slurm_swimmer_lvci03.sh (2026-04-07) 41: OLLAMA_PID=$!
+      slurm_swimmer_lvci06.sh (2026-04-03) 40: OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_06.log 2>&1 &
+      slurm_swimmer_lvci06.sh (2026-04-03) 41: OLLAMA_PID=$!
+      slurm_abl_fix_easter_lvci03.sh (2026-04-03) 38: OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_abl_fix_03.log 2>&1 &
+      slurm_abl_fix_easter_lvci03.sh (2026-04-03) 39: OLLAMA_PID=$!
+      slurm_pendulum_redo_lvci05.sh (2026-03-30) 40: OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_pend_redo_05.log 2>&1 &
+      slurm_pendulum_redo_lvci05.sh (2026-03-30) 41: OLLAMA_PID=$!
+      ... and 67 older scripts (all are in the JSON file)
+  What the text logs of the ECPG jobs print about the vision path, files last modified 1 Dec 2025 to 15 May 2026, or kept inside a run folder: 444 found, 400 read (first 3 MB of each), 26 with one of these lines
+      [HYBRID LLM] Video Analysis:                   'ollama / qwen3-vl:8b' x 33   (first in /mnt/share/raphael/EUREKA/slurm_logs/swim_prop_567_1056.log)
+      [HYBRID LLM] Code Generation:                  'ollama / qwen3-coder:30b' x 33   (first in /mnt/share/raphael/EUREKA/slurm_logs/swim_prop_567_1056.log)
+      [LLM MANAGER] Initializing Ollama with model:  'qwen3-vl:8b' x 60, 'qwen3-coder:30b' x 33   (first in /mnt/share/raphael/EUREKA/slurm_logs/swim_demo_8910_1060.log)
+      [OllamaLLM] Analyzing                          '10 frames from 1 video(s)' x 6,547   (first in /mnt/share/raphael/EUREKA/slurm_logs/swim_demo_234_1064.log)
+      [OllamaLLM] Extracted                          not found
+      [FRAME EXTRACTOR]                              not found
+      [LOCAL LLM] Using                              not found
+      [DUAL-VIDEO]                                   '[DUAL-VIDEO]' x 4,295   (first in /mnt/share/raphael/EUREKA/slurm_logs/swim_demo_234_1064.log)
+  What the text logs of the ECPG jobs print about the vision path, files any other date: 513 found, 400 read (first 3 MB of each), 120 with one of these lines
+      [HYBRID LLM] Video Analysis:                   'ollama / qwen3-vl:8b' x 120   (first in /mnt/share/raphael/EUREKA/logs/lp_smoke_3267.out)
+      [HYBRID LLM] Code Generation:                  'ollama / qwen3-coder:30b' x 120   (first in /mnt/share/raphael/EUREKA/logs/lp_smoke_3267.out)
+      [LLM MANAGER] Initializing Ollama with model:  'qwen3-vl:8b' x 120, 'qwen3-coder:30b' x 120   (first in /mnt/share/raphael/EUREKA/logs/lp_smoke_3267.out)
+      [OllamaLLM] Analyzing                          not found
+      [OllamaLLM] Extracted                          not found
+      [FRAME EXTRACTOR]                              not found
+      [LOCAL LLM] Using                              not found
+      [DUAL-VIDEO]                                   not found
+
+2. MODEL-SERVER LOGS KEPT ON DISK (lines that mention a cut prompt; context sizes seen)
+  /mnt/share/raphael/EUREKA/logs/ollama_30gen_lvci02_gpu0.log  0.0 MB, modified 2026-03-24: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_30gen_lvci02_gpu1.log  0.0 MB, modified 2026-03-24: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_30gen_lvci03.log  0.0 MB, modified 2026-03-24: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_30gen_lvci05.log  0.0 MB, modified 2026-03-24: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_30gen_lvci05_swimmer.log  0.0 MB, modified 2026-03-24: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_30gen_lvci07_gpu0.log  0.0 MB, modified 2026-03-23: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_30gen_lvci07_gpu1.log  0.0 MB, modified 2026-03-23: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_60gen_lvci01.log  0.0 MB, modified 2025-12-11: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_abl20_gpu0.log  0.0 MB, modified 2026-03-24: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_abl20_gpu1.log  0.0 MB, modified 2026-03-24: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_abl20_lvci01.log  0.0 MB, modified 2026-03-08: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_abl20_lvci01_reforco.log  0.0 MB, modified 2026-03-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_abl20_lvci03_final.log  0.0 MB, modified 2026-03-23: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_abl20_lvci03_reforco.log  0.0 MB, modified 2026-03-18: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_abl20_lvci04.log  0.0 MB, modified 2026-03-05: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_abl20_lvci04_final.log  0.0 MB, modified 2026-03-21: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_abl20_lvci04_reforco.log  0.0 MB, modified 2026-03-19: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_abl20_lvci05.log  0.0 MB, modified 2026-03-15: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_abl20_lvci05_fase2.log  0.0 MB, modified 2026-03-24: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_abl20_lvci07_gpu0.log  0.0 MB, modified 2026-03-23: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_abl20_lvci07_gpu1.log  0.0 MB, modified 2026-03-22: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_abl20_lvci08.log  0.0 MB, modified 2026-03-06: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_abl_fix_03.log  0.0 MB, modified 2026-04-13: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_abl_fix_05.log  0.0 MB, modified 2026-04-13: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_abl_fix_06.log  0.0 MB, modified 2026-04-13: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_ablation_fix_final.log  0.0 MB, modified 2026-03-31: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_finish_gpu0.log  0.0 MB, modified 2026-01-19: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_finish_gpu1.log  0.0 MB, modified 2026-01-20: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_gpu0.log  0.0 MB, modified 2026-02-10: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_gpu1.log  0.0 MB, modified 2026-02-10: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_hc07_v3.log  0.0 MB, modified 2026-01-21: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_hc_03.log  0.0 MB, modified 2026-04-13: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_hc_fix_02_gpu0.log  0.0 MB, modified 2026-03-30: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_hc_fix_02_gpu1.log  0.0 MB, modified 2026-03-30: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_hc_fix_03.log  0.0 MB, modified 2026-04-14: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_hc_fix_07_gpu0.log  0.0 MB, modified 2026-03-30: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_hc_fix_07_gpu1.log  0.0 MB, modified 2026-03-30: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_hc_gpu0.log  0.0 MB, modified 2026-01-14: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_hc_gpu1.log  0.0 MB, modified 2026-01-14: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_hc_pend_gpu0.log  0.0 MB, modified 2026-01-17: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_hc_pend_gpu1.log  0.0 MB, modified 2026-01-17: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_hc_redo.log  0.0 MB, modified 2026-01-17: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_hc_run05.log  0.0 MB, modified 2026-02-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_hc_run07_v3.log  0.0 MB, modified 2026-01-18: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_hc_v3_07_gpu0.log  0.0 MB, modified 2026-04-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_hc_v3_07_gpu1.log  0.0 MB, modified 2026-04-08: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_1.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_10.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_11.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_12.log  0.0 MB, modified 2026-07-13: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_13.log  0.0 MB, modified 2026-07-13: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_14.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_15.log  0.0 MB, modified 2026-07-13: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_16.log  0.0 MB, modified 2026-07-13: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_17.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_18.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_19.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_2.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_20.log  0.0 MB, modified 2026-07-13: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_21.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_22.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_23.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_24.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_25.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_26.log  0.0 MB, modified 2026-07-13: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_27.log  0.0 MB, modified 2026-07-13: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_28.log  0.0 MB, modified 2026-07-13: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_29.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_3.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_30.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_4.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_5.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_6.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_7.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_8.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_9.log  0.0 MB, modified 2026-07-10: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_1.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_10.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_11.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_12.log  0.0 MB, modified 2026-07-11: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_13.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_14.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_15.log  0.0 MB, modified 2026-07-13: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_16.log  0.0 MB, modified 2026-07-13: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_17.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_18.log  0.0 MB, modified 2026-07-11: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_19.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_2.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_20.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_21.log  0.0 MB, modified 2026-07-13: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_22.log  0.0 MB, modified 2026-07-13: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_23.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_24.log  0.0 MB, modified 2026-07-11: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_25.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_26.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_27.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_28.log  0.0 MB, modified 2026-07-13: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_29.log  0.0 MB, modified 2026-07-13: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_3.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_30.log  0.0 MB, modified 2026-07-11: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_4.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_5.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_6.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_7.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_8.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_9.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_1.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_10.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_11.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_12.log  0.0 MB, modified 2026-07-13: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_13.log  0.0 MB, modified 2026-07-13: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_14.log  0.0 MB, modified 2026-07-13: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_15.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_16.log  0.0 MB, modified 2026-07-11: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_17.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_18.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_19.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_2.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_20.log  0.0 MB, modified 2026-07-13: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_21.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_22.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_23.log  0.0 MB, modified 2026-07-13: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_24.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_25.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_26.log  0.0 MB, modified 2026-07-13: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_27.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_28.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_29.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_3.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_30.log  0.0 MB, modified 2026-07-12: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_4.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_5.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_6.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_7.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_8.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_9.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lp_smoke.log  0.0 MB, modified 2026-07-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lunar_30gen.log  0.0 MB, modified 2026-01-11: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lvci01.log  0.0 MB, modified 2026-02-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lvci02_gpu1.log  0.0 MB, modified 2026-02-08: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lvci03.log  0.0 MB, modified 2026-02-08: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lvci04.log  0.0 MB, modified 2026-02-02: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lvci05.log  0.0 MB, modified 2026-02-07: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_lvci06.log  0.0 MB, modified 2026-01-30: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_orphans.log  0.0 MB, modified 2026-01-19: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_part1.log  0.0 MB, modified 2026-01-26: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_part10.log  0.0 MB, modified 2026-01-27: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_part11.log  0.0 MB, modified 2026-01-27: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_part12.log  0.0 MB, modified 2026-01-26: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_part2.log  0.0 MB, modified 2026-01-26: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_part3.log  0.0 MB, modified 2026-01-26: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_part4.log  0.0 MB, modified 2026-01-30: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_part5.log  0.0 MB, modified 2026-01-24: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_part6.log  0.0 MB, modified 2026-01-30: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_part7.log  0.0 MB, modified 2026-01-23: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_part8.log  0.0 MB, modified 2026-01-28: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_part9.log  0.0 MB, modified 2026-01-24: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_pend07_gpu0.log  0.0 MB, modified 2026-01-20: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_pend_fix_06.log  0.0 MB, modified 2026-04-15: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_pend_redo_05.log  0.0 MB, modified 2026-04-08: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_pend_run07.log  0.0 MB, modified 2026-01-20: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_pend_v3.log  0.0 MB, modified 2026-03-29: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_reacher_30gen.log  0.0 MB, modified 2026-01-11: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_redo_all.log  0.0 MB, modified 2026-01-19: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_redo_gpu0.log  0.0 MB, modified 2026-01-29: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_redo_gpu1.log  0.0 MB, modified 2026-01-30: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_redo_ruins.log  0.0 MB, modified 2026-01-16: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_resume.log  0.0 MB, modified 2026-01-15: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_sw_03.log  0.0 MB, modified 2026-04-07: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_sw_05.log  0.0 MB, modified 2026-04-15: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_sw_06.log  0.0 MB, modified 2026-04-14: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_sw_fin_03.log  0.0 MB, modified 2026-04-16: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_sw_fin_05.log  2.0 MB, modified 2026-04-24: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_sw_fin_06.log  2.3 MB, modified 2026-04-23: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_sw_fin_07.log  0.4 MB, modified 2026-04-22: 1 lines with 'truncat', context sizes none
+      time=2026-04-22T07:31:17.256-03:00 level=WARN source=runner.go:186 msg="truncating input prompt" limit=8192 prompt=27579 keep=4 new=8192
+  /mnt/share/raphael/EUREKA/logs/ollama_sw_fin_07_gpu0.log  0.3 MB, modified 2026-04-17: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_sw_fin_07_gpu1.log  0.7 MB, modified 2026-04-18: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_sw_fix_07_gpu0.log  0.0 MB, modified 2026-04-15: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_sw_fix_07_gpu1.log  0.0 MB, modified 2026-04-14: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_sw_v3_02_gpu0.log  2.4 MB, modified 2026-04-27: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_sw_v3_02_gpu1.log  2.3 MB, modified 2026-04-26: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_sw_v3_07_gpu0.log  0.0 MB, modified 2026-04-14: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_sw_v3_07_gpu1.log  0.0 MB, modified 2026-04-14: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_swim_fix.log  0.0 MB, modified 2026-03-29: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_swim_fix_02_gpu0.log  0.0 MB, modified 2026-03-30: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_swim_fix_02_gpu1.log  0.0 MB, modified 2026-03-30: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_swim_fix_03.log  0.0 MB, modified 2026-03-28: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_swim_fix_04.log  0.0 MB, modified 2026-03-28: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_swim_gpu0.log  0.0 MB, modified 2026-01-17: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/EUREKA/logs/ollama_swim_gpu1.log  0.0 MB, modified 2026-01-17: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama.log  0.0 MB, modified 2026-01-05: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_BL2.log  0.0 MB, modified 2026-01-08: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_BL2_10runs.log  0.0 MB, modified 2026-01-08: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_ablation1.log  0.0 MB, modified 2025-12-16: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_ablation2.log  0.0 MB, modified 2025-12-16: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_cad_mvp.log  0.0 MB, modified 2026-03-31: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_cad_mvp2.log  0.0 MB, modified 2026-04-02: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_gate_5146.out  0.0 MB, modified 2026-11-28: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_hc.log  0.0 MB, modified 2026-01-05: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_hc_podrep.log  0.0 MB, modified 2026-01-10: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_invpend.log  0.0 MB, modified 2025-12-16: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_job_425.log  0.0 MB, modified 2025-12-02: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_job_426.log  0.0 MB, modified 2025-12-03: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_job_427.log  0.0 MB, modified 2025-12-03: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_job_428.log  0.0 MB, modified 2025-12-03: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_job_429.log  0.0 MB, modified 2025-12-03: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_job_430.log  0.0 MB, modified 2025-12-03: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_job_431.log  0.0 MB, modified 2025-12-03: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_job_432.log  0.0 MB, modified 2025-12-03: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_job_433.log  0.0 MB, modified 2025-12-03: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_job_434.log  0.0 MB, modified 2025-12-03: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_job_435.log  0.0 MB, modified 2025-12-03: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_job_436.log  0.0 MB, modified 2025-12-03: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_job_437.log  0.0 MB, modified 2025-12-03: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_job_438.log  0.0 MB, modified 2025-12-03: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_job_439.log  0.0 MB, modified 2025-12-03: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_job_440.log  0.0 MB, modified 2025-12-03: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_job_441.log  0.0 MB, modified 2025-12-03: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_job_442.log  0.0 MB, modified 2025-12-03: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_job_443.log  0.0 MB, modified 2025-12-03: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_job_444.log  0.0 MB, modified 2025-12-03: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_job_446.log  0.0 MB, modified 2025-12-04: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_job_448.log  0.0 MB, modified 2025-12-04: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_job_449.log  0.0 MB, modified 2025-12-04: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_lvci-03_gpu0_p11434.log  0.0 MB, modified 2026-11-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_lvci-08_gpu0_p11434.log  0.0 MB, modified 2026-11-05: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_lvci-10_gpu0_p11434.log  0.0 MB, modified 2026-11-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_lvci01.log  0.0 MB, modified 2026-01-30: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_lvci02.log  0.0 MB, modified 2026-01-05: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_lvci02_11435.log  0.0 MB, modified 2026-01-11: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_lvci02_2gpu.log  0.0 MB, modified 2026-01-05: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_lvci03.log  0.0 MB, modified 2026-01-11: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_lvci04.log  0.0 MB, modified 2026-01-05: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_lvci05.log  0.0 MB, modified 2026-01-10: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_lvci06.log  0.0 MB, modified 2026-01-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_lvci07_gpu0.log  0.0 MB, modified 2026-11-05: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_lvci07_gpu1.log  0.0 MB, modified 2025-12-25: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_retest03.log  0.0 MB, modified 2025-12-17: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_retest05.log  0.0 MB, modified 2025-12-17: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_retest07.log  0.0 MB, modified 2025-12-18: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_slurm.log  0.0 MB, modified 2025-12-14: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_swimmer.log  0.0 MB, modified 2026-01-04: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_test.log  0.0 MB, modified 2025-12-19: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_vl32_4926.out  0.0 MB, modified 2026-11-09: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_vl32_5063.out  0.0 MB, modified 2026-11-24: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/ollama_vl32_5076.out  0.0 MB, modified 2026-11-25: 0 lines with 'truncat', context sizes none
+  /mnt/share/raphael/test_ollama.log  0.0 MB, modified 2025-12-07: 0 lines with 'truncat', context sizes none
+
+3. MLES CALL LOGS (context 16,384)
+  cond environment      runs    calls  prompt tokens: median     99%     max  prompt+answer max  at the limit  no count
+  A    LunarLander-v3     10    7,535                  2,089   3,754   4,475              6,191             0         4
+        server log ollama_LunarLander-v3_5153.log: 0 lines with 'truncat', context sizes none
+  A    Pendulum-v1        10   21,158                  1,531   3,100   3,513              8,587             0         0
+        server log ollama_Pendulum-v1_5152.log: 0 lines with 'truncat', context sizes none
+  B    LunarLander-v3     10    7,340                  2,870   5,917   6,479             10,319             0         0
+        server log ollama_LunarLander-v3_5161.log: 0 lines with 'truncat', context sizes none
+        server log ollama_LunarLander-v3_5163.log: 0 lines with 'truncat', context sizes none
+        server log ollama_LunarLander-v3_5164.log: 0 lines with 'truncat', context sizes none
+  B    Pendulum-v1        11   21,199                  1,683   2,951   4,253             10,438             0         0
+        server log ollama_Pendulum-v1_5147.log: 0 lines with 'truncat', context sizes none
+        server log ollama_Pendulum-v1_5151.log: 0 lines with 'truncat', context sizes none
+        server log ollama_Pendulum-v1_5162.log: 0 lines with 'truncat', context sizes none
+        server log ollama_Pendulum-v1_5227.log: 0 lines with 'truncat', context sizes none
+        server log ollama_Pendulum-v1_5228.log: 0 lines with 'truncat', context sizes none
+
+4. ECPG PUBLISHED RUNS, PROMPT FILES IN BYTES (780 of 780 folders read)
+  environment     config    runs          initial_policy               variation    aggressive_variation          improve_policy              fix_errors           analyze_video
+                                  files / largest prompt  files / largest prompt  files / largest prompt  files / largest prompt  files / largest prompt  files / largest prompt
+  HalfCheetah-v5  pod_rep     30          27 /     6,539      13,894 /    19,771       1,290 /    18,747      29,278 /   164,603         982 /    45,818      28,973 /     2,780
+  HalfCheetah-v5  prop        30          28 /     6,539      13,884 /    24,536       1,192 /    20,862      28,685 /    31,528         960 /    47,580      29,534 /     2,777
+  LunarLander-v3  BL          30          29 /     3,574      10,768 /     7,698                       -                       -          59 /     5,855                       -
+  LunarLander-v3  BL2         30          30 /     3,574      10,770 /    17,127                       -      10,713 /    14,307          80 /    11,934                       -
+  LunarLander-v3  ab1         30          30 /     3,574       9,630 /    18,561       1,029 /    17,912       9,505 /    25,093       2,752 /   247,594       9,670 /     2,253
+  LunarLander-v3  ab2         30          30 /     3,574       9,630 /    14,916                       -       9,517 /    15,588          42 /     8,699       9,645 /     2,253
+  LunarLander-v3  ab3         30          27 /     3,574       8,164 /    19,511       1,029 /    17,251       7,651 /    22,528       3,645 /    29,052                       -
+  LunarLander-v3  ab4         30          30 /     3,574       8,490 /    17,048       1,068 /    17,290                       -       4,624 /   128,669                       -
+  LunarLander-v3  full        30          30 /     3,574       8,490 /    22,151       1,032 /    22,652       8,275 /    24,332       2,910 /    42,787       8,649 /     2,254
+  LunarLander-v3  metrics     30          30 /     3,574       8,489 /    18,250       1,014 /    16,017       8,299 /    27,036       2,611 /    33,638       8,658 /     2,257
+  LunarLander-v3  pod_rep     30          30 /     3,574       6,876 /    14,366         849 /    14,867       6,809 /    17,900       2,117 /    22,656       7,152 /     2,257
+  LunarLander-v3  prop        30          30 /     3,574       8,490 /    15,881       1,009 /    15,490       8,462 /    21,483       2,685 /    22,797       8,632 /     2,254
+  Pendulum-v1     pod_rep     30          30 /     4,961      15,474 /    18,671       1,585 /    19,172      33,480 /    30,379         459 /    30,776      33,704 /     2,582
+  Pendulum-v1     prop        30          30 /     4,961      15,480 /    23,137       1,566 /    17,096      33,244 /    25,721         446 /    21,002      33,664 /     2,579
+  Reacher-v5      BL          30          30 /     5,520      10,770 /     8,618                       -                       -          16 /     7,208                       -
+  Reacher-v5      BL2         30          30 /     5,520      10,770 /    19,454                       -      10,741 /    19,729          30 /     7,717                       -
+  Reacher-v5      ab1         30          30 /     5,520       9,629 /    26,701       1,034 /    18,250      10,237 /    22,630         535 /    23,927      10,306 /     2,556
+  Reacher-v5      ab2         30          30 /     5,520       9,630 /    15,452                       -       9,597 /    15,507          49 /    10,232       9,615 /     2,556
+  Reacher-v5      ab3         30          24 /     5,520       7,828 /    19,410         982 /    19,911       8,314 /    31,901         606 /    29,175                       -
+  Reacher-v5      ab4         30          30 /     5,520       8,490 /    20,929       1,105 /    21,028                       -         544 /    21,724                       -
+  Reacher-v5      full        30          30 /     5,520       8,490 /    18,539       1,060 /    19,040       9,209 /    30,931         460 /    23,837       9,293 /     2,557
+  Reacher-v5      metrics     30          30 /     5,520       8,487 /    20,005       1,046 /    19,359       9,132 /    26,838         472 /    25,669       9,234 /     2,560
+  Reacher-v5      pod_rep     30          30 /     5,520       7,141 /    18,886         844 /    16,393       7,496 /    24,041         560 /    21,785       7,759 /     2,560
+  Reacher-v5      prop        30          30 /     5,520       8,462 /    21,266       1,026 /    20,947       9,054 /    26,001         609 /    38,908       9,103 /     2,557
+  Swimmer-v5      pod_rep     30          28 /     5,302      14,814 /    16,848       1,465 /    17,349      29,862 /    29,669       2,045 /    55,109      27,287 /     2,680
+  Swimmer-v5      prop        30          30 /     5,302      15,668 /    19,769       1,456 /    20,271      31,391 /    38,746       2,244 /   161,906      32,101 /     2,677
+
+5. ECPG CODE CALLS IN TOKENS (qwen3-coder:30b, window 8,192)
+  Self-test of the counting: a text once 433, twice 833, one letter 33 tokens; server context while counting: {'name': 'qwen3-coder:30b', 'size': 20322826368, 'size_vram': 20322826368, 'context_length': 16384}
+  environment     config   type                    prompt  answer     sum  file
+  HalfCheetah-v5  pod_rep  improve_policy           16384     696   17080  HalfCheetah-v5_pod_rep_30gen_run06_20260126_082507/20260127_060233_gen14_pop14_iter1_improve_policy_prompt.txt  PROMPT OVER THE WINDOW
+  HalfCheetah-v5  pod_rep  improve_policy           16384    1015   17399  HalfCheetah-v5_pod_rep_30gen_run08_20260328_221438/20260329_035220_gen10_pop10_iter2_improve_policy_prompt.txt  PROMPT OVER THE WINDOW
+  HalfCheetah-v5  prop     fix_errors               10976    4655   15631  HalfCheetah-v5_prop_30gen_run20_20260209_222157/20260210_055906_gen15_pop2_iter0_fix_errors_prompt.txt  PROMPT OVER THE WINDOW
+  HalfCheetah-v5  prop     fix_errors               11835     299   12134  HalfCheetah-v5_prop_30gen_run25_20260403_234955/20260404_073400_gen14_pop2_iter0_fix_errors_prompt.txt  PROMPT OVER THE WINDOW
+  HalfCheetah-v5  pod_rep  fix_errors               11379    1287   12666  HalfCheetah-v5_pod_rep_30gen_run07_20260128_201107/20260130_065717_gen15_pop2_iter0_fix_errors_prompt.txt  PROMPT OVER THE WINDOW
+  HalfCheetah-v5  prop     variation                 7122    4870   11992  HalfCheetah-v5_prop_30gen_run02_20260124_010435/20260127_115051_gen6_pop16_variation_prompt.txt  SUM OVER THE WINDOW
+  HalfCheetah-v5  prop     aggressive_variation      5665    3282    8947  HalfCheetah-v5_prop_30gen_run21_20260330_120025/20260330_143854_gen5_pop2_aggressive_variation_prompt.txt  SUM OVER THE WINDOW
+  HalfCheetah-v5  pod_rep  improve_policy            5220   16351   21571  HalfCheetah-v5_pod_rep_30gen_run28_20260405_130849/20260405_224223_gen15_pop17_iter2_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  HalfCheetah-v5  prop     improve_policy            4314   16351   20665  HalfCheetah-v5_prop_30gen_run24_20260402_182658/20260403_134012_gen21_pop14_iter2_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  HalfCheetah-v5  prop     improve_policy            3802   16351   20153  HalfCheetah-v5_prop_30gen_run25_20260403_234955/20260404_025004_gen7_pop13_iter1_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  HalfCheetah-v5  prop     improve_policy            3900   16351   20251  HalfCheetah-v5_prop_30gen_run06_20260123_144203/20260124_013938_gen13_pop19_iter2_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  HalfCheetah-v5  prop     improve_policy            3430   16351   19781  HalfCheetah-v5_prop_30gen_run16_20260205_115002/20260205_123324_gen2_pop10_iter1_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  HalfCheetah-v5  prop     initial_policy            1382     526    1908  HalfCheetah-v5_prop_30gen_run01_20260124_003204/20260124_003219_gen0_pop0_initial_policy_prompt.txt
+  LunarLander-v3  ab1      fix_errors               16384     584   16968  LunarLander-v3_ab1_20251219_212020/20251220_005351_gen13_pop0_iter0_fix_errors_prompt.txt  PROMPT OVER THE WINDOW
+  LunarLander-v3  ab4      fix_errors               16384       0   16384  LunarLander-v3_ab4_20260304_145116/20260304_154708_gen18_pop3_iter0_fix_errors_prompt.txt  PROMPT OVER THE WINDOW
+  LunarLander-v3  ab1      fix_errors                8976     191    9167  LunarLander-v3_ab1_20251219_230336/20251220_001116_gen9_pop0_iter0_fix_errors_prompt.txt  PROMPT OVER THE WINDOW
+  LunarLander-v3  full     fix_errors                7786     420    8206  LunarLander-v3_full_20260304_042400/20260304_071416_gen17_pop2_iter0_fix_errors_prompt.txt  SUM OVER THE WINDOW
+  LunarLander-v3  ab1      fix_errors                8741     191    8932  LunarLander-v3_ab1_20260301_012309/20260301_075152_gen18_pop1_iter0_fix_errors_prompt.txt  PROMPT OVER THE WINDOW
+  LunarLander-v3  metrics  improve_policy            7926    1643    9569  LunarLander-v3_metrics_20260302_124642/20260302_165637_gen19_pop3_iter1_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  LunarLander-v3  full     aggressive_variation      6131    2739    8870  LunarLander-v3_full_20251220_192406/20251220_200528_gen5_pop2_aggressive_variation_prompt.txt  SUM OVER THE WINDOW
+  LunarLander-v3  full     variation                 6036    3220    9256  LunarLander-v3_full_20251220_192406/20251220_203011_gen6_pop12_variation_prompt.txt  SUM OVER THE WINDOW
+  LunarLander-v3  ab1      improve_policy            4620   16351   20971  LunarLander-v3_ab1_20251224_180832/20251225_002638_gen17_pop15_iter1_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  LunarLander-v3  metrics  improve_policy            3816   16351   20167  LunarLander-v3_metrics_20260303_035717/20260303_090049_gen16_pop12_iter1_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  LunarLander-v3  full     improve_policy            3553   16351   19904  LunarLander-v3_full_20251224_192327/20251225_010202_gen17_pop2_iter1_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  LunarLander-v3  prop     improve_policy            2455   16351   18806  LunarLander-v3_prop_20251217_084904/20251217_094613_gen9_pop12_iter1_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  LunarLander-v3  ab3      improve_policy            1936   16351   18287  LunarLander-v3_ab3_20251220_051914/20251220_060726_gen4_pop13_iter1_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  LunarLander-v3  BL       initial_policy             793     614    1407  LunarLander-v3_BL_20251219_181258/20251219_181312_gen0_pop0_initial_policy_prompt.txt
+  Pendulum-v1     pod_rep  fix_errors                7541     190    7731  Pendulum-v1_pod_rep_30gen_run16_20260205_010140/20260205_124029_gen25_pop2_iter0_fix_errors_prompt.txt
+  Pendulum-v1     pod_rep  improve_policy           16384    2603   18987  Pendulum-v1_pod_rep_30gen_run06_20260126_023056/20260126_092144_gen22_pop15_iter1_improve_policy_prompt.txt  PROMPT OVER THE WINDOW
+  Pendulum-v1     pod_rep  improve_policy            7731    1033    8764  Pendulum-v1_pod_rep_30gen_run03_20260124_121827/20260124_175229_gen15_pop2_iter1_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  Pendulum-v1     pod_rep  improve_policy            7157     675    7832  Pendulum-v1_pod_rep_30gen_run15_20260131_001838/20260208_173033_gen27_pop2_iter1_improve_policy_prompt.txt
+  Pendulum-v1     pod_rep  improve_policy            6974    2018    8992  Pendulum-v1_pod_rep_30gen_run16_20260205_010140/20260205_104236_gen23_pop2_iter1_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  Pendulum-v1     prop     variation                 5958    3557    9515  Pendulum-v1_prop_30gen_run09_20260129_040016/20260129_125957_gen16_pop10_variation_prompt.txt  SUM OVER THE WINDOW
+  Pendulum-v1     pod_rep  aggressive_variation      4394    3330    7724  Pendulum-v1_pod_rep_30gen_run16_20260205_010140/20260205_070838_gen17_pop2_aggressive_variation_prompt.txt
+  Pendulum-v1     prop     improve_policy            3509   16351   19860  Pendulum-v1_prop_30gen_run24_20260329_081439/20260331_232111_gen12_pop3_iter1_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  Pendulum-v1     prop     improve_policy            3273   16351   19624  Pendulum-v1_prop_30gen_run01_20260123_144039/20260126_191229_gen21_pop20_iter1_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  Pendulum-v1     pod_rep  improve_policy            2993   16351   19344  Pendulum-v1_pod_rep_30gen_run08_20260126_202841/20260126_225700_gen7_pop20_iter2_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  Pendulum-v1     prop     improve_policy            2901   16351   19252  Pendulum-v1_prop_30gen_run27_20260329_102745/20260402_113739_gen12_pop15_iter1_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  Pendulum-v1     prop     improve_policy            2585   16351   18936  Pendulum-v1_prop_30gen_run08_20260128_132622/20260128_175702_gen13_pop16_iter1_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  Pendulum-v1     prop     initial_policy            1099     205    1304  Pendulum-v1_prop_30gen_run01_20260123_144039/20260123_144338_gen0_pop0_initial_policy_prompt.txt
+  Reacher-v5      prop     fix_errors                7897     283    8180  Reacher-v5_prop_20251225_204241/20251225_223646_gen9_pop2_iter0_fix_errors_prompt.txt
+  Reacher-v5      prop     fix_errors                9693     553   10246  Reacher-v5_prop_20260320_181045/20260320_202221_gen9_pop3_iter0_fix_errors_prompt.txt  PROMPT OVER THE WINDOW
+  Reacher-v5      ab3      improve_policy            7068     632    7700  Reacher-v5_ab3_20260306_185853/20260306_212848_gen16_pop3_iter1_improve_policy_prompt.txt
+  Reacher-v5      full     improve_policy            7925     967    8892  Reacher-v5_full_20260303_035455/20260303_054231_gen13_pop2_iter1_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  Reacher-v5      ab3      fix_errors                7868     298    8166  Reacher-v5_ab3_20251221_105624/20251221_145010_gen15_pop2_iter0_fix_errors_prompt.txt
+  Reacher-v5      ab1      variation                 5911    2090    8001  Reacher-v5_ab1_20260317_190250/20260317_220544_gen19_pop3_variation_prompt.txt
+  Reacher-v5      ab4      aggressive_variation      4837    2545    7382  Reacher-v5_ab4_20251223_205416/20251223_225320_gen17_pop3_aggressive_variation_prompt.txt
+  Reacher-v5      pod_rep  improve_policy            3833   16351   20184  Reacher-v5_pod_rep_20251221_104211/20251221_123855_gen8_pop9_iter1_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  Reacher-v5      ab1      improve_policy            3509   16351   19860  Reacher-v5_ab1_20260320_143012/20260320_192156_gen18_pop4_iter1_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  Reacher-v5      pod_rep  improve_policy            3237   16351   19588  Reacher-v5_pod_rep_20260303_191613/20260303_213323_gen17_pop13_iter1_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  Reacher-v5      metrics  improve_policy            3310   16351   19661  Reacher-v5_metrics_20260309_204149/20260310_041928_gen18_pop14_iter1_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  Reacher-v5      ab3      improve_policy            3043   16351   19394  Reacher-v5_ab3_20260305_033351/20260305_054031_gen16_pop13_iter1_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  Reacher-v5      BL       initial_policy            1131     348    1479  Reacher-v5_BL_20251216_171130/20251216_171142_gen0_pop0_initial_policy_prompt.txt
+  Swimmer-v5      prop     fix_errors               16384     229   16613  Swimmer-v5_prop_30gen_run18_20260415_083312/20260422_073120_gen12_pop3_iter0_fix_errors_prompt.txt  PROMPT OVER THE WINDOW
+  Swimmer-v5      prop     fix_errors               16384     161   16545  Swimmer-v5_prop_30gen_run09_20260414_111852/20260414_142839_gen10_pop3_iter0_fix_errors_prompt.txt  PROMPT OVER THE WINDOW
+  Swimmer-v5      pod_rep  fix_errors               14315     161   14476  Swimmer-v5_pod_rep_30gen_run19_20260203_213206/20260204_090809_gen25_pop2_iter0_fix_errors_prompt.txt  PROMPT OVER THE WINDOW
+  Swimmer-v5      prop     improve_policy            9578     606   10184  Swimmer-v5_prop_30gen_run01_20260123_131142/20260123_204014_gen16_pop7_iter2_improve_policy_prompt.txt  PROMPT OVER THE WINDOW
+  Swimmer-v5      pod_rep  fix_errors                7042     142    7184  Swimmer-v5_pod_rep_30gen_run04_20260125_034408/20260125_071342_gen9_pop2_iter0_fix_errors_prompt.txt
+  Swimmer-v5      prop     aggressive_variation      4920    1855    6775  Swimmer-v5_prop_30gen_run03_20260124_230619/20260125_073535_gen16_pop3_aggressive_variation_prompt.txt
+  Swimmer-v5      prop     variation                 4825    3410    8235  Swimmer-v5_prop_30gen_run03_20260124_230619/20260125_073645_gen16_pop6_variation_prompt.txt  SUM OVER THE WINDOW
+  Swimmer-v5      pod_rep  improve_policy            3371   16351   19722  Swimmer-v5_pod_rep_30gen_run29_20260414_110412/20260424_120213_gen29_pop11_iter2_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  Swimmer-v5      pod_rep  improve_policy            3365   16351   19716  Swimmer-v5_pod_rep_30gen_run15_20260130_190812/20260206_150245_gen10_pop15_iter2_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  Swimmer-v5      prop     improve_policy            3426   16351   19777  Swimmer-v5_prop_30gen_run08_20260124_222121/20260125_125235_gen20_pop16_iter2_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  Swimmer-v5      prop     improve_policy            3036   16351   19387  Swimmer-v5_prop_30gen_run04_20260125_193643/20260125_220157_gen6_pop17_iter1_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  Swimmer-v5      prop     improve_policy            2745   16351   19096  Swimmer-v5_prop_30gen_run14_20260204_015826/20260204_140111_gen26_pop4_iter2_improve_policy_prompt.txt  SUM OVER THE WINDOW
+  Swimmer-v5      prop     initial_policy            1122     343    1465  Swimmer-v5_prop_30gen_run01_20260123_131142/20260123_131155_gen0_pop0_initial_policy_prompt.txt
+  HalfCheetah-v5: largest prompt 16,384 tokens, largest prompt plus saved answer 21,571; prompts over 8,192: 5, sums over: 12 (of 13 calls counted, the largest of the environment)
+  LunarLander-v3: largest prompt 16,384 tokens, largest prompt plus saved answer 20,971; prompts over 8,192: 4, sums over: 13 (of 14 calls counted, the largest of the environment)
+  Pendulum-v1: largest prompt 16,384 tokens, largest prompt plus saved answer 19,860; prompts over 8,192: 1, sums over: 9 (of 13 calls counted, the largest of the environment)
+  Reacher-v5: largest prompt 9,693 tokens, largest prompt plus saved answer 20,184; prompts over 8,192: 1, sums over: 7 (of 13 calls counted, the largest of the environment)
+  Swimmer-v5: largest prompt 16,384 tokens, largest prompt plus saved answer 19,777; prompts over 8,192: 4, sums over: 10 (of 13 calls counted, the largest of the environment)
+  The saved answer is the cleaned code, so the answer tokens are a lower limit of what the model wrote.
+
+6. VISION CALLS (qwen3-vl:8b)
+  server version 0.13.0, GPU NVIDIA GeForce RTX 4090, 24564 MiB
+  HalfCheetah-v5: frames from stand-in frames of the usual render size (no video was read) (RuntimeError: no video file found in the run folder); prompt text 618 tokens; demonstration video: /mnt/share/raphael/EUREKA/demos/HalfCheetah-v5_demo.mp4
+      10 frames, own size of the video, [480, 480]:
+          counted with 16,384        2909 tokens (server context 16384) 
+          with 8,192                 2909 tokens (server context 8192) whole
+          without a context option   2909 tokens (server context 8192) whole
+      10 frames, width 480, [480, 480]:
+          counted with 16,384        2909 tokens (server context 16384) 
+          with 8,192                 2909 tokens (server context 8192) whole
+          without a context option   2909 tokens (server context 8192) whole
+      20 frames (run video and demonstration), own size, [480, 480]:
+          counted with 16,384        5199 tokens (server context 16384) 
+          with 8,192                 5199 tokens (server context 8192) whole
+          without a context option   5199 tokens (server context 8192) whole
+  LunarLander-v3: frames from stand-in frames of the usual render size (no video was read) (RuntimeError: no video file found in the run folder); prompt text 483 tokens; demonstration video: /mnt/share/raphael/EUREKA/demos/LunarLander-v3_demo.mp4
+      10 frames, own size of the video, [600, 400]:
+          counted with 16,384        2804 tokens (server context 16384) 
+          with 8,192                 2804 tokens (server context 8192) whole
+          without a context option   2804 tokens (server context 8192) whole
+      10 frames, width 480, [480, 320]:
+          counted with 16,384        2024 tokens (server context 16384) 
+          with 8,192                 2024 tokens (server context 8192) whole
+          without a context option   2024 tokens (server context 8192) whole
+      20 frames (run video and demonstration), own size, [600, 400]:
+          counted with 16,384        5124 tokens (server context 16384) 
+          with 8,192                 5124 tokens (server context 8192) whole
+          without a context option   5124 tokens (server context 8192) whole
+  Pendulum-v1: frames from stand-in frames of the usual render size (no video was read) (RuntimeError: no video file found in the run folder); prompt text 560 tokens; demonstration video: /mnt/share/raphael/EUREKA/demos/InvertedPendulum-v5_demo.mp4
+      10 frames, own size of the video, [500, 500]:
+          counted with 16,384        3161 tokens (server context 16384) 
+          with 8,192                 3161 tokens (server context 8192) whole
+          without a context option   3161 tokens (server context 8192) whole
+      10 frames, width 480, [480, 480]:
+          counted with 16,384        2851 tokens (server context 16384) 
+          with 8,192                 2851 tokens (server context 8192) whole
+          without a context option   2851 tokens (server context 8192) whole
+      20 frames (run video and demonstration), own size, [500, 500]:
+          counted with 16,384        5451 tokens (server context 16384) 
+          with 8,192                 5451 tokens (server context 8192) whole
+          without a context option   5451 tokens (server context 8192) whole
+  Reacher-v5: frames from stand-in frames of the usual render size (no video was read) (RuntimeError: no video file found in the run folder); prompt text 551 tokens; demonstration video: /mnt/share/raphael/EUREKA/demos/Reacher-v5_demo.mp4
+      10 frames, own size of the video, [480, 480]:
+          counted with 16,384        2842 tokens (server context 16384) 
+          with 8,192                 2842 tokens (server context 8192) whole
+          without a context option   2842 tokens (server context 8192) whole
+      10 frames, width 480, [480, 480]:
+          counted with 16,384        2842 tokens (server context 16384) 
+          with 8,192                 2842 tokens (server context 8192) whole
+          without a context option   2842 tokens (server context 8192) whole
+      20 frames (run video and demonstration), own size, [480, 480]:
+          counted with 16,384        5132 tokens (server context 16384) 
+          with 8,192                 5132 tokens (server context 8192) whole
+          without a context option   5132 tokens (server context 8192) whole
+  Swimmer-v5: frames from stand-in frames of the usual render size (no video was read) (RuntimeError: no video file found in the run folder); prompt text 587 tokens; demonstration video: /mnt/share/raphael/EUREKA/demos/reference_swimmer.mp4
+      10 frames, own size of the video, [480, 480]:
+          counted with 16,384        2878 tokens (server context 16384) 
+          with 8,192                 2878 tokens (server context 8192) whole
+          without a context option   2878 tokens (server context 8192) whole
+      10 frames, width 480, [480, 480]:
+          counted with 16,384        2878 tokens (server context 16384) 
+          with 8,192                 2878 tokens (server context 8192) whole
+          without a context option   2878 tokens (server context 8192) whole
+      20 frames (run video and demonstration), own size, [480, 480]:
+          counted with 16,384        4568 tokens (server context 16384) 
+          with 8,192                 4568 tokens (server context 8192) whole
+          without a context option   4568 tokens (server context 8192) whole
+
+  Log of the model server of this job: 32 lines with 'truncat', context sizes none
+      time=2026-12-06T21:58:35.498-03:00 level=WARN source=runner.go:186 msg="truncating input prompt" limit=16384 prompt=32058 keep=4 new=16384
+      time=2026-12-06T21:58:38.233-03:00 level=WARN source=runner.go:186 msg="truncating input prompt" limit=16384 prompt=19098 keep=4 new=16384
+      time=2026-12-06T21:58:50.989-03:00 level=WARN source=runner.go:186 msg="truncating input prompt" limit=16384 prompt=54305 keep=4 new=16384
+
+Written: /mnt/share/raphael/MLES/logs/campaign/analysis/context_window_check_20261206_215724.json
+[2026-12-06 22:04:54] context_window_check.py ended with status 0
+[2026-12-06 22:04:54] model server stopped, job ends

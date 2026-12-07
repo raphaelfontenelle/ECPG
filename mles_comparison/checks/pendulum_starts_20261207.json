@@ -1,0 +1,273 @@
+{
+ "written": "2026-12-07 02:03:22",
+ "versions": {
+  "gymnasium": "1.3.0",
+  "numpy": "1.26.4"
+ },
+ "environment": "Pendulum-v1",
+ "threshold_rad": 2.1,
+ "success_level": -150.0,
+ "sources": {
+  "ecpg": "ecpg_heldout_20261203_200902.json",
+  "full": "heldout_20261203_181207.json",
+  "matched": "heldout_cap_20261203_202444.json"
+ },
+ "blocks": {
+  "evaluation": {
+   "seeds": [
+    42,
+    62
+   ],
+   "initial_angle_abs_rad": {
+    "42": 1.7213166198075167,
+    "43": 0.9569244924106747,
+    "44": 2.3714908528176264,
+    "45": 0.45949347150419506,
+    "46": 2.5484868320465894,
+    "47": 1.5192867395739615,
+    "48": 0.7056024818314721,
+    "49": 0.8617125372957187,
+    "50": 1.8059300237536737,
+    "51": 2.7799400150329725,
+    "52": 0.7273601004644747,
+    "53": 3.0716796899077754,
+    "54": 1.743888370807523,
+    "55": 2.0876020407349394,
+    "56": 1.420791872600005,
+    "57": 1.157153539597645,
+    "58": 1.200014255920085,
+    "59": 0.5513316274458793,
+    "60": 1.1040573623527685,
+    "61": 0.7893296737077955,
+    "62": 0.6868788678882345
+   },
+   "starts_above_threshold": [
+    44,
+    46,
+    51,
+    53
+   ]
+  },
+  "heldout": {
+   "seeds": [
+    100,
+    120
+   ],
+   "initial_angle_abs_rad": {
+    "100": 2.1047516455319477,
+    "101": 2.786796939492606,
+    "102": 2.136338635640635,
+    "103": 1.1769459656563421,
+    "104": 2.127265436771248,
+    "105": 0.8683069077965057,
+    "106": 3.0310579499663186,
+    "107": 0.9332787016877384,
+    "108": 2.2367751185961957,
+    "109": 0.27484064942557596,
+    "110": 2.7048661193647425,
+    "111": 2.1761098909548355,
+    "112": 2.4098591048226745,
+    "113": 2.6981373557183517,
+    "114": 1.4318642568158024,
+    "115": 1.2713272875434467,
+    "116": 2.0585614836434862,
+    "117": 2.3562683736158005,
+    "118": 2.706102839933947,
+    "119": 2.8666429850695785,
+    "120": 2.2226237878911657
+   },
+   "starts_above_threshold": [
+    100,
+    101,
+    102,
+    104,
+    106,
+    108,
+    110,
+    111,
+    112,
+    113,
+    117,
+    118,
+    119,
+    120
+   ]
+  }
+ },
+ "groups": [
+  {
+   "group": "ECPG prop",
+   "budget": "full",
+   "runs": 30,
+   "evaluation_up_to_threshold": {
+    "episodes": 510,
+    "above_success_level": 357,
+    "mean_return": -274.7663026023637,
+    "median_return": -124.98580316406976
+   },
+   "evaluation_above_threshold": {
+    "episodes": 120,
+    "above_success_level": 0,
+    "mean_return": -766.5245869620819,
+    "median_return": -435.5261361653668
+   },
+   "heldout_up_to_threshold": {
+    "episodes": 210,
+    "above_success_level": 141,
+    "mean_return": -289.67459274935555,
+    "median_return": -125.46718179887165
+   },
+   "heldout_above_threshold": {
+    "episodes": 420,
+    "above_success_level": 18,
+    "mean_return": -681.9702173006696,
+    "median_return": -370.59364727204513
+   }
+  },
+  {
+   "group": "ECPG prop",
+   "budget": "matched",
+   "runs": 30,
+   "evaluation_up_to_threshold": {
+    "episodes": 510,
+    "above_success_level": 357,
+    "mean_return": -274.7663026023637,
+    "median_return": -124.98580316406976
+   },
+   "evaluation_above_threshold": {
+    "episodes": 120,
+    "above_success_level": 0,
+    "mean_return": -766.5245869620819,
+    "median_return": -435.5261361653668
+   },
+   "heldout_up_to_threshold": {
+    "episodes": 210,
+    "above_success_level": 141,
+    "mean_return": -289.67459274935555,
+    "median_return": -125.46718179887165
+   },
+   "heldout_above_threshold": {
+    "episodes": 420,
+    "above_success_level": 18,
+    "mean_return": -681.9702173006696,
+    "median_return": -370.59364727204513
+   }
+  },
+  {
+   "group": "MLES A",
+   "budget": "full",
+   "runs": 10,
+   "evaluation_up_to_threshold": {
+    "episodes": 170,
+    "above_success_level": 138,
+    "mean_return": -171.11119308504425,
+    "median_return": -124.00612882528242
+   },
+   "evaluation_above_threshold": {
+    "episodes": 40,
+    "above_success_level": 0,
+    "mean_return": -601.5934110201391,
+    "median_return": -434.97222453985864
+   },
+   "heldout_up_to_threshold": {
+    "episodes": 70,
+    "above_success_level": 56,
+    "mean_return": -169.89379000768807,
+    "median_return": -123.02906513965529
+   },
+   "heldout_above_threshold": {
+    "episodes": 140,
+    "above_success_level": 7,
+    "mean_return": -516.5331632252628,
+    "median_return": -353.6456077576678
+   }
+  },
+  {
+   "group": "MLES A",
+   "budget": "matched",
+   "runs": 10,
+   "evaluation_up_to_threshold": {
+    "episodes": 170,
+    "above_success_level": 140,
+    "mean_return": -174.19808290560832,
+    "median_return": -124.14223747241442
+   },
+   "evaluation_above_threshold": {
+    "episodes": 40,
+    "above_success_level": 0,
+    "mean_return": -633.8421498039122,
+    "median_return": -442.6537140590002
+   },
+   "heldout_up_to_threshold": {
+    "episodes": 70,
+    "above_success_level": 58,
+    "mean_return": -184.40772851066063,
+    "median_return": -123.25103272405875
+   },
+   "heldout_above_threshold": {
+    "episodes": 140,
+    "above_success_level": 7,
+    "mean_return": -560.1575726271002,
+    "median_return": -351.6155067760217
+   }
+  },
+  {
+   "group": "MLES B",
+   "budget": "full",
+   "runs": 10,
+   "evaluation_up_to_threshold": {
+    "episodes": 170,
+    "above_success_level": 126,
+    "mean_return": -172.31660482886102,
+    "median_return": -124.4149825138689
+   },
+   "evaluation_above_threshold": {
+    "episodes": 40,
+    "above_success_level": 0,
+    "mean_return": -768.7507749075374,
+    "median_return": -609.9259546024809
+   },
+   "heldout_up_to_threshold": {
+    "episodes": 70,
+    "above_success_level": 53,
+    "mean_return": -185.48081442184878,
+    "median_return": -122.64706405013226
+   },
+   "heldout_above_threshold": {
+    "episodes": 140,
+    "above_success_level": 0,
+    "mean_return": -634.0322228657556,
+    "median_return": -466.8229442719153
+   }
+  },
+  {
+   "group": "MLES B",
+   "budget": "matched",
+   "runs": 10,
+   "evaluation_up_to_threshold": {
+    "episodes": 170,
+    "above_success_level": 129,
+    "mean_return": -169.28654846571922,
+    "median_return": -124.4064283344241
+   },
+   "evaluation_above_threshold": {
+    "episodes": 40,
+    "above_success_level": 0,
+    "mean_return": -745.7288358363677,
+    "median_return": -572.6223546100732
+   },
+   "heldout_up_to_threshold": {
+    "episodes": 70,
+    "above_success_level": 52,
+    "mean_return": -186.08289557498208,
+    "median_return": -123.01128876891185
+   },
+   "heldout_above_threshold": {
+    "episodes": 140,
+    "above_success_level": 0,
+    "mean_return": -618.7544791656679,
+    "median_return": -466.2310889697021
+   }
+  }
+ ]
+}

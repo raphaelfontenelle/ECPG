@@ -1,0 +1,7428 @@
+{
+ "written": "20261206_215724",
+ "node": "lvci-03",
+ "python": "3.11.14",
+ "code": {
+  "folder": "/mnt/share/raphael/EUREKA",
+  "python": [
+   {
+    "file": "config copy.py",
+    "modified": "2025-12-19",
+    "mtime": 1766140646.409664,
+    "lines": [
+     [
+      72,
+      "VIDEO_ANALYSIS_LLM_PROVIDER = 'ollama'"
+     ],
+     [
+      73,
+      "VIDEO_ANALYSIS_LLM_MODEL = 'qwen3-vl:32b'"
+     ],
+     [
+      74,
+      "CODE_GENERATION_LLM_PROVIDER = 'ollama'"
+     ],
+     [
+      75,
+      "CODE_GENERATION_LLM_MODEL = 'qwen3-vl:32b'"
+     ],
+     [
+      166,
+      "NUM_FRAMES_PER_VIDEO = 10  # Default: 20 frames conforme solicitado pelo orientador"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "config.py",
+    "modified": "2025-12-19",
+    "mtime": 1766166770.667069,
+    "lines": [
+     [
+      77,
+      "VIDEO_ANALYSIS_LLM_PROVIDER = 'ollama'"
+     ],
+     [
+      78,
+      "VIDEO_ANALYSIS_LLM_MODEL = 'qwen3-vl:8b'          # 8B para analise de video (leve, rapido)"
+     ],
+     [
+      79,
+      "CODE_GENERATION_LLM_PROVIDER = 'ollama'"
+     ],
+     [
+      80,
+      "CODE_GENERATION_LLM_MODEL = 'qwen3-coder:30b'     # 30B especializado em codigo (melhor qualidade)"
+     ],
+     [
+      123,
+      "NUM_FRAMES_PER_VIDEO = 10  # Default: 20 frames conforme solicitado pelo orientador"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "llava_video_manager.py",
+    "modified": "2025-12-19",
+    "mtime": 1766145981.7656367,
+    "lines": [
+     [
+      68,
+      "indices = np.linspace(0, total_frames - 1, num_frames, dtype=int)"
+     ],
+     [
+      81,
+      "def analyze_video("
+     ],
+     [
+      104,
+      "video_frames = self.read_video_pyav(video_path, num_frames=num_frames)"
+     ],
+     [
+      151,
+      "def analyze_video_behavior("
+     ],
+     [
+      195,
+      "num_frames=8  # LLaVA works well with 8 frames"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "llm_factory.py",
+    "modified": "2025-12-19",
+    "mtime": 1766145981.773637,
+    "lines": [
+     [
+      82,
+      "def analyze_video(self, *args, **kwargs):"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "llm_manager.py",
+    "modified": "2025-12-19",
+    "mtime": 1766145981.7856376,
+    "lines": [
+     [
+      106,
+      "def _extract_python_code(self, text: str) -> str:"
+     ],
+     [
+      189,
+      "def _extract_keyframes_from_video(self, video_path: str, num_frames: int = 5) -> List[str]:"
+     ],
+     [
+      213,
+      "indices = np.linspace(0, total_frames - 1, num_frames, dtype=int)"
+     ],
+     [
+      588,
+      "num_frames = getattr(config, 'NUM_FRAMES_PER_VIDEO', 20)"
+     ],
+     [
+      589,
+      "frames = self._extract_keyframes_from_video(video_path, num_frames=num_frames)"
+     ],
+     [
+      622,
+      "num_frames = getattr(config, 'NUM_FRAMES_PER_VIDEO', 20)"
+     ],
+     [
+      623,
+      "frames = self._extract_keyframes_from_video(video_path, num_frames=num_frames)"
+     ],
+     [
+      1067,
+      "keyframe_paths = self._extract_keyframes_from_video(video_path, num_frames=5)"
+     ],
+     [
+      1433,
+      "def analyze_video(self, video_path: str, env_info: Dict,"
+     ],
+     [
+      1454,
+      "num_frames = getattr(config, 'NUM_FRAMES_PER_VIDEO', 20)"
+     ],
+     [
+      1489,
+      "num_frames = getattr(config, 'NUM_FRAMES_PER_VIDEO', 20)"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "local_llm_wrapper.py",
+    "modified": "2025-12-19",
+    "mtime": 1766145981.7936378,
+    "lines": [
+     [
+      155,
+      "def analyze_video("
+     ],
+     [
+      199,
+      "frame_paths = extract_video_frames("
+     ],
+     [
+      201,
+      "num_frames=config.NUM_FRAMES_PER_VIDEO,"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "ollama_wrapper.py",
+    "modified": "2025-12-19",
+    "mtime": 1766140649.6777933,
+    "lines": [
+     [
+      90,
+      "def _call_ollama("
+     ],
+     [
+      108,
+      "\"options\": {\"num_ctx\": 8192},"
+     ],
+     [
+      122,
+      "f\"{self.host}/api/generate\","
+     ],
+     [
+      145,
+      "def _extract_frames_as_base64(self, video_path: str, num_frames: int = 10) -> List[str]:"
+     ],
+     [
+      154,
+      "'-vf', f'select=not(mod(n\\\\,5)),scale=480:-1',"
+     ],
+     [
+      514,
+      "def analyze_video("
+     ],
+     [
+      539,
+      "num_frames = getattr(config, 'NUM_FRAMES_PER_VIDEO', 10)"
+     ],
+     [
+      540,
+      "frames = self._extract_frames_as_base64(video_path, num_frames)"
+     ],
+     [
+      988,
+      "num_frames = getattr(config, 'NUM_FRAMES_PER_VIDEO', 10)"
+     ],
+     [
+      989,
+      "video_content = self._extract_frames_as_base64(video_path, num_frames)"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "qwen3_vl_manager.py",
+    "modified": "2025-12-19",
+    "mtime": 1766140650.0178068,
+    "lines": [
+     [
+      308,
+      "def analyze_video_from_frames(self, frame_paths: List[str], analysis_prompt: str) -> str:"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_ablation_study.py",
+    "modified": "2026-01-08",
+    "mtime": 1767887650.4375021,
+    "lines": [
+     [
+      65,
+      "\"VIDEO_ANALYSIS_LLM_PROVIDER\": \"ollama\","
+     ],
+     [
+      66,
+      "\"VIDEO_ANALYSIS_LLM_MODEL\": \"qwen3-vl:8b\","
+     ],
+     [
+      67,
+      "\"CODE_GENERATION_LLM_PROVIDER\": \"ollama\","
+     ],
+     [
+      68,
+      "\"CODE_GENERATION_LLM_MODEL\": \"qwen3-coder:30b\","
+     ],
+     [
+      90,
+      "# RETEST DISTRIBUTION (after num_ctx fix):"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "video_analyzer.py",
+    "modified": "2025-12-19",
+    "mtime": 1766146022.5033023,
+    "lines": [
+     [
+      160,
+      "indices = np.linspace(0, len(frames) - 1, num_keyframes, dtype=int)"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "video_frame_extractor.py",
+    "modified": "2025-12-19",
+    "mtime": 1766146022.5113027,
+    "lines": [
+     [
+      112,
+      "start_time = duration * 0.05"
+     ],
+     [
+      113,
+      "end_time = duration * 0.95"
+     ],
+     [
+      230,
+      "def extract_video_frames("
+     ],
+     [
+      253,
+      "num_frames=num_frames,"
+     ],
+     [
+      259,
+      "num_frames=num_frames,"
+     ],
+     [
+      273,
+      "num_frames = int(sys.argv[2]) if len(sys.argv) > 2 else 20"
+     ],
+     [
+      275,
+      "frames = extract_video_frames(video_path, num_frames=num_frames)"
+     ]
+    ],
+    "more": 0
+   }
+  ],
+  "scripts": [
+   {
+    "file": "rebalance_langprop.sh",
+    "modified": "2026-07-11",
+    "mtime": 1783790613.4142213,
+    "lines": [
+     [
+      99,
+      "OLLAMA_HOST=0.0.0.0:${PORT} OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_${JOBNAME}.log 2>&1 &"
+     ],
+     [
+      100,
+      "OLLAMA_PID=\\$!"
+     ],
+     [
+      102,
+      "export OLLAMA_HOST=http://localhost:${PORT}"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "submit_hc_15_30.sh",
+    "modified": "2026-07-11",
+    "mtime": 1783789680.2377148,
+    "lines": [
+     [
+      63,
+      "OLLAMA_HOST=0.0.0.0:${PORT} OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_${JOBNAME}.log 2>&1 &"
+     ],
+     [
+      64,
+      "OLLAMA_PID=\\$!"
+     ],
+     [
+      66,
+      "export OLLAMA_HOST=http://localhost:${PORT}"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "submit_langprop_11_30.sh",
+    "modified": "2026-07-11",
+    "mtime": 1783786565.6797323,
+    "lines": [
+     [
+      57,
+      "OLLAMA_HOST=0.0.0.0:${PORT} OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_${JOBNAME}.log 2>&1 &"
+     ],
+     [
+      58,
+      "OLLAMA_PID=\\$!"
+     ],
+     [
+      60,
+      "export OLLAMA_HOST=http://localhost:${PORT}"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "submit_langprop_runs.sh",
+    "modified": "2026-07-09",
+    "mtime": 1783607865.4906137,
+    "lines": [
+     [
+      64,
+      "OLLAMA_HOST=0.0.0.0:${PORT} OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_${JOBNAME}.log 2>&1 &"
+     ],
+     [
+      65,
+      "OLLAMA_PID=\\$!"
+     ],
+     [
+      67,
+      "export OLLAMA_HOST=http://localhost:${PORT}"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "lp_smoke.sh",
+    "modified": "2026-07-09",
+    "mtime": 1783604403.6330056,
+    "lines": [
+     [
+      22,
+      "OLLAMA_HOST=0.0.0.0:11434 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_lp_smoke.log 2>&1 &"
+     ],
+     [
+      23,
+      "OLLAMA_PID=$!"
+     ],
+     [
+      26,
+      "export OLLAMA_HOST=http://localhost:11434"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "slurm_sw_pod29_lvci05.sh",
+    "modified": "2026-04-24",
+    "mtime": 1777035612.1624424,
+    "lines": [
+     [
+      31,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_fin_05.log 2>&1 &"
+     ],
+     [
+      32,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "slurm_sw_run18_lvci07.sh",
+    "modified": "2026-04-22",
+    "mtime": 1776848554.037587,
+    "lines": [
+     [
+      31,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_fin_07.log 2>&1 &"
+     ],
+     [
+      32,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "slurm_sw_pod29_lvci06.sh",
+    "modified": "2026-04-21",
+    "mtime": 1776811326.3965888,
+    "lines": [
+     [
+      31,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_fin_06.log 2>&1 &"
+     ],
+     [
+      32,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "slurm_sw_run18_lvci06.sh",
+    "modified": "2026-04-21",
+    "mtime": 1776771721.1343496,
+    "lines": [
+     [
+      31,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_fin_06.log 2>&1 &"
+     ],
+     [
+      32,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "slurm_sw_final_lvci07.sh",
+    "modified": "2026-04-17",
+    "mtime": 1776429115.4706025,
+    "lines": [
+     [
+      31,
+      "CUDA_VISIBLE_DEVICES=0 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_fin_07_gpu0.log 2>&1 &"
+     ],
+     [
+      34,
+      "CUDA_VISIBLE_DEVICES=1 OLLAMA_HOST=http://0.0.0.0:11435 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_fin_0"
+     ],
+     [
+      50,
+      "export OLLAMA_HOST=http://0.0.0.0:11435"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "slurm_sw_final_lvci05.sh",
+    "modified": "2026-04-16",
+    "mtime": 1776346832.7300863,
+    "lines": [
+     [
+      31,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_fin_05.log 2>&1 &"
+     ],
+     [
+      32,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "slurm_sw_final_lvci06.sh",
+    "modified": "2026-04-15",
+    "mtime": 1776252712.8575175,
+    "lines": [
+     [
+      31,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_fin_06.log 2>&1 &"
+     ],
+     [
+      32,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "slurm_sw_final_lvci03.sh",
+    "modified": "2026-04-15",
+    "mtime": 1776252712.3614984,
+    "lines": [
+     [
+      31,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_fin_03.log 2>&1 &"
+     ],
+     [
+      32,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "slurm_sw_fix_lvci07.sh",
+    "modified": "2026-04-14",
+    "mtime": 1776176167.218631,
+    "lines": [
+     [
+      39,
+      "CUDA_VISIBLE_DEVICES=0 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_fix_07_gpu0.log 2>&1 &"
+     ],
+     [
+      43,
+      "CUDA_VISIBLE_DEVICES=1 OLLAMA_HOST=0.0.0.0:11435 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_fix_07_gpu1."
+     ],
+     [
+      62,
+      "export OLLAMA_HOST=0.0.0.0:11435"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "slurm_hc_fix_lvci03.sh",
+    "modified": "2026-04-14",
+    "mtime": 1776175508.8052647,
+    "lines": [
+     [
+      31,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_hc_fix_03.log 2>&1 &"
+     ],
+     [
+      32,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "slurm_pend_fix_lvci06.sh",
+    "modified": "2026-04-14",
+    "mtime": 1776174614.7548532,
+    "lines": [
+     [
+      31,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_pend_fix_06.log 2>&1 &"
+     ],
+     [
+      32,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "slurm_swimmer_lvci05.sh",
+    "modified": "2026-04-13",
+    "mtime": 1776096236.6105304,
+    "lines": [
+     [
+      40,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_05.log 2>&1 &"
+     ],
+     [
+      41,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "slurm_hc_v3_lvci03.sh",
+    "modified": "2026-04-13",
+    "mtime": 1776096186.3245804,
+    "lines": [
+     [
+      26,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_hc_03.log 2>&1 &"
+     ],
+     [
+      27,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "slurm_swim_v3_lvci07.sh",
+    "modified": "2026-04-10",
+    "mtime": 1775844280.7026293,
+    "lines": [
+     [
+      41,
+      "CUDA_VISIBLE_DEVICES=0 OLLAMA_HOST=0.0.0.0:11435 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_v3_07_gpu0.l"
+     ],
+     [
+      45,
+      "CUDA_VISIBLE_DEVICES=1 OLLAMA_HOST=0.0.0.0:11436 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_v3_07_gpu1.l"
+     ],
+     [
+      49,
+      "OLLAMA_HOST=http://localhost:11435 ~/bin/ollama list"
+     ],
+     [
+      50,
+      "OLLAMA_HOST=http://localhost:11436 ~/bin/ollama list"
+     ],
+     [
+      54,
+      "export OLLAMA_HOST=http://localhost:11435"
+     ],
+     [
+      66,
+      "export OLLAMA_HOST=http://localhost:11436"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "slurm_abl_fix_lvci06.sh",
+    "modified": "2026-04-09",
+    "mtime": 1775737773.9858012,
+    "lines": [
+     [
+      38,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_abl_fix_06.log 2>&1 &"
+     ],
+     [
+      39,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "slurm_abl_fix_lvci05.sh",
+    "modified": "2026-04-09",
+    "mtime": 1775737760.7852912,
+    "lines": [
+     [
+      38,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_abl_fix_05.log 2>&1 &"
+     ],
+     [
+      39,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "slurm_swimmer_lvci03.sh",
+    "modified": "2026-04-07",
+    "mtime": 1775551009.3603349,
+    "lines": [
+     [
+      40,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_03.log 2>&1 &"
+     ],
+     [
+      41,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "slurm_swimmer_lvci06.sh",
+    "modified": "2026-04-03",
+    "mtime": 1775225616.9711876,
+    "lines": [
+     [
+      40,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_sw_06.log 2>&1 &"
+     ],
+     [
+      41,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "slurm_abl_fix_easter_lvci03.sh",
+    "modified": "2026-04-03",
+    "mtime": 1775225616.8391826,
+    "lines": [
+     [
+      38,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_abl_fix_03.log 2>&1 &"
+     ],
+     [
+      39,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "slurm_pendulum_redo_lvci05.sh",
+    "modified": "2026-03-30",
+    "mtime": 1774861593.147448,
+    "lines": [
+     [
+      40,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > /mnt/share/raphael/EUREKA/logs/ollama_pend_redo_05.log 2>&1 &"
+     ],
+     [
+      41,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "generate_slurm_scripts.sh",
+    "modified": "2026-01-23",
+    "mtime": 1769182515.609074,
+    "lines": [
+     [
+      84,
+      "export OLLAMA_HOST=http://localhost:${PORT}"
+     ],
+     [
+      96,
+      "CUDA_VISIBLE_DEVICES=${GPU} OLLAMA_HOST=0.0.0.0:${PORT} OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_part${PART}.log 2>&1 &"
+     ],
+     [
+      97,
+      "OLLAMA_PID=\\$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "complete_hc_run07_v3.sh",
+    "modified": "2026-01-21",
+    "mtime": 1768995360.7805293,
+    "lines": [
+     [
+      21,
+      "OLLAMA_HOST=0.0.0.0:11434 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_hc07_v3.log 2>&1 &"
+     ],
+     [
+      22,
+      "OLLAMA_PID=$!"
+     ],
+     [
+      25,
+      "export OLLAMA_HOST=http://localhost:11434"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "complete_pend_run07_gpu0.sh",
+    "modified": "2026-01-20",
+    "mtime": 1768903944.139436,
+    "lines": [
+     [
+      22,
+      "OLLAMA_HOST=0.0.0.0:11436 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_pend07_gpu0.log 2>&1 &"
+     ],
+     [
+      23,
+      "OLLAMA_PID=$!"
+     ],
+     [
+      26,
+      "export OLLAMA_HOST=http://localhost:11436"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "pend_run07.sh",
+    "modified": "2026-01-19",
+    "mtime": 1768859940.1036851,
+    "lines": [
+     [
+      33,
+      "OLLAMA_HOST=0.0.0.0:11434 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_pend_run07.log 2>&1 &"
+     ],
+     [
+      34,
+      "OLLAMA_PID=$!"
+     ],
+     [
+      37,
+      "OLLAMA_HOST=http://localhost:11434 ~/bin/ollama list"
+     ],
+     [
+      38,
+      "export OLLAMA_HOST=http://localhost:11434"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "finish_gpu0.sh",
+    "modified": "2026-01-19",
+    "mtime": 1768827664.6769557,
+    "lines": [
+     [
+      38,
+      "OLLAMA_HOST=0.0.0.0:11434 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_finish_gpu0.log 2>&1 &"
+     ],
+     [
+      39,
+      "OLLAMA_PID=$!"
+     ],
+     [
+      42,
+      "OLLAMA_HOST=http://localhost:11434 ~/bin/ollama list"
+     ],
+     [
+      43,
+      "export OLLAMA_HOST=http://localhost:11434"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "finish_gpu1.sh",
+    "modified": "2026-01-19",
+    "mtime": 1768827664.52895,
+    "lines": [
+     [
+      38,
+      "OLLAMA_HOST=0.0.0.0:11435 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_finish_gpu1.log 2>&1 &"
+     ],
+     [
+      39,
+      "OLLAMA_PID=$!"
+     ],
+     [
+      42,
+      "OLLAMA_HOST=http://localhost:11435 ~/bin/ollama list"
+     ],
+     [
+      43,
+      "export OLLAMA_HOST=http://localhost:11435"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "continue_orphans.sh",
+    "modified": "2026-01-18",
+    "mtime": 1768736342.7309606,
+    "lines": [
+     [
+      39,
+      "OLLAMA_HOST=0.0.0.0:11434 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_orphans.log 2>&1 &"
+     ],
+     [
+      40,
+      "OLLAMA_PID=$!"
+     ],
+     [
+      44,
+      "OLLAMA_HOST=http://localhost:11434 ~/bin/ollama list"
+     ],
+     [
+      46,
+      "export OLLAMA_HOST=http://localhost:11434"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "hc_run07_v3.sh",
+    "modified": "2026-01-18",
+    "mtime": 1768735518.3752475,
+    "lines": [
+     [
+      33,
+      "OLLAMA_HOST=0.0.0.0:11434 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_hc_run07_v3.log 2>&1 &"
+     ],
+     [
+      34,
+      "OLLAMA_PID=$!"
+     ],
+     [
+      38,
+      "OLLAMA_HOST=http://localhost:11434 ~/bin/ollama list"
+     ],
+     [
+      40,
+      "export OLLAMA_HOST=http://localhost:11434"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "redo_all_lvci03.sh",
+    "modified": "2026-01-17",
+    "mtime": 1768649509.4332135,
+    "lines": [
+     [
+      33,
+      "OLLAMA_HOST=0.0.0.0:11434 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_redo_all.log 2>&1 &"
+     ],
+     [
+      34,
+      "OLLAMA_PID=$!"
+     ],
+     [
+      38,
+      "OLLAMA_HOST=http://localhost:11434 ~/bin/ollama list"
+     ],
+     [
+      40,
+      "export OLLAMA_HOST=http://localhost:11434"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "swim_redo1_lvci05.sh",
+    "modified": "2026-01-17",
+    "mtime": 1768648047.1267967,
+    "lines": [
+     [
+      33,
+      "OLLAMA_HOST=0.0.0.0:11434 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_swim_redo1.log 2>&1 &"
+     ],
+     [
+      34,
+      "OLLAMA_PID=$!"
+     ],
+     [
+      38,
+      "OLLAMA_HOST=http://localhost:11434 ~/bin/ollama list"
+     ],
+     [
+      40,
+      "export OLLAMA_HOST=http://localhost:11434"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "swim_redo2_lvci06.sh",
+    "modified": "2026-01-17",
+    "mtime": 1768648046.9267888,
+    "lines": [
+     [
+      33,
+      "OLLAMA_HOST=0.0.0.0:11434 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_swim_redo2.log 2>&1 &"
+     ],
+     [
+      34,
+      "OLLAMA_PID=$!"
+     ],
+     [
+      38,
+      "OLLAMA_HOST=http://localhost:11434 ~/bin/ollama list"
+     ],
+     [
+      40,
+      "export OLLAMA_HOST=http://localhost:11434"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "redo_bad_runs.sh",
+    "modified": "2026-01-16",
+    "mtime": 1768563325.1579363,
+    "lines": [
+     [
+      39,
+      "OLLAMA_HOST=0.0.0.0:11434 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_redo_ruins.log 2>&1 &"
+     ],
+     [
+      40,
+      "OLLAMA_PID=$!"
+     ],
+     [
+      44,
+      "OLLAMA_HOST=http://localhost:11434 ~/bin/ollama list"
+     ],
+     [
+      46,
+      "export OLLAMA_HOST=http://localhost:11434"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "hc_redo_runs.sh",
+    "modified": "2026-01-16",
+    "mtime": 1768562686.3376398,
+    "lines": [
+     [
+      38,
+      "OLLAMA_HOST=0.0.0.0:11434 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_hc_redo.log 2>&1 &"
+     ],
+     [
+      39,
+      "OLLAMA_PID=$!"
+     ],
+     [
+      43,
+      "OLLAMA_HOST=http://localhost:11434 ~/bin/ollama list"
+     ],
+     [
+      45,
+      "export OLLAMA_HOST=http://localhost:11434"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "resume_incomplete_runs.sh",
+    "modified": "2026-01-15",
+    "mtime": 1768494853.155394,
+    "lines": [
+     [
+      40,
+      "OLLAMA_HOST=0.0.0.0:11434 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_resume.log 2>&1 &"
+     ],
+     [
+      41,
+      "OLLAMA_PID=$!"
+     ],
+     [
+      45,
+      "OLLAMA_HOST=http://localhost:11434 ~/bin/ollama list"
+     ],
+     [
+      47,
+      "export OLLAMA_HOST=http://localhost:11434"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "complete_swimmer_lvci07.sh",
+    "modified": "2026-01-15",
+    "mtime": 1768488673.927389,
+    "lines": [
+     [
+      36,
+      "CUDA_VISIBLE_DEVICES=0 OLLAMA_HOST=0.0.0.0:11434 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_swim_gpu0.log 2>&1 &"
+     ],
+     [
+      40,
+      "CUDA_VISIBLE_DEVICES=1 OLLAMA_HOST=0.0.0.0:11435 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_swim_gpu1.log 2>&1 &"
+     ],
+     [
+      47,
+      "OLLAMA_HOST=http://localhost:11434 ~/bin/ollama list"
+     ],
+     [
+      48,
+      "OLLAMA_HOST=http://localhost:11435 ~/bin/ollama list"
+     ],
+     [
+      55,
+      "export OLLAMA_HOST=http://localhost:11434"
+     ],
+     [
+      91,
+      "export OLLAMA_HOST=http://localhost:11435"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "complete_hc_pendulum_lvci02.sh",
+    "modified": "2026-01-15",
+    "mtime": 1768488673.3993688,
+    "lines": [
+     [
+      38,
+      "CUDA_VISIBLE_DEVICES=0 OLLAMA_HOST=0.0.0.0:11435 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_hc_pend_gpu0.log 2>&1 &"
+     ],
+     [
+      42,
+      "CUDA_VISIBLE_DEVICES=1 OLLAMA_HOST=0.0.0.0:11436 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_hc_pend_gpu1.log 2>&1 &"
+     ],
+     [
+      49,
+      "OLLAMA_HOST=http://localhost:11435 ~/bin/ollama list"
+     ],
+     [
+      51,
+      "OLLAMA_HOST=http://localhost:11436 ~/bin/ollama list"
+     ],
+     [
+      58,
+      "export OLLAMA_HOST=http://localhost:11435"
+     ],
+     [
+      147,
+      "export OLLAMA_HOST=http://localhost:11436"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_lunarlander_30gen.sh",
+    "modified": "2026-01-11",
+    "mtime": 1768147613.0199285,
+    "lines": [
+     [
+      26,
+      "export OLLAMA_HOST=http://localhost:11435"
+     ],
+     [
+      42,
+      "CUDA_VISIBLE_DEVICES=0 OLLAMA_HOST=0.0.0.0:11435 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_lunar_30gen.log 2>&1 &"
+     ],
+     [
+      43,
+      "OLLAMA_PID=$!"
+     ],
+     [
+      49,
+      "OLLAMA_HOST=http://localhost:11435 ~/bin/ollama list"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_reacher_30gen.sh",
+    "modified": "2026-01-11",
+    "mtime": 1768147612.9359252,
+    "lines": [
+     [
+      26,
+      "export OLLAMA_HOST=http://localhost:11435"
+     ],
+     [
+      42,
+      "CUDA_VISIBLE_DEVICES=0 OLLAMA_HOST=0.0.0.0:11435 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_reacher_30gen.log 2>&1 &"
+     ],
+     [
+      43,
+      "OLLAMA_PID=$!"
+     ],
+     [
+      49,
+      "OLLAMA_HOST=http://localhost:11435 ~/bin/ollama list"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_halfcheetah_30gen_servidor02.sh",
+    "modified": "2026-01-11",
+    "mtime": 1768138235.8824208,
+    "lines": [
+     [
+      40,
+      "CUDA_VISIBLE_DEVICES=0 OLLAMA_HOST=0.0.0.0:11435 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_hc_gpu0.log 2>&1 &"
+     ],
+     [
+      44,
+      "CUDA_VISIBLE_DEVICES=1 OLLAMA_HOST=0.0.0.0:11436 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_hc_gpu1.log 2>&1 &"
+     ],
+     [
+      51,
+      "OLLAMA_HOST=http://localhost:11435 ~/bin/ollama list"
+     ],
+     [
+      53,
+      "OLLAMA_HOST=http://localhost:11436 ~/bin/ollama list"
+     ],
+     [
+      60,
+      "export OLLAMA_HOST=http://localhost:11435"
+     ],
+     [
+      98,
+      "export OLLAMA_HOST=http://localhost:11436"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_eureka_30gen_dual.sh",
+    "modified": "2026-01-11",
+    "mtime": 1768134845.2207782,
+    "lines": [
+     [
+      40,
+      "CUDA_VISIBLE_DEVICES=0 OLLAMA_HOST=0.0.0.0:11434 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_gpu0.log 2>&1 &"
+     ],
+     [
+      44,
+      "CUDA_VISIBLE_DEVICES=1 OLLAMA_HOST=0.0.0.0:11435 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > logs/ollama_gpu1.log 2>&1 &"
+     ],
+     [
+      51,
+      "OLLAMA_HOST=http://localhost:11434 ~/bin/ollama list"
+     ],
+     [
+      53,
+      "OLLAMA_HOST=http://localhost:11435 ~/bin/ollama list"
+     ],
+     [
+      60,
+      "export OLLAMA_HOST=http://localhost:11434"
+     ],
+     [
+      98,
+      "export OLLAMA_HOST=http://localhost:11435"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_pendulum_30gen.sh",
+    "modified": "2026-01-11",
+    "mtime": 1768134189.0796654,
+    "lines": [
+     [
+      25,
+      "export OLLAMA_HOST=http://localhost:11435"
+     ],
+     [
+      35,
+      "CUDA_VISIBLE_DEVICES=1 OLLAMA_HOST=0.0.0.0:11435 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve &"
+     ],
+     [
+      36,
+      "OLLAMA_PID=$!"
+     ],
+     [
+      41,
+      "OLLAMA_HOST=localhost:11435 ~/bin/ollama list"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_swimmer_30gen.sh",
+    "modified": "2026-01-11",
+    "mtime": 1768134175.051128,
+    "lines": [
+     [
+      25,
+      "export OLLAMA_HOST=http://localhost:11434"
+     ],
+     [
+      35,
+      "CUDA_VISIBLE_DEVICES=0 OLLAMA_HOST=0.0.0.0:11434 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve &"
+     ],
+     [
+      36,
+      "OLLAMA_PID=$!"
+     ],
+     [
+      41,
+      "OLLAMA_HOST=localhost:11434 ~/bin/ollama list"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_BL2_10runs.sh",
+    "modified": "2026-01-08",
+    "mtime": 1767902438.2229493,
+    "lines": [
+     [
+      27,
+      "export OLLAMA_HOST=http://localhost:11435"
+     ],
+     [
+      34,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models OLLAMA_HOST=0.0.0.0:11435 ./bin/ollama serve > ollama_BL2_10runs.log 2>&1 &"
+     ],
+     [
+      35,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_swimmer_pod_rep_good_video.sh",
+    "modified": "2026-01-08",
+    "mtime": 1767901719.9633646,
+    "lines": [
+     [
+      27,
+      "export OLLAMA_HOST=http://localhost:11434"
+     ],
+     [
+      36,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_swim_podrep.log 2>&1 &"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_halfcheetah_30gen.sh",
+    "modified": "2026-01-08",
+    "mtime": 1767901503.76705,
+    "lines": [
+     [
+      27,
+      "export OLLAMA_HOST=http://localhost:11434"
+     ],
+     [
+      36,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_hc30gen.log 2>&1 &"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_ablation_BL2.sh",
+    "modified": "2026-01-08",
+    "mtime": 1767891676.2764986,
+    "lines": [
+     [
+      27,
+      "export OLLAMA_HOST=http://localhost:11435"
+     ],
+     [
+      34,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models OLLAMA_HOST=0.0.0.0:11435 ./bin/ollama serve > ollama_BL2.log 2>&1 &"
+     ],
+     [
+      35,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "swim_lvci06_demo.sh",
+    "modified": "2026-01-05",
+    "mtime": 1767631021.0,
+    "lines": [
+     [
+      25,
+      "pkill -f \"ollama serve\" 2>/dev/null || true"
+     ],
+     [
+      28,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_lvci06.log 2>&1 &"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "swim_lvci05_demo.sh",
+    "modified": "2026-01-05",
+    "mtime": 1767631009.0,
+    "lines": [
+     [
+      25,
+      "pkill -f \"ollama serve\" 2>/dev/null || true"
+     ],
+     [
+      28,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_lvci05.log 2>&1 &"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "swim_lvci03_prop.sh",
+    "modified": "2026-01-05",
+    "mtime": 1767630998.0,
+    "lines": [
+     [
+      25,
+      "pkill -f \"ollama serve\" 2>/dev/null || true"
+     ],
+     [
+      28,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_lvci03.log 2>&1 &"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "swim_lvci01_demo.sh",
+    "modified": "2026-01-05",
+    "mtime": 1767630988.0,
+    "lines": [
+     [
+      25,
+      "pkill -f \"ollama serve\" 2>/dev/null || true"
+     ],
+     [
+      28,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_lvci01.log 2>&1 &"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "swim_lvci04_demo_v2.sh",
+    "modified": "2026-01-05",
+    "mtime": 1767620541.5298176,
+    "lines": [
+     [
+      25,
+      "pkill -f \"ollama serve\" 2>/dev/null || true"
+     ],
+     [
+      28,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_lvci04.log 2>&1 &"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "swim_lvci02_prop_2gpu.sh",
+    "modified": "2026-01-05",
+    "mtime": 1767620241.9543066,
+    "lines": [
+     [
+      30,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models OLLAMA_HOST=0.0.0.0:11435 ./bin/ollama serve > ollama_lvci02_2gpu.log 2>&1 &"
+     ],
+     [
+      31,
+      "OLLAMA_PID=$!"
+     ],
+     [
+      53,
+      "CUDA_VISIBLE_DEVICES=$GPU OLLAMA_HOST=http://localhost:11435 python main.py \\"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "swim_lvci02_prop_port11435.sh",
+    "modified": "2026-01-05",
+    "mtime": 1767616225.0407832,
+    "lines": [
+     [
+      25,
+      "export OLLAMA_HOST=127.0.0.1:11435"
+     ],
+     [
+      29,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models OLLAMA_HOST=127.0.0.1:11435 ./bin/ollama serve > ollama_lvci02_11435.log 2>&1 &"
+     ],
+     [
+      47,
+      "OLLAMA_HOST=127.0.0.1:11435 python main.py \\"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "swim_lvci04_demo.sh",
+    "modified": "2026-01-05",
+    "mtime": 1767615492.0,
+    "lines": [
+     [
+      25,
+      "pkill -f \"ollama serve\" 2>/dev/null || true"
+     ],
+     [
+      28,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_lvci04.log 2>&1 &"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "swim_lvci02_prop.sh",
+    "modified": "2026-01-05",
+    "mtime": 1767615474.0,
+    "lines": [
+     [
+      25,
+      "pkill -f \"ollama serve\" 2>/dev/null || true"
+     ],
+     [
+      28,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_lvci02.log 2>&1 &"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "swim_lvci01_prop.sh",
+    "modified": "2026-01-05",
+    "mtime": 1767615466.0,
+    "lines": [
+     [
+      25,
+      "pkill -f \"ollama serve\" 2>/dev/null || true"
+     ],
+     [
+      28,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_lvci01.log 2>&1 &"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_eureka_swimmer.sh",
+    "modified": "2026-01-04",
+    "mtime": 1767526341.6818478,
+    "lines": [
+     [
+      31,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_swimmer.log 2>&1 &"
+     ],
+     [
+      32,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_new_envs_complete.sh",
+    "modified": "2025-12-27",
+    "mtime": 1766846161.2040365,
+    "lines": [
+     [
+      32,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve &"
+     ],
+     [
+      33,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_new_envs_all_lvci06.sh",
+    "modified": "2025-12-20",
+    "mtime": 1766264854.0914826,
+    "lines": [
+     [
+      65,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve &"
+     ],
+     [
+      66,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_ablation_batch_lvci07_gpu0.sh",
+    "modified": "2025-12-19",
+    "mtime": 1766178436.4779031,
+    "lines": [
+     [
+      19,
+      "OLLAMA_HOST=127.0.0.1:11434 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > ~/ollama_lvci07_gpu0.log 2>&1 &"
+     ],
+     [
+      20,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_ablation_batch_lvci07_gpu1.sh",
+    "modified": "2025-12-19",
+    "mtime": 1766178334.7418401,
+    "lines": [
+     [
+      19,
+      "OLLAMA_HOST=127.0.0.1:11435 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > ~/ollama_lvci07_gpu1.log 2>&1 &"
+     ],
+     [
+      20,
+      "OLLAMA_PID=$!"
+     ],
+     [
+      23,
+      "export OLLAMA_HOST=http://127.0.0.1:11435"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_ablation_batch_lvci03.sh",
+    "modified": "2025-12-19",
+    "mtime": 1766178315.1890593,
+    "lines": [
+     [
+      18,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ~/bin/ollama serve > ~/ollama_lvci03.log 2>&1 &"
+     ],
+     [
+      19,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "test_cleanup.sh",
+    "modified": "2025-12-19",
+    "mtime": 1766144965.6489334,
+    "lines": [
+     [
+      22,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_test.log 2>&1 &"
+     ],
+     [
+      23,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_halfcheetah_podrep.sh",
+    "modified": "2025-12-18",
+    "mtime": 1766061427.9147375,
+    "lines": [
+     [
+      21,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_hc_podrep.log 2>&1 &"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_retest_lvci07.sh",
+    "modified": "2025-12-17",
+    "mtime": 1765972104.2659123,
+    "lines": [
+     [
+      31,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_retest07.log 2>&1 &"
+     ],
+     [
+      32,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_retest_lvci05.sh",
+    "modified": "2025-12-17",
+    "mtime": 1765972104.101906,
+    "lines": [
+     [
+      31,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_retest05.log 2>&1 &"
+     ],
+     [
+      32,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_retest_lvci03.sh",
+    "modified": "2025-12-17",
+    "mtime": 1765972103.9819014,
+    "lines": [
+     [
+      31,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_retest03.log 2>&1 &"
+     ],
+     [
+      32,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_halfcheetah_prop.sh",
+    "modified": "2025-12-16",
+    "mtime": 1765903964.2323847,
+    "lines": [
+     [
+      21,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_hc.log 2>&1 &"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_inverted_pendulum.sh",
+    "modified": "2025-12-16",
+    "mtime": 1765899317.243821,
+    "lines": [
+     [
+      29,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_invpend.log 2>&1 &"
+     ],
+     [
+      30,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_new_envs.sh",
+    "modified": "2025-12-16",
+    "mtime": 1765893397.737769,
+    "lines": [
+     [
+      30,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_new_envs.log 2>&1 &"
+     ],
+     [
+      31,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_ablation_part1.sh",
+    "modified": "2025-12-16",
+    "mtime": 1765882025.7682548,
+    "lines": [
+     [
+      31,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_ablation1.log 2>&1 &"
+     ],
+     [
+      32,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_ablation_part2.sh",
+    "modified": "2025-12-14",
+    "mtime": 1765745813.6088526,
+    "lines": [
+     [
+      46,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_ablation2.log 2>&1 &"
+     ],
+     [
+      47,
+      "OLLAMA_PID=$!"
+     ],
+     [
+      60,
+      "# export OLLAMA_HOST=http://127.0.0.1:11434"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_test_reacher.sh",
+    "modified": "2025-12-14",
+    "mtime": 1765734406.9379475,
+    "lines": [
+     [
+      21,
+      "OLLAMA_HOST=0.0.0.0:11435 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_slurm.log 2>&1 &"
+     ],
+     [
+      22,
+      "OLLAMA_PID=$!"
+     ],
+     [
+      23,
+      "export OLLAMA_HOST=http://localhost:11435"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_eureka_ollama.sh",
+    "modified": "2025-12-14",
+    "mtime": 1765721191.4445462,
+    "lines": [
+     [
+      18,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_slurm.log 2>&1 &"
+     ],
+     [
+      19,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_lunar_60gen_lvci01.sh",
+    "modified": "2025-12-10",
+    "mtime": 1765377342.3920557,
+    "lines": [
+     [
+      28,
+      "export OLLAMA_MODELS=/mnt/share/raphael/ollama_models"
+     ],
+     [
+      30,
+      "/mnt/share/raphael/bin/ollama serve > logs/ollama_60gen_lvci01.log 2>&1 &"
+     ],
+     [
+      31,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "test_elitism_fix.sh",
+    "modified": "2025-12-10",
+    "mtime": 1765359895.3698545,
+    "lines": [
+     [
+      28,
+      "pkill -9 -f \"ollama serve\" 2>/dev/null || true"
+     ],
+     [
+      41,
+      "export OLLAMA_MODELS=/mnt/share/raphael/ollama_models"
+     ],
+     [
+      42,
+      "export OLLAMA_MAX_LOADED_MODELS=2"
+     ],
+     [
+      43,
+      "export OLLAMA_NUM_PARALLEL=1"
+     ],
+     [
+      44,
+      "export OLLAMA_KEEP_ALIVE=5m"
+     ],
+     [
+      46,
+      "/mnt/share/raphael/bin/ollama serve > ollama_test_${SLURM_JOB_ID}.log 2>&1 &"
+     ],
+     [
+      47,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_lunar_60gen_maxiter5_lvci07.sh",
+    "modified": "2025-12-09",
+    "mtime": 1765306706.2516513,
+    "lines": [
+     [
+      18,
+      "export OLLAMA_MODELS=/mnt/share/raphael/ollama_models"
+     ],
+     [
+      19,
+      "/mnt/share/raphael/bin/ollama serve > ollama_60gen.log 2>&1 &"
+     ],
+     [
+      20,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_lunar_60gen_maxiter5.sh",
+    "modified": "2025-12-09",
+    "mtime": 1765305223.678773,
+    "lines": [
+     [
+      18,
+      "export OLLAMA_MODELS=/mnt/share/raphael/ollama_models"
+     ],
+     [
+      19,
+      "/mnt/share/raphael/bin/ollama serve > ollama_60gen.log 2>&1 &"
+     ],
+     [
+      20,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_lunar_60gen.sh",
+    "modified": "2025-12-09",
+    "mtime": 1765304049.1697323,
+    "lines": [
+     [
+      18,
+      "export OLLAMA_MODELS=/mnt/share/raphael/ollama_models"
+     ],
+     [
+      19,
+      "/mnt/share/raphael/bin/ollama serve > ollama_60gen.log 2>&1 &"
+     ],
+     [
+      20,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_metrics_direct.sh",
+    "modified": "2025-12-09",
+    "mtime": 1765274935.1874678,
+    "lines": [
+     [
+      18,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_metrics.log 2>&1 &"
+     ],
+     [
+      19,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_metrics_only.sh",
+    "modified": "2025-12-09",
+    "mtime": 1765273285.2519987,
+    "lines": [
+     [
+      17,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_metrics.log 2>&1 &"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "test_bug_fix.sh",
+    "modified": "2025-12-04",
+    "mtime": 1764885832.5048823,
+    "lines": [
+     [
+      18,
+      "export OLLAMA_MODELS=/mnt/share/raphael/ollama_models"
+     ],
+     [
+      19,
+      "~/bin/ollama serve > ollama_test.log 2>&1 &"
+     ],
+     [
+      20,
+      "OLLAMA_PID=$!"
+     ],
+     [
+      28,
+      "pkill -f \"ollama serve\" || true"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_eureka_robust.sh",
+    "modified": "2025-12-04",
+    "mtime": 1764846997.3453007,
+    "lines": [
+     [
+      24,
+      "pkill -9 -f \"ollama serve\" 2>/dev/null || true"
+     ],
+     [
+      41,
+      "export OLLAMA_MAX_LOADED_MODELS=1"
+     ],
+     [
+      42,
+      "export OLLAMA_NUM_PARALLEL=1"
+     ],
+     [
+      43,
+      "export OLLAMA_KEEP_ALIVE=5m"
+     ],
+     [
+      50,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_job_${SLURM_JOB_ID}.log 2>&1 &"
+     ],
+     [
+      51,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_eureka_30b.sh",
+    "modified": "2025-12-04",
+    "mtime": 1764843071.9417458,
+    "lines": [
+     [
+      24,
+      "pkill -9 -f \"ollama serve\" 2>/dev/null || true"
+     ],
+     [
+      41,
+      "export OLLAMA_MAX_LOADED_MODELS=1"
+     ],
+     [
+      42,
+      "export OLLAMA_NUM_PARALLEL=1"
+     ],
+     [
+      43,
+      "export OLLAMA_KEEP_ALIVE=5m"
+     ],
+     [
+      50,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_job_${SLURM_JOB_ID}.log 2>&1 &"
+     ],
+     [
+      51,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_eureka_robust_FIXED.sh",
+    "modified": "2025-12-03",
+    "mtime": 1764805830.0349822,
+    "lines": [
+     [
+      24,
+      "pkill -9 -f \"ollama serve\" 2>/dev/null || true"
+     ],
+     [
+      41,
+      "export OLLAMA_MAX_LOADED_MODELS=1"
+     ],
+     [
+      42,
+      "export OLLAMA_NUM_PARALLEL=1"
+     ],
+     [
+      43,
+      "export OLLAMA_KEEP_ALIVE=5m"
+     ],
+     [
+      50,
+      "OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_job_${SLURM_JOB_ID}.log 2>&1 &"
+     ],
+     [
+      51,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "monitor_slurm.sh",
+    "modified": "2025-12-03",
+    "mtime": 1764800236.1557777,
+    "lines": [
+     [
+      95,
+      "OLLAMA_PID=$(pgrep -f \"ollama serve\" | head -1)"
+     ]
+    ],
+    "more": 0
+   },
+   {
+    "file": "run_eureka_ollama_fixed.sh",
+    "modified": "2025-12-02",
+    "mtime": 1764668064.133523,
+    "lines": [
+     [
+      17,
+      "pkill -f \"ollama serve\" || true"
+     ],
+     [
+      22,
+      "CUDA_VISIBLE_DEVICES=0,1 OLLAMA_MODELS=/mnt/share/raphael/ollama_models ./bin/ollama serve > ollama_slurm.log 2>&1 &"
+     ],
+     [
+      23,
+      "OLLAMA_PID=$!"
+     ]
+    ],
+    "more": 0
+   }
+  ],
+  "problem": null
+ },
+ "server_logs": [
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_30gen_lvci02_gpu0.log",
+   "bytes": 0,
+   "modified": "2026-03-24",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_30gen_lvci02_gpu1.log",
+   "bytes": 0,
+   "modified": "2026-03-24",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_30gen_lvci03.log",
+   "bytes": 0,
+   "modified": "2026-03-24",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_30gen_lvci05.log",
+   "bytes": 0,
+   "modified": "2026-03-24",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_30gen_lvci05_swimmer.log",
+   "bytes": 0,
+   "modified": "2026-03-24",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_30gen_lvci07_gpu0.log",
+   "bytes": 0,
+   "modified": "2026-03-23",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_30gen_lvci07_gpu1.log",
+   "bytes": 0,
+   "modified": "2026-03-23",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_60gen_lvci01.log",
+   "bytes": 0,
+   "modified": "2025-12-11",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_abl20_gpu0.log",
+   "bytes": 0,
+   "modified": "2026-03-24",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_abl20_gpu1.log",
+   "bytes": 0,
+   "modified": "2026-03-24",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_abl20_lvci01.log",
+   "bytes": 0,
+   "modified": "2026-03-08",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_abl20_lvci01_reforco.log",
+   "bytes": 0,
+   "modified": "2026-03-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_abl20_lvci03_final.log",
+   "bytes": 0,
+   "modified": "2026-03-23",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_abl20_lvci03_reforco.log",
+   "bytes": 0,
+   "modified": "2026-03-18",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_abl20_lvci04.log",
+   "bytes": 0,
+   "modified": "2026-03-05",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_abl20_lvci04_final.log",
+   "bytes": 0,
+   "modified": "2026-03-21",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_abl20_lvci04_reforco.log",
+   "bytes": 0,
+   "modified": "2026-03-19",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_abl20_lvci05.log",
+   "bytes": 0,
+   "modified": "2026-03-15",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_abl20_lvci05_fase2.log",
+   "bytes": 0,
+   "modified": "2026-03-24",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_abl20_lvci07_gpu0.log",
+   "bytes": 0,
+   "modified": "2026-03-23",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_abl20_lvci07_gpu1.log",
+   "bytes": 0,
+   "modified": "2026-03-22",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_abl20_lvci08.log",
+   "bytes": 0,
+   "modified": "2026-03-06",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_abl_fix_03.log",
+   "bytes": 0,
+   "modified": "2026-04-13",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_abl_fix_05.log",
+   "bytes": 0,
+   "modified": "2026-04-13",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_abl_fix_06.log",
+   "bytes": 0,
+   "modified": "2026-04-13",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_ablation_fix_final.log",
+   "bytes": 0,
+   "modified": "2026-03-31",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_finish_gpu0.log",
+   "bytes": 0,
+   "modified": "2026-01-19",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_finish_gpu1.log",
+   "bytes": 0,
+   "modified": "2026-01-20",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_gpu0.log",
+   "bytes": 0,
+   "modified": "2026-02-10",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_gpu1.log",
+   "bytes": 0,
+   "modified": "2026-02-10",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_hc07_v3.log",
+   "bytes": 0,
+   "modified": "2026-01-21",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_hc_03.log",
+   "bytes": 0,
+   "modified": "2026-04-13",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_hc_fix_02_gpu0.log",
+   "bytes": 0,
+   "modified": "2026-03-30",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_hc_fix_02_gpu1.log",
+   "bytes": 0,
+   "modified": "2026-03-30",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_hc_fix_03.log",
+   "bytes": 0,
+   "modified": "2026-04-14",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_hc_fix_07_gpu0.log",
+   "bytes": 0,
+   "modified": "2026-03-30",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_hc_fix_07_gpu1.log",
+   "bytes": 0,
+   "modified": "2026-03-30",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_hc_gpu0.log",
+   "bytes": 0,
+   "modified": "2026-01-14",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_hc_gpu1.log",
+   "bytes": 0,
+   "modified": "2026-01-14",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_hc_pend_gpu0.log",
+   "bytes": 0,
+   "modified": "2026-01-17",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_hc_pend_gpu1.log",
+   "bytes": 0,
+   "modified": "2026-01-17",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_hc_redo.log",
+   "bytes": 0,
+   "modified": "2026-01-17",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_hc_run05.log",
+   "bytes": 0,
+   "modified": "2026-02-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_hc_run07_v3.log",
+   "bytes": 0,
+   "modified": "2026-01-18",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_hc_v3_07_gpu0.log",
+   "bytes": 0,
+   "modified": "2026-04-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_hc_v3_07_gpu1.log",
+   "bytes": 0,
+   "modified": "2026-04-08",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_1.log",
+   "bytes": 27594,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_10.log",
+   "bytes": 27594,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_11.log",
+   "bytes": 27594,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_12.log",
+   "bytes": 27639,
+   "modified": "2026-07-13",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_13.log",
+   "bytes": 27639,
+   "modified": "2026-07-13",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_14.log",
+   "bytes": 27594,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_15.log",
+   "bytes": 27639,
+   "modified": "2026-07-13",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_16.log",
+   "bytes": 27594,
+   "modified": "2026-07-13",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_17.log",
+   "bytes": 27594,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_18.log",
+   "bytes": 27594,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_19.log",
+   "bytes": 27594,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_2.log",
+   "bytes": 27594,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_20.log",
+   "bytes": 27639,
+   "modified": "2026-07-13",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_21.log",
+   "bytes": 27594,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_22.log",
+   "bytes": 27594,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_23.log",
+   "bytes": 27594,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_24.log",
+   "bytes": 27639,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_25.log",
+   "bytes": 27594,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_26.log",
+   "bytes": 27594,
+   "modified": "2026-07-13",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_27.log",
+   "bytes": 27594,
+   "modified": "2026-07-13",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_28.log",
+   "bytes": 27639,
+   "modified": "2026-07-13",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_29.log",
+   "bytes": 27639,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_3.log",
+   "bytes": 27595,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_30.log",
+   "bytes": 27594,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_4.log",
+   "bytes": 27594,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_5.log",
+   "bytes": 27594,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_6.log",
+   "bytes": 27594,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_7.log",
+   "bytes": 27594,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_8.log",
+   "bytes": 27594,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_HalfCheetah_9.log",
+   "bytes": 27594,
+   "modified": "2026-07-10",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_1.log",
+   "bytes": 27595,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_10.log",
+   "bytes": 27594,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_11.log",
+   "bytes": 27594,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_12.log",
+   "bytes": 28035,
+   "modified": "2026-07-11",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_13.log",
+   "bytes": 27641,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_14.log",
+   "bytes": 27594,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_15.log",
+   "bytes": 27639,
+   "modified": "2026-07-13",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_16.log",
+   "bytes": 27594,
+   "modified": "2026-07-13",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_17.log",
+   "bytes": 27639,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_18.log",
+   "bytes": 28038,
+   "modified": "2026-07-11",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_19.log",
+   "bytes": 27639,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_2.log",
+   "bytes": 27596,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_20.log",
+   "bytes": 27639,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_21.log",
+   "bytes": 27639,
+   "modified": "2026-07-13",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_22.log",
+   "bytes": 27639,
+   "modified": "2026-07-13",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_23.log",
+   "bytes": 27594,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_24.log",
+   "bytes": 28371,
+   "modified": "2026-07-11",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_25.log",
+   "bytes": 27639,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_26.log",
+   "bytes": 27594,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_27.log",
+   "bytes": 27594,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_28.log",
+   "bytes": 27639,
+   "modified": "2026-07-13",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_29.log",
+   "bytes": 27639,
+   "modified": "2026-07-13",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_3.log",
+   "bytes": 27594,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_30.log",
+   "bytes": 28371,
+   "modified": "2026-07-11",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_4.log",
+   "bytes": 26392,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_5.log",
+   "bytes": 27594,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_6.log",
+   "bytes": 27594,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_7.log",
+   "bytes": 27594,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_8.log",
+   "bytes": 27594,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Pendulum_9.log",
+   "bytes": 27594,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_1.log",
+   "bytes": 27594,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_10.log",
+   "bytes": 27594,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_11.log",
+   "bytes": 27643,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_12.log",
+   "bytes": 27639,
+   "modified": "2026-07-13",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_13.log",
+   "bytes": 27639,
+   "modified": "2026-07-13",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_14.log",
+   "bytes": 27594,
+   "modified": "2026-07-13",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_15.log",
+   "bytes": 27594,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_16.log",
+   "bytes": 28038,
+   "modified": "2026-07-11",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_17.log",
+   "bytes": 27639,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_18.log",
+   "bytes": 27594,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_19.log",
+   "bytes": 27594,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_2.log",
+   "bytes": 27594,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_20.log",
+   "bytes": 27594,
+   "modified": "2026-07-13",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_21.log",
+   "bytes": 27594,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_22.log",
+   "bytes": 27594,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_23.log",
+   "bytes": 27639,
+   "modified": "2026-07-13",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_24.log",
+   "bytes": 27639,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_25.log",
+   "bytes": 27594,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_26.log",
+   "bytes": 27594,
+   "modified": "2026-07-13",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_27.log",
+   "bytes": 27594,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_28.log",
+   "bytes": 27594,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_29.log",
+   "bytes": 27643,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_3.log",
+   "bytes": 27594,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_30.log",
+   "bytes": 27594,
+   "modified": "2026-07-12",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_4.log",
+   "bytes": 27594,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_5.log",
+   "bytes": 27594,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_6.log",
+   "bytes": 27593,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_7.log",
+   "bytes": 27598,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_8.log",
+   "bytes": 27594,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_Swimmer_9.log",
+   "bytes": 27594,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lp_smoke.log",
+   "bytes": 9356,
+   "modified": "2026-07-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lunar_30gen.log",
+   "bytes": 0,
+   "modified": "2026-01-11",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lvci01.log",
+   "bytes": 0,
+   "modified": "2026-02-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lvci02_gpu1.log",
+   "bytes": 0,
+   "modified": "2026-02-08",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lvci03.log",
+   "bytes": 0,
+   "modified": "2026-02-08",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lvci04.log",
+   "bytes": 0,
+   "modified": "2026-02-02",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lvci05.log",
+   "bytes": 0,
+   "modified": "2026-02-07",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_lvci06.log",
+   "bytes": 0,
+   "modified": "2026-01-30",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_orphans.log",
+   "bytes": 0,
+   "modified": "2026-01-19",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_part1.log",
+   "bytes": 0,
+   "modified": "2026-01-26",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_part10.log",
+   "bytes": 0,
+   "modified": "2026-01-27",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_part11.log",
+   "bytes": 0,
+   "modified": "2026-01-27",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_part12.log",
+   "bytes": 0,
+   "modified": "2026-01-26",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_part2.log",
+   "bytes": 0,
+   "modified": "2026-01-26",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_part3.log",
+   "bytes": 0,
+   "modified": "2026-01-26",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_part4.log",
+   "bytes": 0,
+   "modified": "2026-01-30",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_part5.log",
+   "bytes": 0,
+   "modified": "2026-01-24",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_part6.log",
+   "bytes": 0,
+   "modified": "2026-01-30",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_part7.log",
+   "bytes": 0,
+   "modified": "2026-01-23",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_part8.log",
+   "bytes": 0,
+   "modified": "2026-01-28",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_part9.log",
+   "bytes": 0,
+   "modified": "2026-01-24",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_pend07_gpu0.log",
+   "bytes": 0,
+   "modified": "2026-01-20",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_pend_fix_06.log",
+   "bytes": 0,
+   "modified": "2026-04-15",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_pend_redo_05.log",
+   "bytes": 0,
+   "modified": "2026-04-08",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_pend_run07.log",
+   "bytes": 0,
+   "modified": "2026-01-20",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_pend_v3.log",
+   "bytes": 0,
+   "modified": "2026-03-29",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_reacher_30gen.log",
+   "bytes": 0,
+   "modified": "2026-01-11",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_redo_all.log",
+   "bytes": 0,
+   "modified": "2026-01-19",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_redo_gpu0.log",
+   "bytes": 0,
+   "modified": "2026-01-29",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_redo_gpu1.log",
+   "bytes": 0,
+   "modified": "2026-01-30",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_redo_ruins.log",
+   "bytes": 0,
+   "modified": "2026-01-16",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_resume.log",
+   "bytes": 0,
+   "modified": "2026-01-15",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_sw_03.log",
+   "bytes": 0,
+   "modified": "2026-04-07",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_sw_05.log",
+   "bytes": 0,
+   "modified": "2026-04-15",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_sw_06.log",
+   "bytes": 0,
+   "modified": "2026-04-14",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_sw_fin_03.log",
+   "bytes": 1888,
+   "modified": "2026-04-16",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_sw_fin_05.log",
+   "bytes": 1972351,
+   "modified": "2026-04-24",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_sw_fin_06.log",
+   "bytes": 2307178,
+   "modified": "2026-04-23",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_sw_fin_07.log",
+   "bytes": 366622,
+   "modified": "2026-04-22",
+   "cut_lines": 1,
+   "cut_examples": [
+    "time=2026-04-22T07:31:17.256-03:00 level=WARN source=runner.go:186 msg=\"truncating input prompt\" limit=8192 prompt=27579 keep=4 new=8192"
+   ],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_sw_fin_07_gpu0.log",
+   "bytes": 304891,
+   "modified": "2026-04-17",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_sw_fin_07_gpu1.log",
+   "bytes": 707594,
+   "modified": "2026-04-18",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_sw_fix_07_gpu0.log",
+   "bytes": 0,
+   "modified": "2026-04-15",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_sw_fix_07_gpu1.log",
+   "bytes": 0,
+   "modified": "2026-04-14",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_sw_v3_02_gpu0.log",
+   "bytes": 2392055,
+   "modified": "2026-04-27",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_sw_v3_02_gpu1.log",
+   "bytes": 2330758,
+   "modified": "2026-04-26",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_sw_v3_07_gpu0.log",
+   "bytes": 0,
+   "modified": "2026-04-14",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_sw_v3_07_gpu1.log",
+   "bytes": 0,
+   "modified": "2026-04-14",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_swim_fix.log",
+   "bytes": 0,
+   "modified": "2026-03-29",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_swim_fix_02_gpu0.log",
+   "bytes": 0,
+   "modified": "2026-03-30",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_swim_fix_02_gpu1.log",
+   "bytes": 0,
+   "modified": "2026-03-30",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_swim_fix_03.log",
+   "bytes": 0,
+   "modified": "2026-03-28",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_swim_fix_04.log",
+   "bytes": 0,
+   "modified": "2026-03-28",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_swim_gpu0.log",
+   "bytes": 0,
+   "modified": "2026-01-17",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/EUREKA/logs/ollama_swim_gpu1.log",
+   "bytes": 0,
+   "modified": "2026-01-17",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama.log",
+   "bytes": 0,
+   "modified": "2026-01-05",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_BL2.log",
+   "bytes": 0,
+   "modified": "2026-01-08",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_BL2_10runs.log",
+   "bytes": 0,
+   "modified": "2026-01-08",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_ablation1.log",
+   "bytes": 0,
+   "modified": "2025-12-16",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_ablation2.log",
+   "bytes": 0,
+   "modified": "2025-12-16",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_cad_mvp.log",
+   "bytes": 0,
+   "modified": "2026-03-31",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_cad_mvp2.log",
+   "bytes": 0,
+   "modified": "2026-04-02",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_gate_5146.out",
+   "bytes": 23122,
+   "modified": "2026-11-28",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_hc.log",
+   "bytes": 0,
+   "modified": "2026-01-05",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_hc_podrep.log",
+   "bytes": 0,
+   "modified": "2026-01-10",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_invpend.log",
+   "bytes": 0,
+   "modified": "2025-12-16",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_job_425.log",
+   "bytes": 0,
+   "modified": "2025-12-02",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_job_426.log",
+   "bytes": 0,
+   "modified": "2025-12-03",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_job_427.log",
+   "bytes": 0,
+   "modified": "2025-12-03",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_job_428.log",
+   "bytes": 0,
+   "modified": "2025-12-03",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_job_429.log",
+   "bytes": 0,
+   "modified": "2025-12-03",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_job_430.log",
+   "bytes": 0,
+   "modified": "2025-12-03",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_job_431.log",
+   "bytes": 0,
+   "modified": "2025-12-03",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_job_432.log",
+   "bytes": 0,
+   "modified": "2025-12-03",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_job_433.log",
+   "bytes": 0,
+   "modified": "2025-12-03",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_job_434.log",
+   "bytes": 0,
+   "modified": "2025-12-03",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_job_435.log",
+   "bytes": 0,
+   "modified": "2025-12-03",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_job_436.log",
+   "bytes": 0,
+   "modified": "2025-12-03",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_job_437.log",
+   "bytes": 0,
+   "modified": "2025-12-03",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_job_438.log",
+   "bytes": 0,
+   "modified": "2025-12-03",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_job_439.log",
+   "bytes": 0,
+   "modified": "2025-12-03",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_job_440.log",
+   "bytes": 0,
+   "modified": "2025-12-03",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_job_441.log",
+   "bytes": 0,
+   "modified": "2025-12-03",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_job_442.log",
+   "bytes": 0,
+   "modified": "2025-12-03",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_job_443.log",
+   "bytes": 0,
+   "modified": "2025-12-03",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_job_444.log",
+   "bytes": 0,
+   "modified": "2025-12-03",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_job_446.log",
+   "bytes": 0,
+   "modified": "2025-12-04",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_job_448.log",
+   "bytes": 0,
+   "modified": "2025-12-04",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_job_449.log",
+   "bytes": 0,
+   "modified": "2025-12-04",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_lvci-03_gpu0_p11434.log",
+   "bytes": 15554,
+   "modified": "2026-11-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_lvci-08_gpu0_p11434.log",
+   "bytes": 40828,
+   "modified": "2026-11-05",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_lvci-10_gpu0_p11434.log",
+   "bytes": 7814,
+   "modified": "2026-11-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_lvci01.log",
+   "bytes": 0,
+   "modified": "2026-01-30",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_lvci02.log",
+   "bytes": 0,
+   "modified": "2026-01-05",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_lvci02_11435.log",
+   "bytes": 0,
+   "modified": "2026-01-11",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_lvci02_2gpu.log",
+   "bytes": 0,
+   "modified": "2026-01-05",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_lvci03.log",
+   "bytes": 0,
+   "modified": "2026-01-11",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_lvci04.log",
+   "bytes": 0,
+   "modified": "2026-01-05",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_lvci05.log",
+   "bytes": 0,
+   "modified": "2026-01-10",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_lvci06.log",
+   "bytes": 0,
+   "modified": "2026-01-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_lvci07_gpu0.log",
+   "bytes": 41566,
+   "modified": "2026-11-05",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_lvci07_gpu1.log",
+   "bytes": 0,
+   "modified": "2025-12-25",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_retest03.log",
+   "bytes": 0,
+   "modified": "2025-12-17",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_retest05.log",
+   "bytes": 0,
+   "modified": "2025-12-17",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_retest07.log",
+   "bytes": 0,
+   "modified": "2025-12-18",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_slurm.log",
+   "bytes": 0,
+   "modified": "2025-12-14",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_swimmer.log",
+   "bytes": 0,
+   "modified": "2026-01-04",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_test.log",
+   "bytes": 0,
+   "modified": "2025-12-19",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_vl32_4926.out",
+   "bytes": 7933,
+   "modified": "2026-11-09",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_vl32_5063.out",
+   "bytes": 35703,
+   "modified": "2026-11-24",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/ollama_vl32_5076.out",
+   "bytes": 26196,
+   "modified": "2026-11-25",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  },
+  {
+   "file": "/mnt/share/raphael/test_ollama.log",
+   "bytes": 0,
+   "modified": "2025-12-07",
+   "cut_lines": 0,
+   "cut_examples": [],
+   "context_sizes": {},
+   "read_whole": true
+  }
+ ],
+ "mles": [
+  {
+   "condition": "A",
+   "environment": "LunarLander-v3",
+   "completed_run_folders": 10,
+   "calls_with_token_counts": 7535,
+   "calls_without_token_counts": 4,
+   "calls_with_images": 0,
+   "prompt_tokens": {
+    "median": 2089,
+    "p99": 3754,
+    "max": 4475
+   },
+   "prompt_plus_answer_max": 6191,
+   "calls_at_the_limit": 0,
+   "characters_per_token_text_calls": {
+    "min": 3.373387644263408,
+    "median": 3.97011638880151
+   },
+   "server_logs": [
+    {
+     "file": "/mnt/share/raphael/MLES/logs/campaign/A/ollama_LunarLander-v3_5153.log",
+     "cut_lines": 0,
+     "cut_examples": [],
+     "context_sizes": {}
+    }
+   ]
+  },
+  {
+   "condition": "A",
+   "environment": "Pendulum-v1",
+   "completed_run_folders": 10,
+   "calls_with_token_counts": 21158,
+   "calls_without_token_counts": 0,
+   "calls_with_images": 0,
+   "prompt_tokens": {
+    "median": 1531.0,
+    "p99": 3100,
+    "max": 3513
+   },
+   "prompt_plus_answer_max": 8587,
+   "calls_at_the_limit": 0,
+   "characters_per_token_text_calls": {
+    "min": 3.0945061201252493,
+    "median": 3.92791993714519
+   },
+   "server_logs": [
+    {
+     "file": "/mnt/share/raphael/MLES/logs/campaign/A/ollama_Pendulum-v1_5152.log",
+     "cut_lines": 0,
+     "cut_examples": [],
+     "context_sizes": {}
+    }
+   ]
+  },
+  {
+   "condition": "B",
+   "environment": "LunarLander-v3",
+   "completed_run_folders": 10,
+   "calls_with_token_counts": 7340,
+   "calls_without_token_counts": 0,
+   "calls_with_images": 3575,
+   "prompt_tokens": {
+    "median": 2870.5,
+    "p99": 5917,
+    "max": 6479
+   },
+   "prompt_plus_answer_max": 10319,
+   "calls_at_the_limit": 0,
+   "characters_per_token_text_calls": {
+    "min": 3.0667993806679936,
+    "median": 3.728974928594097
+   },
+   "server_logs": [
+    {
+     "file": "/mnt/share/raphael/MLES/logs/campaign/B/ollama_LunarLander-v3_5161.log",
+     "cut_lines": 0,
+     "cut_examples": [],
+     "context_sizes": {}
+    },
+    {
+     "file": "/mnt/share/raphael/MLES/logs/campaign/B/ollama_LunarLander-v3_5163.log",
+     "cut_lines": 0,
+     "cut_examples": [],
+     "context_sizes": {}
+    },
+    {
+     "file": "/mnt/share/raphael/MLES/logs/campaign/B/ollama_LunarLander-v3_5164.log",
+     "cut_lines": 0,
+     "cut_examples": [],
+     "context_sizes": {}
+    }
+   ]
+  },
+  {
+   "condition": "B",
+   "environment": "Pendulum-v1",
+   "completed_run_folders": 11,
+   "calls_with_token_counts": 21199,
+   "calls_without_token_counts": 0,
+   "calls_with_images": 10491,
+   "prompt_tokens": {
+    "median": 1683,
+    "p99": 2951,
+    "max": 4253
+   },
+   "prompt_plus_answer_max": 10438,
+   "calls_at_the_limit": 0,
+   "characters_per_token_text_calls": {
+    "min": 2.70265780730897,
+    "median": 3.879308275614565
+   },
+   "server_logs": [
+    {
+     "file": "/mnt/share/raphael/MLES/logs/campaign/B/ollama_Pendulum-v1_5147.log",
+     "cut_lines": 0,
+     "cut_examples": [],
+     "context_sizes": {}
+    },
+    {
+     "file": "/mnt/share/raphael/MLES/logs/campaign/B/ollama_Pendulum-v1_5151.log",
+     "cut_lines": 0,
+     "cut_examples": [],
+     "context_sizes": {}
+    },
+    {
+     "file": "/mnt/share/raphael/MLES/logs/campaign/B/ollama_Pendulum-v1_5162.log",
+     "cut_lines": 0,
+     "cut_examples": [],
+     "context_sizes": {}
+    },
+    {
+     "file": "/mnt/share/raphael/MLES/logs/campaign/B/ollama_Pendulum-v1_5227.log",
+     "cut_lines": 0,
+     "cut_examples": [],
+     "context_sizes": {}
+    },
+    {
+     "file": "/mnt/share/raphael/MLES/logs/campaign/B/ollama_Pendulum-v1_5228.log",
+     "cut_lines": 0,
+     "cut_examples": [],
+     "context_sizes": {}
+    }
+   ]
+  }
+ ],
+ "job_log_markers": {
+  "campaign_period": {
+   "files_found": 444,
+   "files_read": 400,
+   "files_with_a_marker": 26,
+   "markers": {
+    "[HYBRID LLM] Video Analysis:": {
+     "ollama / qwen3-vl:8b": 33
+    },
+    "[HYBRID LLM] Code Generation:": {
+     "ollama / qwen3-coder:30b": 33
+    },
+    "[LLM MANAGER] Initializing Ollama with model:": {
+     "qwen3-vl:8b": 60,
+     "qwen3-coder:30b": 33
+    },
+    "[OllamaLLM] Analyzing": {
+     "10 frames from 1 video(s)": 6547
+    },
+    "[OllamaLLM] Extracted": {},
+    "[FRAME EXTRACTOR]": {},
+    "[LOCAL LLM] Using": {},
+    "[DUAL-VIDEO]": {
+     "[DUAL-VIDEO]": 4295
+    }
+   },
+   "first_file": {
+    "[LLM MANAGER] Initializing Ollama with model:": "/mnt/share/raphael/EUREKA/slurm_logs/swim_demo_8910_1060.log",
+    "[HYBRID LLM] Video Analysis:": "/mnt/share/raphael/EUREKA/slurm_logs/swim_prop_567_1056.log",
+    "[HYBRID LLM] Code Generation:": "/mnt/share/raphael/EUREKA/slurm_logs/swim_prop_567_1056.log",
+    "[OllamaLLM] Analyzing": "/mnt/share/raphael/EUREKA/slurm_logs/swim_demo_234_1064.log",
+    "[DUAL-VIDEO]": "/mnt/share/raphael/EUREKA/slurm_logs/swim_demo_234_1064.log"
+   }
+  },
+  "other_dates": {
+   "files_found": 513,
+   "files_read": 400,
+   "files_with_a_marker": 120,
+   "markers": {
+    "[HYBRID LLM] Video Analysis:": {
+     "ollama / qwen3-vl:8b": 120
+    },
+    "[HYBRID LLM] Code Generation:": {
+     "ollama / qwen3-coder:30b": 120
+    },
+    "[LLM MANAGER] Initializing Ollama with model:": {
+     "qwen3-vl:8b": 120,
+     "qwen3-coder:30b": 120
+    },
+    "[OllamaLLM] Analyzing": {},
+    "[OllamaLLM] Extracted": {},
+    "[FRAME EXTRACTOR]": {},
+    "[LOCAL LLM] Using": {},
+    "[DUAL-VIDEO]": {}
+   },
+   "first_file": {
+    "[HYBRID LLM] Video Analysis:": "/mnt/share/raphael/EUREKA/logs/lp_smoke_3267.out",
+    "[HYBRID LLM] Code Generation:": "/mnt/share/raphael/EUREKA/logs/lp_smoke_3267.out",
+    "[LLM MANAGER] Initializing Ollama with model:": "/mnt/share/raphael/EUREKA/logs/lp_smoke_3267.out"
+   }
+  }
+ },
+ "ecpg": {
+  "replay_file": "ecpg_selection_replay_20261204_193738.json",
+  "outputs": "/mnt/share/raphael/EUREKA/outputs",
+  "folders_listed": 780,
+  "folders_read": 780,
+  "groups": {
+   "LunarLander-v3|BL": {
+    "runs": 30,
+    "types": {
+     "variation": {
+      "files": 10768,
+      "largest_prompt": 7698,
+      "largest_answer": 5538,
+      "largest_sum": 12775,
+      "no_answer_file": 0
+     },
+     "fix_errors": {
+      "files": 59,
+      "largest_prompt": 5855,
+      "largest_answer": 2962,
+      "largest_sum": 8817,
+      "no_answer_file": 0
+     },
+     "initial_policy": {
+      "files": 29,
+      "largest_prompt": 3574,
+      "largest_answer": 4137,
+      "largest_sum": 7711,
+      "no_answer_file": 0
+     }
+    }
+   },
+   "LunarLander-v3|BL2": {
+    "runs": 30,
+    "types": {
+     "improve_policy": {
+      "files": 10713,
+      "largest_prompt": 14307,
+      "largest_answer": 111271,
+      "largest_sum": 121716,
+      "no_answer_file": 0
+     },
+     "variation": {
+      "files": 10770,
+      "largest_prompt": 17127,
+      "largest_answer": 11356,
+      "largest_sum": 28483,
+      "no_answer_file": 0
+     },
+     "fix_errors": {
+      "files": 80,
+      "largest_prompt": 11934,
+      "largest_answer": 8906,
+      "largest_sum": 20840,
+      "no_answer_file": 0
+     },
+     "initial_policy": {
+      "files": 30,
+      "largest_prompt": 3574,
+      "largest_answer": 3122,
+      "largest_sum": 6696,
+      "no_answer_file": 0
+     }
+    }
+   },
+   "LunarLander-v3|prop": {
+    "runs": 30,
+    "types": {
+     "fix_errors": {
+      "files": 2685,
+      "largest_prompt": 22797,
+      "largest_answer": 20862,
+      "largest_sum": 42657,
+      "no_answer_file": 0
+     },
+     "improve_policy": {
+      "files": 8462,
+      "largest_prompt": 21483,
+      "largest_answer": 294643,
+      "largest_sum": 303540,
+      "no_answer_file": 0
+     },
+     "variation": {
+      "files": 8490,
+      "largest_prompt": 15881,
+      "largest_answer": 13223,
+      "largest_sum": 29104,
+      "no_answer_file": 0
+     },
+     "analyze_video": {
+      "files": 8632,
+      "largest_prompt": 2254,
+      "largest_answer": 3935,
+      "largest_sum": 6185,
+      "no_answer_file": 0
+     },
+     "aggressive_variation": {
+      "files": 1009,
+      "largest_prompt": 15490,
+      "largest_answer": 19903,
+      "largest_sum": 31500,
+      "no_answer_file": 0
+     },
+     "initial_policy": {
+      "files": 30,
+      "largest_prompt": 3574,
+      "largest_answer": 2719,
+      "largest_sum": 6293,
+      "no_answer_file": 0
+     }
+    }
+   },
+   "LunarLander-v3|ab1": {
+    "runs": 30,
+    "types": {
+     "improve_policy": {
+      "files": 9505,
+      "largest_prompt": 25093,
+      "largest_answer": 315635,
+      "largest_sum": 332329,
+      "no_answer_file": 0
+     },
+     "variation": {
+      "files": 9630,
+      "largest_prompt": 18561,
+      "largest_answer": 15268,
+      "largest_sum": 33487,
+      "no_answer_file": 0
+     },
+     "fix_errors": {
+      "files": 2752,
+      "largest_prompt": 247594,
+      "largest_answer": 20967,
+      "largest_sum": 250057,
+      "no_answer_file": 0
+     },
+     "analyze_video": {
+      "files": 9670,
+      "largest_prompt": 2253,
+      "largest_answer": 2505,
+      "largest_sum": 4756,
+      "no_answer_file": 0
+     },
+     "aggressive_variation": {
+      "files": 1029,
+      "largest_prompt": 17912,
+      "largest_answer": 244898,
+      "largest_sum": 256368,
+      "no_answer_file": 0
+     },
+     "initial_policy": {
+      "files": 30,
+      "largest_prompt": 3574,
+      "largest_answer": 4541,
+      "largest_sum": 8115,
+      "no_answer_file": 0
+     }
+    }
+   },
+   "LunarLander-v3|ab2": {
+    "runs": 30,
+    "types": {
+     "analyze_video": {
+      "files": 9645,
+      "largest_prompt": 2253,
+      "largest_answer": 2581,
+      "largest_sum": 4832,
+      "no_answer_file": 0
+     },
+     "improve_policy": {
+      "files": 9517,
+      "largest_prompt": 15588,
+      "largest_answer": 159856,
+      "largest_sum": 166799,
+      "no_answer_file": 0
+     },
+     "variation": {
+      "files": 9630,
+      "largest_prompt": 14916,
+      "largest_answer": 11606,
+      "largest_sum": 26026,
+      "no_answer_file": 0
+     },
+     "initial_policy": {
+      "files": 30,
+      "largest_prompt": 3574,
+      "largest_answer": 3349,
+      "largest_sum": 6923,
+      "no_answer_file": 0
+     },
+     "fix_errors": {
+      "files": 42,
+      "largest_prompt": 8699,
+      "largest_answer": 5806,
+      "largest_sum": 14505,
+      "no_answer_file": 0
+     }
+    }
+   },
+   "LunarLander-v3|ab3": {
+    "runs": 30,
+    "types": {
+     "improve_policy": {
+      "files": 7651,
+      "largest_prompt": 22528,
+      "largest_answer": 435985,
+      "largest_sum": 442481,
+      "no_answer_file": 0
+     },
+     "fix_errors": {
+      "files": 3645,
+      "largest_prompt": 29052,
+      "largest_answer": 13513,
+      "largest_sum": 30734,
+      "no_answer_file": 0
+     },
+     "variation": {
+      "files": 8164,
+      "largest_prompt": 19511,
+      "largest_answer": 15312,
+      "largest_sum": 33831,
+      "no_answer_file": 0
+     },
+     "aggressive_variation": {
+      "files": 1029,
+      "largest_prompt": 17251,
+      "largest_answer": 26152,
+      "largest_sum": 36303,
+      "no_answer_file": 0
+     },
+     "initial_policy": {
+      "files": 27,
+      "largest_prompt": 3574,
+      "largest_answer": 3699,
+      "largest_sum": 7273,
+      "no_answer_file": 0
+     }
+    }
+   },
+   "LunarLander-v3|ab4": {
+    "runs": 30,
+    "types": {
+     "fix_errors": {
+      "files": 4624,
+      "largest_prompt": 128669,
+      "largest_answer": 15420,
+      "largest_sum": 128893,
+      "no_answer_file": 0
+     },
+     "variation": {
+      "files": 8490,
+      "largest_prompt": 17048,
+      "largest_answer": 14379,
+      "largest_sum": 31425,
+      "no_answer_file": 0
+     },
+     "aggressive_variation": {
+      "files": 1068,
+      "largest_prompt": 17290,
+      "largest_answer": 125973,
+      "largest_sum": 133411,
+      "no_answer_file": 0
+     },
+     "initial_policy": {
+      "files": 30,
+      "largest_prompt": 3574,
+      "largest_answer": 3307,
+      "largest_sum": 6881,
+      "no_answer_file": 0
+     }
+    }
+   },
+   "LunarLander-v3|pod_rep": {
+    "runs": 30,
+    "types": {
+     "improve_policy": {
+      "files": 6809,
+      "largest_prompt": 17900,
+      "largest_answer": 150926,
+      "largest_sum": 164389,
+      "no_answer_file": 0
+     },
+     "aggressive_variation": {
+      "files": 849,
+      "largest_prompt": 14867,
+      "largest_answer": 19757,
+      "largest_sum": 31654,
+      "no_answer_file": 0
+     },
+     "variation": {
+      "files": 6876,
+      "largest_prompt": 14366,
+      "largest_answer": 11721,
+      "largest_sum": 26047,
+      "no_answer_file": 0
+     },
+     "fix_errors": {
+      "files": 2117,
+      "largest_prompt": 22656,
+      "largest_answer": 16961,
+      "largest_sum": 36835,
+      "no_answer_file": 0
+     },
+     "analyze_video": {
+      "files": 7152,
+      "largest_prompt": 2257,
+      "largest_answer": 2565,
+      "largest_sum": 4820,
+      "no_answer_file": 0
+     },
+     "initial_policy": {
+      "files": 30,
+      "largest_prompt": 3574,
+      "largest_answer": 3842,
+      "largest_sum": 7416,
+      "no_answer_file": 0
+     }
+    }
+   },
+   "LunarLander-v3|metrics": {
+    "runs": 30,
+    "types": {
+     "variation": {
+      "files": 8489,
+      "largest_prompt": 18250,
+      "largest_answer": 18100,
+      "largest_sum": 36349,
+      "no_answer_file": 0
+     },
+     "fix_errors": {
+      "files": 2611,
+      "largest_prompt": 33638,
+      "largest_answer": 15918,
+      "largest_sum": 37162,
+      "no_answer_file": 0
+     },
+     "improve_policy": {
+      "files": 8299,
+      "largest_prompt": 27036,
+      "largest_answer": 289594,
+      "largest_sum": 303749,
+      "no_answer_file": 0
+     },
+     "analyze_video": {
+      "files": 8658,
+      "largest_prompt": 2257,
+      "largest_answer": 2567,
+      "largest_sum": 4824,
+      "no_answer_file": 0
+     },
+     "aggressive_variation": {
+      "files": 1014,
+      "largest_prompt": 16017,
+      "largest_answer": 30986,
+      "largest_sum": 44213,
+      "no_answer_file": 0
+     },
+     "initial_policy": {
+      "files": 30,
+      "largest_prompt": 3574,
+      "largest_answer": 3805,
+      "largest_sum": 7379,
+      "no_answer_file": 0
+     }
+    }
+   },
+   "LunarLander-v3|full": {
+    "runs": 30,
+    "types": {
+     "fix_errors": {
+      "files": 2910,
+      "largest_prompt": 42787,
+      "largest_answer": 15459,
+      "largest_sum": 44590,
+      "no_answer_file": 0
+     },
+     "variation": {
+      "files": 8490,
+      "largest_prompt": 22151,
+      "largest_answer": 13301,
+      "largest_sum": 33516,
+      "no_answer_file": 0
+     },
+     "improve_policy": {
+      "files": 8275,
+      "largest_prompt": 24332,
+      "largest_answer": 292598,
+      "largest_sum": 305722,
+      "no_answer_file": 0
+     },
+     "aggressive_variation": {
+      "files": 1032,
+      "largest_prompt": 22652,
+      "largest_answer": 40134,
+      "largest_sum": 46571,
+      "no_answer_file": 0
+     },
+     "analyze_video": {
+      "files": 8649,
+      "largest_prompt": 2254,
+      "largest_answer": 2622,
+      "largest_sum": 4874,
+      "no_answer_file": 0
+     },
+     "initial_policy": {
+      "files": 30,
+      "largest_prompt": 3574,
+      "largest_answer": 3510,
+      "largest_sum": 7084,
+      "no_answer_file": 0
+     }
+    }
+   },
+   "Reacher-v5|BL": {
+    "runs": 30,
+    "types": {
+     "variation": {
+      "files": 10770,
+      "largest_prompt": 8618,
+      "largest_answer": 4293,
+      "largest_sum": 12580,
+      "no_answer_file": 0
+     },
+     "initial_policy": {
+      "files": 30,
+      "largest_prompt": 5520,
+      "largest_answer": 2699,
+      "largest_sum": 8219,
+      "no_answer_file": 0
+     },
+     "fix_errors": {
+      "files": 16,
+      "largest_prompt": 7208,
+      "largest_answer": 2477,
+      "largest_sum": 9685,
+      "no_answer_file": 0
+     }
+    }
+   },
+   "Reacher-v5|BL2": {
+    "runs": 30,
+    "types": {
+     "improve_policy": {
+      "files": 10741,
+      "largest_prompt": 19729,
+      "largest_answer": 77791,
+      "largest_sum": 88587,
+      "no_answer_file": 0
+     },
+     "variation": {
+      "files": 10770,
+      "largest_prompt": 19454,
+      "largest_answer": 14822,
+      "largest_sum": 34276,
+      "no_answer_file": 0
+     },
+     "initial_policy": {
+      "files": 30,
+      "largest_prompt": 5520,
+      "largest_answer": 2786,
+      "largest_sum": 8306,
+      "no_answer_file": 0
+     },
+     "fix_errors": {
+      "files": 30,
+      "largest_prompt": 7717,
+      "largest_answer": 2875,
+      "largest_sum": 10592,
+      "no_answer_file": 0
+     }
+    }
+   },
+   "Reacher-v5|prop": {
+    "runs": 30,
+    "types": {
+     "variation": {
+      "files": 8462,
+      "largest_prompt": 21266,
+      "largest_answer": 15793,
+      "largest_sum": 37056,
+      "no_answer_file": 0
+     },
+     "improve_policy": {
+      "files": 9054,
+      "largest_prompt": 26001,
+      "largest_answer": 257898,
+      "largest_sum": 269615,
+      "no_answer_file": 0
+     },
+     "analyze_video": {
+      "files": 9103,
+      "largest_prompt": 2557,
+      "largest_answer": 3275,
+      "largest_sum": 5828,
+      "no_answer_file": 0
+     },
+     "fix_errors": {
+      "files": 609,
+      "largest_prompt": 38908,
+      "largest_answer": 12115,
+      "largest_sum": 40138,
+      "no_answer_file": 0
+     },
+     "aggressive_variation": {
+      "files": 1026,
+      "largest_prompt": 20947,
+      "largest_answer": 34279,
+      "largest_sum": 43911,
+      "no_answer_file": 0
+     },
+     "initial_policy": {
+      "files": 30,
+      "largest_prompt": 5520,
+      "largest_answer": 2259,
+      "largest_sum": 7779,
+      "no_answer_file": 0
+     }
+    }
+   },
+   "Reacher-v5|ab1": {
+    "runs": 30,
+    "types": {
+     "analyze_video": {
+      "files": 10306,
+      "largest_prompt": 2556,
+      "largest_answer": 4379,
+      "largest_sum": 6933,
+      "no_answer_file": 0
+     },
+     "improve_policy": {
+      "files": 10237,
+      "largest_prompt": 22630,
+      "largest_answer": 265212,
+      "largest_sum": 278912,
+      "no_answer_file": 0
+     },
+     "variation": {
+      "files": 9629,
+      "largest_prompt": 26701,
+      "largest_answer": 16337,
+      "largest_sum": 37258,
+      "no_answer_file": 0
+     },
+     "aggressive_variation": {
+      "files": 1034,
+      "largest_prompt": 18250,
+      "largest_answer": 19211,
+      "largest_sum": 33228,
+      "no_answer_file": 0
+     },
+     "fix_errors": {
+      "files": 535,
+      "largest_prompt": 23927,
+      "largest_answer": 14588,
+      "largest_sum": 33880,
+      "no_answer_file": 0
+     },
+     "initial_policy": {
+      "files": 30,
+      "largest_prompt": 5520,
+      "largest_answer": 2649,
+      "largest_sum": 8169,
+      "no_answer_file": 0
+     }
+    }
+   },
+   "Reacher-v5|ab2": {
+    "runs": 30,
+    "types": {
+     "variation": {
+      "files": 9630,
+      "largest_prompt": 15452,
+      "largest_answer": 9704,
+      "largest_sum": 25156,
+      "no_answer_file": 0
+     },
+     "analyze_video": {
+      "files": 9615,
+      "largest_prompt": 2556,
+      "largest_answer": 4764,
+      "largest_sum": 7318,
+      "no_answer_file": 0
+     },
+     "improve_policy": {
+      "files": 9597,
+      "largest_prompt": 15507,
+      "largest_answer": 72215,
+      "largest_sum": 84919,
+      "no_answer_file": 0
+     },
+     "initial_policy": {
+      "files": 30,
+      "largest_prompt": 5520,
+      "largest_answer": 2687,
+      "largest_sum": 8207,
+      "no_answer_file": 0
+     },
+     "fix_errors": {
+      "files": 49,
+      "largest_prompt": 10232,
+      "largest_answer": 5557,
+      "largest_sum": 15789,
+      "no_answer_file": 0
+     }
+    }
+   },
+   "Reacher-v5|ab3": {
+    "runs": 30,
+    "types": {
+     "variation": {
+      "files": 7828,
+      "largest_prompt": 19410,
+      "largest_answer": 14753,
+      "largest_sum": 34163,
+      "no_answer_file": 0
+     },
+     "fix_errors": {
+      "files": 606,
+      "largest_prompt": 29175,
+      "largest_answer": 9845,
+      "largest_sum": 30484,
+      "no_answer_file": 0
+     },
+     "aggressive_variation": {
+      "files": 982,
+      "largest_prompt": 19911,
+      "largest_answer": 27003,
+      "largest_sum": 43336,
+      "no_answer_file": 0
+     },
+     "improve_policy": {
+      "files": 8314,
+      "largest_prompt": 31901,
+      "largest_answer": 284699,
+      "largest_sum": 296710,
+      "no_answer_file": 0
+     },
+     "initial_policy": {
+      "files": 24,
+      "largest_prompt": 5520,
+      "largest_answer": 2004,
+      "largest_sum": 7524,
+      "no_answer_file": 0
+     }
+    }
+   },
+   "Reacher-v5|ab4": {
+    "runs": 30,
+    "types": {
+     "variation": {
+      "files": 8490,
+      "largest_prompt": 20929,
+      "largest_answer": 15911,
+      "largest_sum": 36840,
+      "no_answer_file": 0
+     },
+     "aggressive_variation": {
+      "files": 1105,
+      "largest_prompt": 21028,
+      "largest_answer": 19860,
+      "largest_sum": 37016,
+      "no_answer_file": 0
+     },
+     "fix_errors": {
+      "files": 544,
+      "largest_prompt": 21724,
+      "largest_answer": 9543,
+      "largest_sum": 23826,
+      "no_answer_file": 0
+     },
+     "initial_policy": {
+      "files": 30,
+      "largest_prompt": 5520,
+      "largest_answer": 2616,
+      "largest_sum": 8136,
+      "no_answer_file": 0
+     }
+    }
+   },
+   "Reacher-v5|pod_rep": {
+    "runs": 30,
+    "types": {
+     "analyze_video": {
+      "files": 7759,
+      "largest_prompt": 2560,
+      "largest_answer": 2537,
+      "largest_sum": 5093,
+      "no_answer_file": 0
+     },
+     "improve_policy": {
+      "files": 7496,
+      "largest_prompt": 24041,
+      "largest_answer": 401614,
+      "largest_sum": 416904,
+      "no_answer_file": 0
+     },
+     "aggressive_variation": {
+      "files": 844,
+      "largest_prompt": 16393,
+      "largest_answer": 17085,
+      "largest_sum": 31288,
+      "no_answer_file": 0
+     },
+     "variation": {
+      "files": 7141,
+      "largest_prompt": 18886,
+      "largest_answer": 15996,
+      "largest_sum": 30822,
+      "no_answer_file": 0
+     },
+     "fix_errors": {
+      "files": 560,
+      "largest_prompt": 21785,
+      "largest_answer": 9522,
+      "largest_sum": 23722,
+      "no_answer_file": 0
+     },
+     "initial_policy": {
+      "files": 30,
+      "largest_prompt": 5520,
+      "largest_answer": 2354,
+      "largest_sum": 7874,
+      "no_answer_file": 0
+     }
+    }
+   },
+   "Reacher-v5|metrics": {
+    "runs": 30,
+    "types": {
+     "analyze_video": {
+      "files": 9234,
+      "largest_prompt": 2560,
+      "largest_answer": 2399,
+      "largest_sum": 4959,
+      "no_answer_file": 0
+     },
+     "variation": {
+      "files": 8487,
+      "largest_prompt": 20005,
+      "largest_answer": 15375,
+      "largest_sum": 35380,
+      "no_answer_file": 0
+     },
+     "improve_policy": {
+      "files": 9132,
+      "largest_prompt": 26838,
+      "largest_answer": 317858,
+      "largest_sum": 330318,
+      "no_answer_file": 0
+     },
+     "aggressive_variation": {
+      "files": 1046,
+      "largest_prompt": 19359,
+      "largest_answer": 20992,
+      "largest_sum": 40351,
+      "no_answer_file": 0
+     },
+     "fix_errors": {
+      "files": 472,
+      "largest_prompt": 25669,
+      "largest_answer": 12455,
+      "largest_sum": 29552,
+      "no_answer_file": 0
+     },
+     "initial_policy": {
+      "files": 30,
+      "largest_prompt": 5520,
+      "largest_answer": 3401,
+      "largest_sum": 8921,
+      "no_answer_file": 0
+     }
+    }
+   },
+   "Reacher-v5|full": {
+    "runs": 30,
+    "types": {
+     "improve_policy": {
+      "files": 9209,
+      "largest_prompt": 30931,
+      "largest_answer": 52481,
+      "largest_sum": 67406,
+      "no_answer_file": 0
+     },
+     "variation": {
+      "files": 8490,
+      "largest_prompt": 18539,
+      "largest_answer": 13900,
+      "largest_sum": 32439,
+      "no_answer_file": 0
+     },
+     "fix_errors": {
+      "files": 460,
+      "largest_prompt": 23837,
+      "largest_answer": 13902,
+      "largest_sum": 32504,
+      "no_answer_file": 0
+     },
+     "analyze_video": {
+      "files": 9293,
+      "largest_prompt": 2557,
+      "largest_answer": 2419,
+      "largest_sum": 4973,
+      "no_answer_file": 0
+     },
+     "aggressive_variation": {
+      "files": 1060,
+      "largest_prompt": 19040,
+      "largest_answer": 22899,
+      "largest_sum": 34402,
+      "no_answer_file": 0
+     },
+     "initial_policy": {
+      "files": 30,
+      "largest_prompt": 5520,
+      "largest_answer": 3601,
+      "largest_sum": 9121,
+      "no_answer_file": 0
+     }
+    }
+   },
+   "Swimmer-v5|prop": {
+    "runs": 30,
+    "types": {
+     "analyze_video": {
+      "files": 32101,
+      "largest_prompt": 2677,
+      "largest_answer": 4497,
+      "largest_sum": 7170,
+      "no_answer_file": 0
+     },
+     "improve_policy": {
+      "files": 31391,
+      "largest_prompt": 38746,
+      "largest_answer": 388558,
+      "largest_sum": 401262,
+      "no_answer_file": 0
+     },
+     "variation": {
+      "files": 15668,
+      "largest_prompt": 19769,
+      "largest_answer": 22568,
+      "largest_sum": 40831,
+      "no_answer_file": 0
+     },
+     "fix_errors": {
+      "files": 2244,
+      "largest_prompt": 161906,
+      "largest_answer": 13852,
+      "largest_sum": 163087,
+      "no_answer_file": 0
+     },
+     "aggressive_variation": {
+      "files": 1456,
+      "largest_prompt": 20271,
+      "largest_answer": 157493,
+      "largest_sum": 168750,
+      "no_answer_file": 0
+     },
+     "initial_policy": {
+      "files": 30,
+      "largest_prompt": 5302,
+      "largest_answer": 2175,
+      "largest_sum": 7477,
+      "no_answer_file": 0
+     }
+    }
+   },
+   "Swimmer-v5|pod_rep": {
+    "runs": 30,
+    "types": {
+     "improve_policy": {
+      "files": 29862,
+      "largest_prompt": 29669,
+      "largest_answer": 418307,
+      "largest_sum": 431252,
+      "no_answer_file": 0
+     },
+     "analyze_video": {
+      "files": 27287,
+      "largest_prompt": 2680,
+      "largest_answer": 4508,
+      "largest_sum": 7188,
+      "no_answer_file": 0
+     },
+     "variation": {
+      "files": 14814,
+      "largest_prompt": 16848,
+      "largest_answer": 12459,
+      "largest_sum": 29307,
+      "no_answer_file": 0
+     },
+     "initial_policy": {
+      "files": 28,
+      "largest_prompt": 5302,
+      "largest_answer": 2498,
+      "largest_sum": 7800,
+      "no_answer_file": 0
+     },
+     "aggressive_variation": {
+      "files": 1465,
+      "largest_prompt": 17349,
+      "largest_answer": 50696,
+      "largest_sum": 60381,
+      "no_answer_file": 0
+     },
+     "fix_errors": {
+      "files": 2045,
+      "largest_prompt": 55109,
+      "largest_answer": 16400,
+      "largest_sum": 55976,
+      "no_answer_file": 0
+     }
+    }
+   },
+   "Pendulum-v1|prop": {
+    "runs": 30,
+    "types": {
+     "analyze_video": {
+      "files": 33664,
+      "largest_prompt": 2579,
+      "largest_answer": 15891,
+      "largest_sum": 18468,
+      "no_answer_file": 0
+     },
+     "improve_policy": {
+      "files": 33244,
+      "largest_prompt": 25721,
+      "largest_answer": 318156,
+      "largest_sum": 332227,
+      "no_answer_file": 0
+     },
+     "aggressive_variation": {
+      "files": 1566,
+      "largest_prompt": 17096,
+      "largest_answer": 20603,
+      "largest_sum": 32368,
+      "no_answer_file": 0
+     },
+     "variation": {
+      "files": 15480,
+      "largest_prompt": 23137,
+      "largest_answer": 15844,
+      "largest_sum": 37505,
+      "no_answer_file": 0
+     },
+     "fix_errors": {
+      "files": 446,
+      "largest_prompt": 21002,
+      "largest_answer": 14598,
+      "largest_sum": 33017,
+      "no_answer_file": 0
+     },
+     "initial_policy": {
+      "files": 30,
+      "largest_prompt": 4961,
+      "largest_answer": 1256,
+      "largest_sum": 6217,
+      "no_answer_file": 0
+     }
+    }
+   },
+   "Pendulum-v1|pod_rep": {
+    "runs": 30,
+    "types": {
+     "improve_policy": {
+      "files": 33480,
+      "largest_prompt": 30379,
+      "largest_answer": 211224,
+      "largest_sum": 222819,
+      "no_answer_file": 0
+     },
+     "variation": {
+      "files": 15474,
+      "largest_prompt": 18671,
+      "largest_answer": 13626,
+      "largest_sum": 32297,
+      "no_answer_file": 0
+     },
+     "aggressive_variation": {
+      "files": 1585,
+      "largest_prompt": 19172,
+      "largest_answer": 26558,
+      "largest_sum": 40873,
+      "no_answer_file": 0
+     },
+     "analyze_video": {
+      "files": 33704,
+      "largest_prompt": 2582,
+      "largest_answer": 21963,
+      "largest_sum": 24545,
+      "no_answer_file": 0
+     },
+     "fix_errors": {
+      "files": 459,
+      "largest_prompt": 30776,
+      "largest_answer": 15850,
+      "largest_sum": 35747,
+      "no_answer_file": 0
+     },
+     "initial_policy": {
+      "files": 30,
+      "largest_prompt": 4961,
+      "largest_answer": 1257,
+      "largest_sum": 6218,
+      "no_answer_file": 0
+     }
+    }
+   },
+   "HalfCheetah-v5|prop": {
+    "runs": 30,
+    "types": {
+     "variation": {
+      "files": 13884,
+      "largest_prompt": 24536,
+      "largest_answer": 15688,
+      "largest_sum": 40224,
+      "no_answer_file": 0
+     },
+     "improve_policy": {
+      "files": 28685,
+      "largest_prompt": 31528,
+      "largest_answer": 463313,
+      "largest_sum": 476122,
+      "no_answer_file": 0
+     },
+     "analyze_video": {
+      "files": 29534,
+      "largest_prompt": 2777,
+      "largest_answer": 4746,
+      "largest_sum": 7521,
+      "no_answer_file": 0
+     },
+     "aggressive_variation": {
+      "files": 1192,
+      "largest_prompt": 20862,
+      "largest_answer": 46270,
+      "largest_sum": 57379,
+      "no_answer_file": 0
+     },
+     "fix_errors": {
+      "files": 960,
+      "largest_prompt": 47580,
+      "largest_answer": 20599,
+      "largest_sum": 67413,
+      "no_answer_file": 0
+     },
+     "initial_policy": {
+      "files": 28,
+      "largest_prompt": 6539,
+      "largest_answer": 3500,
+      "largest_sum": 10039,
+      "no_answer_file": 0
+     }
+    }
+   },
+   "HalfCheetah-v5|pod_rep": {
+    "runs": 30,
+    "types": {
+     "analyze_video": {
+      "files": 28973,
+      "largest_prompt": 2780,
+      "largest_answer": 152192,
+      "largest_sum": 154972,
+      "no_answer_file": 0
+     },
+     "variation": {
+      "files": 13894,
+      "largest_prompt": 19771,
+      "largest_answer": 16489,
+      "largest_sum": 33563,
+      "no_answer_file": 0
+     },
+     "improve_policy": {
+      "files": 29278,
+      "largest_prompt": 164603,
+      "largest_answer": 250173,
+      "largest_sum": 269457,
+      "no_answer_file": 0
+     },
+     "aggressive_variation": {
+      "files": 1290,
+      "largest_prompt": 18747,
+      "largest_answer": 40104,
+      "largest_sum": 55430,
+      "no_answer_file": 0
+     },
+     "fix_errors": {
+      "files": 982,
+      "largest_prompt": 45818,
+      "largest_answer": 14915,
+      "largest_sum": 50501,
+      "no_answer_file": 0
+     },
+     "initial_policy": {
+      "files": 27,
+      "largest_prompt": 6539,
+      "largest_answer": 3045,
+      "largest_sum": 9584,
+      "no_answer_file": 0
+     }
+    }
+   }
+  },
+  "unrecognised_types": {},
+  "problems": []
+ },
+ "server_version": "0.13.0",
+ "gpu": "NVIDIA GeForce RTX 4090, 24564 MiB",
+ "code_calls": {
+  "model": "qwen3-coder:30b",
+  "self_test": {
+   "text_once": {
+    "tokens": 433,
+    "error": null,
+    "num_ctx": 16384
+   },
+   "text_twice": {
+    "tokens": 833,
+    "error": null,
+    "num_ctx": 16384
+   },
+   "one_letter": {
+    "tokens": 33,
+    "error": null,
+    "num_ctx": 16384
+   },
+   "context": {
+    "name": "qwen3-coder:30b",
+    "size": 20322826368,
+    "size_vram": 20322826368,
+    "context_length": 16384
+   }
+  },
+  "calls": [
+   {
+    "env": "HalfCheetah-v5",
+    "config": "pod_rep",
+    "type": "improve_policy",
+    "folder": "HalfCheetah-v5_pod_rep_30gen_run06_20260126_082507",
+    "file": "20260127_060233_gen14_pop14_iter1_improve_policy_prompt.txt",
+    "prompt_bytes": 164603,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 16384,
+    "problem": null,
+    "answer_tokens": 696,
+    "answer_bytes": 3094
+   },
+   {
+    "env": "HalfCheetah-v5",
+    "config": "pod_rep",
+    "type": "improve_policy",
+    "folder": "HalfCheetah-v5_pod_rep_30gen_run08_20260328_221438",
+    "file": "20260329_035220_gen10_pop10_iter2_improve_policy_prompt.txt",
+    "prompt_bytes": 98782,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 16384,
+    "problem": null,
+    "answer_tokens": 1015,
+    "answer_bytes": 3751
+   },
+   {
+    "env": "HalfCheetah-v5",
+    "config": "prop",
+    "type": "fix_errors",
+    "folder": "HalfCheetah-v5_prop_30gen_run20_20260209_222157",
+    "file": "20260210_055906_gen15_pop2_iter0_fix_errors_prompt.txt",
+    "prompt_bytes": 47580,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 10976,
+    "problem": null,
+    "answer_tokens": 4655,
+    "answer_bytes": 19833
+   },
+   {
+    "env": "HalfCheetah-v5",
+    "config": "prop",
+    "type": "fix_errors",
+    "folder": "HalfCheetah-v5_prop_30gen_run25_20260403_234955",
+    "file": "20260404_073400_gen14_pop2_iter0_fix_errors_prompt.txt",
+    "prompt_bytes": 46465,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 11835,
+    "problem": null,
+    "answer_tokens": 299,
+    "answer_bytes": 1368
+   },
+   {
+    "env": "HalfCheetah-v5",
+    "config": "pod_rep",
+    "type": "fix_errors",
+    "folder": "HalfCheetah-v5_pod_rep_30gen_run07_20260128_201107",
+    "file": "20260130_065717_gen15_pop2_iter0_fix_errors_prompt.txt",
+    "prompt_bytes": 45818,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 11379,
+    "problem": null,
+    "answer_tokens": 1287,
+    "answer_bytes": 4683
+   },
+   {
+    "env": "HalfCheetah-v5",
+    "config": "prop",
+    "type": "variation",
+    "folder": "HalfCheetah-v5_prop_30gen_run02_20260124_010435",
+    "file": "20260127_115051_gen6_pop16_variation_prompt.txt",
+    "prompt_bytes": 24536,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 7122,
+    "problem": null,
+    "answer_tokens": 4870,
+    "answer_bytes": 15688
+   },
+   {
+    "env": "HalfCheetah-v5",
+    "config": "prop",
+    "type": "aggressive_variation",
+    "folder": "HalfCheetah-v5_prop_30gen_run21_20260330_120025",
+    "file": "20260330_143854_gen5_pop2_aggressive_variation_prompt.txt",
+    "prompt_bytes": 20862,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 5665,
+    "problem": null,
+    "answer_tokens": 3282,
+    "answer_bytes": 12183
+   },
+   {
+    "env": "HalfCheetah-v5",
+    "config": "pod_rep",
+    "type": "improve_policy",
+    "folder": "HalfCheetah-v5_pod_rep_30gen_run28_20260405_130849",
+    "file": "20260405_224223_gen15_pop17_iter2_improve_policy_prompt.txt",
+    "prompt_bytes": 19284,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 5220,
+    "problem": null,
+    "answer_tokens": 16351,
+    "answer_bytes": 250173
+   },
+   {
+    "env": "HalfCheetah-v5",
+    "config": "prop",
+    "type": "improve_policy",
+    "folder": "HalfCheetah-v5_prop_30gen_run24_20260402_182658",
+    "file": "20260403_134012_gen21_pop14_iter2_improve_policy_prompt.txt",
+    "prompt_bytes": 16052,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 4314,
+    "problem": null,
+    "answer_tokens": 16351,
+    "answer_bytes": 233799
+   },
+   {
+    "env": "HalfCheetah-v5",
+    "config": "prop",
+    "type": "improve_policy",
+    "folder": "HalfCheetah-v5_prop_30gen_run25_20260403_234955",
+    "file": "20260404_025004_gen7_pop13_iter1_improve_policy_prompt.txt",
+    "prompt_bytes": 14151,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 3802,
+    "problem": null,
+    "answer_tokens": 16351,
+    "answer_bytes": 315702
+   },
+   {
+    "env": "HalfCheetah-v5",
+    "config": "prop",
+    "type": "improve_policy",
+    "folder": "HalfCheetah-v5_prop_30gen_run06_20260123_144203",
+    "file": "20260124_013938_gen13_pop19_iter2_improve_policy_prompt.txt",
+    "prompt_bytes": 13474,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 3900,
+    "problem": null,
+    "answer_tokens": 16351,
+    "answer_bytes": 298523
+   },
+   {
+    "env": "HalfCheetah-v5",
+    "config": "prop",
+    "type": "improve_policy",
+    "folder": "HalfCheetah-v5_prop_30gen_run16_20260205_115002",
+    "file": "20260205_123324_gen2_pop10_iter1_improve_policy_prompt.txt",
+    "prompt_bytes": 12809,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 3430,
+    "problem": null,
+    "answer_tokens": 16351,
+    "answer_bytes": 463313
+   },
+   {
+    "env": "HalfCheetah-v5",
+    "config": "prop",
+    "type": "initial_policy",
+    "folder": "HalfCheetah-v5_prop_30gen_run01_20260124_003204",
+    "file": "20260124_003219_gen0_pop0_initial_policy_prompt.txt",
+    "prompt_bytes": 6539,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 1382,
+    "problem": null,
+    "answer_tokens": 526,
+    "answer_bytes": 2187
+   },
+   {
+    "env": "LunarLander-v3",
+    "config": "ab1",
+    "type": "fix_errors",
+    "folder": "LunarLander-v3_ab1_20251219_212020",
+    "file": "20251220_005351_gen13_pop0_iter0_fix_errors_prompt.txt",
+    "prompt_bytes": 247594,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 16384,
+    "problem": null,
+    "answer_tokens": 584,
+    "answer_bytes": 2463
+   },
+   {
+    "env": "LunarLander-v3",
+    "config": "ab4",
+    "type": "fix_errors",
+    "folder": "LunarLander-v3_ab4_20260304_145116",
+    "file": "20260304_154708_gen18_pop3_iter0_fix_errors_prompt.txt",
+    "prompt_bytes": 128669,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 16384,
+    "problem": null,
+    "answer_tokens": 0,
+    "answer_bytes": 224
+   },
+   {
+    "env": "LunarLander-v3",
+    "config": "ab1",
+    "type": "fix_errors",
+    "folder": "LunarLander-v3_ab1_20251219_230336",
+    "file": "20251220_001116_gen9_pop0_iter0_fix_errors_prompt.txt",
+    "prompt_bytes": 48822,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 8976,
+    "problem": null,
+    "answer_tokens": 191,
+    "answer_bytes": 954
+   },
+   {
+    "env": "LunarLander-v3",
+    "config": "full",
+    "type": "fix_errors",
+    "folder": "LunarLander-v3_full_20260304_042400",
+    "file": "20260304_071416_gen17_pop2_iter0_fix_errors_prompt.txt",
+    "prompt_bytes": 42787,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 7786,
+    "problem": null,
+    "answer_tokens": 420,
+    "answer_bytes": 1803
+   },
+   {
+    "env": "LunarLander-v3",
+    "config": "ab1",
+    "type": "fix_errors",
+    "folder": "LunarLander-v3_ab1_20260301_012309",
+    "file": "20260301_075152_gen18_pop1_iter0_fix_errors_prompt.txt",
+    "prompt_bytes": 38880,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 8741,
+    "problem": null,
+    "answer_tokens": 191,
+    "answer_bytes": 958
+   },
+   {
+    "env": "LunarLander-v3",
+    "config": "metrics",
+    "type": "improve_policy",
+    "folder": "LunarLander-v3_metrics_20260302_124642",
+    "file": "20260302_165637_gen19_pop3_iter1_improve_policy_prompt.txt",
+    "prompt_bytes": 27036,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 7926,
+    "problem": null,
+    "answer_tokens": 1643,
+    "answer_bytes": 6372
+   },
+   {
+    "env": "LunarLander-v3",
+    "config": "full",
+    "type": "aggressive_variation",
+    "folder": "LunarLander-v3_full_20251220_192406",
+    "file": "20251220_200528_gen5_pop2_aggressive_variation_prompt.txt",
+    "prompt_bytes": 22652,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 6131,
+    "problem": null,
+    "answer_tokens": 2739,
+    "answer_bytes": 11673
+   },
+   {
+    "env": "LunarLander-v3",
+    "config": "full",
+    "type": "variation",
+    "folder": "LunarLander-v3_full_20251220_192406",
+    "file": "20251220_203011_gen6_pop12_variation_prompt.txt",
+    "prompt_bytes": 22151,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 6036,
+    "problem": null,
+    "answer_tokens": 3220,
+    "answer_bytes": 10972
+   },
+   {
+    "env": "LunarLander-v3",
+    "config": "ab1",
+    "type": "improve_policy",
+    "folder": "LunarLander-v3_ab1_20251224_180832",
+    "file": "20251225_002638_gen17_pop15_iter1_improve_policy_prompt.txt",
+    "prompt_bytes": 16694,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 4620,
+    "problem": null,
+    "answer_tokens": 16351,
+    "answer_bytes": 315635
+   },
+   {
+    "env": "LunarLander-v3",
+    "config": "metrics",
+    "type": "improve_policy",
+    "folder": "LunarLander-v3_metrics_20260303_035717",
+    "file": "20260303_090049_gen16_pop12_iter1_improve_policy_prompt.txt",
+    "prompt_bytes": 14155,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 3816,
+    "problem": null,
+    "answer_tokens": 16351,
+    "answer_bytes": 289594
+   },
+   {
+    "env": "LunarLander-v3",
+    "config": "full",
+    "type": "improve_policy",
+    "folder": "LunarLander-v3_full_20251224_192327",
+    "file": "20251225_010202_gen17_pop2_iter1_improve_policy_prompt.txt",
+    "prompt_bytes": 13124,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 3553,
+    "problem": null,
+    "answer_tokens": 16351,
+    "answer_bytes": 292598
+   },
+   {
+    "env": "LunarLander-v3",
+    "config": "prop",
+    "type": "improve_policy",
+    "folder": "LunarLander-v3_prop_20251217_084904",
+    "file": "20251217_094613_gen9_pop12_iter1_improve_policy_prompt.txt",
+    "prompt_bytes": 8897,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 2455,
+    "problem": null,
+    "answer_tokens": 16351,
+    "answer_bytes": 294643
+   },
+   {
+    "env": "LunarLander-v3",
+    "config": "ab3",
+    "type": "improve_policy",
+    "folder": "LunarLander-v3_ab3_20251220_051914",
+    "file": "20251220_060726_gen4_pop13_iter1_improve_policy_prompt.txt",
+    "prompt_bytes": 6496,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 1936,
+    "problem": null,
+    "answer_tokens": 16351,
+    "answer_bytes": 435985
+   },
+   {
+    "env": "LunarLander-v3",
+    "config": "BL",
+    "type": "initial_policy",
+    "folder": "LunarLander-v3_BL_20251219_181258",
+    "file": "20251219_181312_gen0_pop0_initial_policy_prompt.txt",
+    "prompt_bytes": 3574,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 793,
+    "problem": null,
+    "answer_tokens": 614,
+    "answer_bytes": 2623
+   },
+   {
+    "env": "Pendulum-v1",
+    "config": "pod_rep",
+    "type": "fix_errors",
+    "folder": "Pendulum-v1_pod_rep_30gen_run16_20260205_010140",
+    "file": "20260205_124029_gen25_pop2_iter0_fix_errors_prompt.txt",
+    "prompt_bytes": 30776,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 7541,
+    "problem": null,
+    "answer_tokens": 190,
+    "answer_bytes": 966
+   },
+   {
+    "env": "Pendulum-v1",
+    "config": "pod_rep",
+    "type": "improve_policy",
+    "folder": "Pendulum-v1_pod_rep_30gen_run06_20260126_023056",
+    "file": "20260126_092144_gen22_pop15_iter1_improve_policy_prompt.txt",
+    "prompt_bytes": 30379,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 16384,
+    "problem": null,
+    "answer_tokens": 2603,
+    "answer_bytes": 10428
+   },
+   {
+    "env": "Pendulum-v1",
+    "config": "pod_rep",
+    "type": "improve_policy",
+    "folder": "Pendulum-v1_pod_rep_30gen_run03_20260124_121827",
+    "file": "20260124_175229_gen15_pop2_iter1_improve_policy_prompt.txt",
+    "prompt_bytes": 29561,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 7731,
+    "problem": null,
+    "answer_tokens": 1033,
+    "answer_bytes": 4198
+   },
+   {
+    "env": "Pendulum-v1",
+    "config": "pod_rep",
+    "type": "improve_policy",
+    "folder": "Pendulum-v1_pod_rep_30gen_run15_20260131_001838",
+    "file": "20260208_173033_gen27_pop2_iter1_improve_policy_prompt.txt",
+    "prompt_bytes": 27734,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 7157,
+    "problem": null,
+    "answer_tokens": 675,
+    "answer_bytes": 2905
+   },
+   {
+    "env": "Pendulum-v1",
+    "config": "pod_rep",
+    "type": "improve_policy",
+    "folder": "Pendulum-v1_pod_rep_30gen_run16_20260205_010140",
+    "file": "20260205_104236_gen23_pop2_iter1_improve_policy_prompt.txt",
+    "prompt_bytes": 27540,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 6974,
+    "problem": null,
+    "answer_tokens": 2018,
+    "answer_bytes": 7453
+   },
+   {
+    "env": "Pendulum-v1",
+    "config": "prop",
+    "type": "variation",
+    "folder": "Pendulum-v1_prop_30gen_run09_20260129_040016",
+    "file": "20260129_125957_gen16_pop10_variation_prompt.txt",
+    "prompt_bytes": 23137,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 5958,
+    "problem": null,
+    "answer_tokens": 3557,
+    "answer_bytes": 14368
+   },
+   {
+    "env": "Pendulum-v1",
+    "config": "pod_rep",
+    "type": "aggressive_variation",
+    "folder": "Pendulum-v1_pod_rep_30gen_run16_20260205_010140",
+    "file": "20260205_070838_gen17_pop2_aggressive_variation_prompt.txt",
+    "prompt_bytes": 19172,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 4394,
+    "problem": null,
+    "answer_tokens": 3330,
+    "answer_bytes": 14573
+   },
+   {
+    "env": "Pendulum-v1",
+    "config": "prop",
+    "type": "improve_policy",
+    "folder": "Pendulum-v1_prop_30gen_run24_20260329_081439",
+    "file": "20260331_232111_gen12_pop3_iter1_improve_policy_prompt.txt",
+    "prompt_bytes": 14071,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 3509,
+    "problem": null,
+    "answer_tokens": 16351,
+    "answer_bytes": 318156
+   },
+   {
+    "env": "Pendulum-v1",
+    "config": "prop",
+    "type": "improve_policy",
+    "folder": "Pendulum-v1_prop_30gen_run01_20260123_144039",
+    "file": "20260126_191229_gen21_pop20_iter1_improve_policy_prompt.txt",
+    "prompt_bytes": 12268,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 3273,
+    "problem": null,
+    "answer_tokens": 16351,
+    "answer_bytes": 128411
+   },
+   {
+    "env": "Pendulum-v1",
+    "config": "pod_rep",
+    "type": "improve_policy",
+    "folder": "Pendulum-v1_pod_rep_30gen_run08_20260126_202841",
+    "file": "20260126_225700_gen7_pop20_iter2_improve_policy_prompt.txt",
+    "prompt_bytes": 11595,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 2993,
+    "problem": null,
+    "answer_tokens": 16351,
+    "answer_bytes": 211224
+   },
+   {
+    "env": "Pendulum-v1",
+    "config": "prop",
+    "type": "improve_policy",
+    "folder": "Pendulum-v1_prop_30gen_run27_20260329_102745",
+    "file": "20260402_113739_gen12_pop15_iter1_improve_policy_prompt.txt",
+    "prompt_bytes": 11061,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 2901,
+    "problem": null,
+    "answer_tokens": 16351,
+    "answer_bytes": 129886
+   },
+   {
+    "env": "Pendulum-v1",
+    "config": "prop",
+    "type": "improve_policy",
+    "folder": "Pendulum-v1_prop_30gen_run08_20260128_132622",
+    "file": "20260128_175702_gen13_pop16_iter1_improve_policy_prompt.txt",
+    "prompt_bytes": 9758,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 2585,
+    "problem": null,
+    "answer_tokens": 16351,
+    "answer_bytes": 184306
+   },
+   {
+    "env": "Pendulum-v1",
+    "config": "prop",
+    "type": "initial_policy",
+    "folder": "Pendulum-v1_prop_30gen_run01_20260123_144039",
+    "file": "20260123_144338_gen0_pop0_initial_policy_prompt.txt",
+    "prompt_bytes": 4961,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 1099,
+    "problem": null,
+    "answer_tokens": 205,
+    "answer_bytes": 1035
+   },
+   {
+    "env": "Reacher-v5",
+    "config": "prop",
+    "type": "fix_errors",
+    "folder": "Reacher-v5_prop_20251225_204241",
+    "file": "20251225_223646_gen9_pop2_iter0_fix_errors_prompt.txt",
+    "prompt_bytes": 38908,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 7897,
+    "problem": null,
+    "answer_tokens": 283,
+    "answer_bytes": 1230
+   },
+   {
+    "env": "Reacher-v5",
+    "config": "prop",
+    "type": "fix_errors",
+    "folder": "Reacher-v5_prop_20260320_181045",
+    "file": "20260320_202221_gen9_pop3_iter0_fix_errors_prompt.txt",
+    "prompt_bytes": 35549,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 9693,
+    "problem": null,
+    "answer_tokens": 553,
+    "answer_bytes": 2308
+   },
+   {
+    "env": "Reacher-v5",
+    "config": "ab3",
+    "type": "improve_policy",
+    "folder": "Reacher-v5_ab3_20260306_185853",
+    "file": "20260306_212848_gen16_pop3_iter1_improve_policy_prompt.txt",
+    "prompt_bytes": 31901,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 7068,
+    "problem": null,
+    "answer_tokens": 632,
+    "answer_bytes": 2764
+   },
+   {
+    "env": "Reacher-v5",
+    "config": "full",
+    "type": "improve_policy",
+    "folder": "Reacher-v5_full_20260303_035455",
+    "file": "20260303_054231_gen13_pop2_iter1_improve_policy_prompt.txt",
+    "prompt_bytes": 30931,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 7925,
+    "problem": null,
+    "answer_tokens": 967,
+    "answer_bytes": 4270
+   },
+   {
+    "env": "Reacher-v5",
+    "config": "ab3",
+    "type": "fix_errors",
+    "folder": "Reacher-v5_ab3_20251221_105624",
+    "file": "20251221_145010_gen15_pop2_iter0_fix_errors_prompt.txt",
+    "prompt_bytes": 29175,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 7868,
+    "problem": null,
+    "answer_tokens": 298,
+    "answer_bytes": 1309
+   },
+   {
+    "env": "Reacher-v5",
+    "config": "ab1",
+    "type": "variation",
+    "folder": "Reacher-v5_ab1_20260317_190250",
+    "file": "20260317_220544_gen19_pop3_variation_prompt.txt",
+    "prompt_bytes": 26701,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 5911,
+    "problem": null,
+    "answer_tokens": 2090,
+    "answer_bytes": 8314
+   },
+   {
+    "env": "Reacher-v5",
+    "config": "ab4",
+    "type": "aggressive_variation",
+    "folder": "Reacher-v5_ab4_20251223_205416",
+    "file": "20251223_225320_gen17_pop3_aggressive_variation_prompt.txt",
+    "prompt_bytes": 21028,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 4837,
+    "problem": null,
+    "answer_tokens": 2545,
+    "answer_bytes": 10723
+   },
+   {
+    "env": "Reacher-v5",
+    "config": "pod_rep",
+    "type": "improve_policy",
+    "folder": "Reacher-v5_pod_rep_20251221_104211",
+    "file": "20251221_123855_gen8_pop9_iter1_improve_policy_prompt.txt",
+    "prompt_bytes": 15290,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 3833,
+    "problem": null,
+    "answer_tokens": 16351,
+    "answer_bytes": 401614
+   },
+   {
+    "env": "Reacher-v5",
+    "config": "ab1",
+    "type": "improve_policy",
+    "folder": "Reacher-v5_ab1_20260320_143012",
+    "file": "20260320_192156_gen18_pop4_iter1_improve_policy_prompt.txt",
+    "prompt_bytes": 13700,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 3509,
+    "problem": null,
+    "answer_tokens": 16351,
+    "answer_bytes": 265212
+   },
+   {
+    "env": "Reacher-v5",
+    "config": "pod_rep",
+    "type": "improve_policy",
+    "folder": "Reacher-v5_pod_rep_20260303_191613",
+    "file": "20260303_213323_gen17_pop13_iter1_improve_policy_prompt.txt",
+    "prompt_bytes": 12731,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 3237,
+    "problem": null,
+    "answer_tokens": 16351,
+    "answer_bytes": 286872
+   },
+   {
+    "env": "Reacher-v5",
+    "config": "metrics",
+    "type": "improve_policy",
+    "folder": "Reacher-v5_metrics_20260309_204149",
+    "file": "20260310_041928_gen18_pop14_iter1_improve_policy_prompt.txt",
+    "prompt_bytes": 12460,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 3310,
+    "problem": null,
+    "answer_tokens": 16351,
+    "answer_bytes": 317858
+   },
+   {
+    "env": "Reacher-v5",
+    "config": "ab3",
+    "type": "improve_policy",
+    "folder": "Reacher-v5_ab3_20260305_033351",
+    "file": "20260305_054031_gen16_pop13_iter1_improve_policy_prompt.txt",
+    "prompt_bytes": 12011,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 3043,
+    "problem": null,
+    "answer_tokens": 16351,
+    "answer_bytes": 284699
+   },
+   {
+    "env": "Reacher-v5",
+    "config": "BL",
+    "type": "initial_policy",
+    "folder": "Reacher-v5_BL_20251216_171130",
+    "file": "20251216_171142_gen0_pop0_initial_policy_prompt.txt",
+    "prompt_bytes": 5520,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 1131,
+    "problem": null,
+    "answer_tokens": 348,
+    "answer_bytes": 1454
+   },
+   {
+    "env": "Swimmer-v5",
+    "config": "prop",
+    "type": "fix_errors",
+    "folder": "Swimmer-v5_prop_30gen_run18_20260415_083312",
+    "file": "20260422_073120_gen12_pop3_iter0_fix_errors_prompt.txt",
+    "prompt_bytes": 161906,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 16384,
+    "problem": null,
+    "answer_tokens": 229,
+    "answer_bytes": 1181
+   },
+   {
+    "env": "Swimmer-v5",
+    "config": "prop",
+    "type": "fix_errors",
+    "folder": "Swimmer-v5_prop_30gen_run09_20260414_111852",
+    "file": "20260414_142839_gen10_pop3_iter0_fix_errors_prompt.txt",
+    "prompt_bytes": 111622,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 16384,
+    "problem": null,
+    "answer_tokens": 161,
+    "answer_bytes": 867
+   },
+   {
+    "env": "Swimmer-v5",
+    "config": "pod_rep",
+    "type": "fix_errors",
+    "folder": "Swimmer-v5_pod_rep_30gen_run19_20260203_213206",
+    "file": "20260204_090809_gen25_pop2_iter0_fix_errors_prompt.txt",
+    "prompt_bytes": 55109,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 14315,
+    "problem": null,
+    "answer_tokens": 161,
+    "answer_bytes": 867
+   },
+   {
+    "env": "Swimmer-v5",
+    "config": "prop",
+    "type": "improve_policy",
+    "folder": "Swimmer-v5_prop_30gen_run01_20260123_131142",
+    "file": "20260123_204014_gen16_pop7_iter2_improve_policy_prompt.txt",
+    "prompt_bytes": 38746,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 9578,
+    "problem": null,
+    "answer_tokens": 606,
+    "answer_bytes": 2565
+   },
+   {
+    "env": "Swimmer-v5",
+    "config": "pod_rep",
+    "type": "fix_errors",
+    "folder": "Swimmer-v5_pod_rep_30gen_run04_20260125_034408",
+    "file": "20260125_071342_gen9_pop2_iter0_fix_errors_prompt.txt",
+    "prompt_bytes": 31629,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 7042,
+    "problem": null,
+    "answer_tokens": 142,
+    "answer_bytes": 768
+   },
+   {
+    "env": "Swimmer-v5",
+    "config": "prop",
+    "type": "aggressive_variation",
+    "folder": "Swimmer-v5_prop_30gen_run03_20260124_230619",
+    "file": "20260125_073535_gen16_pop3_aggressive_variation_prompt.txt",
+    "prompt_bytes": 20271,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 4920,
+    "problem": null,
+    "answer_tokens": 1855,
+    "answer_bytes": 7763
+   },
+   {
+    "env": "Swimmer-v5",
+    "config": "prop",
+    "type": "variation",
+    "folder": "Swimmer-v5_prop_30gen_run03_20260124_230619",
+    "file": "20260125_073645_gen16_pop6_variation_prompt.txt",
+    "prompt_bytes": 19769,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 4825,
+    "problem": null,
+    "answer_tokens": 3410,
+    "answer_bytes": 13270
+   },
+   {
+    "env": "Swimmer-v5",
+    "config": "pod_rep",
+    "type": "improve_policy",
+    "folder": "Swimmer-v5_pod_rep_30gen_run29_20260414_110412",
+    "file": "20260424_120213_gen29_pop11_iter2_improve_policy_prompt.txt",
+    "prompt_bytes": 13035,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 3371,
+    "problem": null,
+    "answer_tokens": 16351,
+    "answer_bytes": 354854
+   },
+   {
+    "env": "Swimmer-v5",
+    "config": "pod_rep",
+    "type": "improve_policy",
+    "folder": "Swimmer-v5_pod_rep_30gen_run15_20260130_190812",
+    "file": "20260206_150245_gen10_pop15_iter2_improve_policy_prompt.txt",
+    "prompt_bytes": 12945,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 3365,
+    "problem": null,
+    "answer_tokens": 16351,
+    "answer_bytes": 418307
+   },
+   {
+    "env": "Swimmer-v5",
+    "config": "prop",
+    "type": "improve_policy",
+    "folder": "Swimmer-v5_prop_30gen_run08_20260124_222121",
+    "file": "20260125_125235_gen20_pop16_iter2_improve_policy_prompt.txt",
+    "prompt_bytes": 12704,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 3426,
+    "problem": null,
+    "answer_tokens": 16351,
+    "answer_bytes": 388558
+   },
+   {
+    "env": "Swimmer-v5",
+    "config": "prop",
+    "type": "improve_policy",
+    "folder": "Swimmer-v5_prop_30gen_run04_20260125_193643",
+    "file": "20260125_220157_gen6_pop17_iter1_improve_policy_prompt.txt",
+    "prompt_bytes": 11339,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 3036,
+    "problem": null,
+    "answer_tokens": 16351,
+    "answer_bytes": 339803
+   },
+   {
+    "env": "Swimmer-v5",
+    "config": "prop",
+    "type": "improve_policy",
+    "folder": "Swimmer-v5_prop_30gen_run14_20260204_015826",
+    "file": "20260204_140111_gen26_pop4_iter2_improve_policy_prompt.txt",
+    "prompt_bytes": 10180,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 2745,
+    "problem": null,
+    "answer_tokens": 16351,
+    "answer_bytes": 337199
+   },
+   {
+    "env": "Swimmer-v5",
+    "config": "prop",
+    "type": "initial_policy",
+    "folder": "Swimmer-v5_prop_30gen_run01_20260123_131142",
+    "file": "20260123_131155_gen0_pop0_initial_policy_prompt.txt",
+    "prompt_bytes": 5302,
+    "header_found": true,
+    "frames_marker": false,
+    "prompt_tokens": 1122,
+    "problem": null,
+    "answer_tokens": 343,
+    "answer_bytes": 1587
+   }
+  ],
+  "by_environment": {
+   "HalfCheetah-v5": {
+    "calls_counted": 13,
+    "largest_prompt_tokens": 16384,
+    "largest_prompt_plus_answer_tokens": 21571,
+    "prompts_over_the_window": 5,
+    "sums_over_the_window": 12,
+    "counts_at_the_counting_limit": 2
+   },
+   "LunarLander-v3": {
+    "calls_counted": 14,
+    "largest_prompt_tokens": 16384,
+    "largest_prompt_plus_answer_tokens": 20971,
+    "prompts_over_the_window": 4,
+    "sums_over_the_window": 13,
+    "counts_at_the_counting_limit": 2
+   },
+   "Pendulum-v1": {
+    "calls_counted": 13,
+    "largest_prompt_tokens": 16384,
+    "largest_prompt_plus_answer_tokens": 19860,
+    "prompts_over_the_window": 1,
+    "sums_over_the_window": 9,
+    "counts_at_the_counting_limit": 1
+   },
+   "Reacher-v5": {
+    "calls_counted": 13,
+    "largest_prompt_tokens": 9693,
+    "largest_prompt_plus_answer_tokens": 20184,
+    "prompts_over_the_window": 1,
+    "sums_over_the_window": 7,
+    "counts_at_the_counting_limit": 0
+   },
+   "Swimmer-v5": {
+    "calls_counted": 13,
+    "largest_prompt_tokens": 16384,
+    "largest_prompt_plus_answer_tokens": 19777,
+    "prompts_over_the_window": 4,
+    "sums_over_the_window": 10,
+    "counts_at_the_counting_limit": 2
+   }
+  }
+ },
+ "vision_calls": {
+  "model": "qwen3-vl:8b",
+  "environments": [
+   {
+    "env": "HalfCheetah-v5",
+    "folder": "HalfCheetah-v5_prop_30gen_run01_20260124_003204",
+    "prompt_file": "20260126_194220_gen14_pop10_iter1_analyze_video_prompt.txt",
+    "frames_source": "stand-in frames of the usual render size (no video was read)",
+    "video": null,
+    "frames_problem": "RuntimeError: no video file found in the run folder",
+    "demonstration_video": "/mnt/share/raphael/EUREKA/demos/HalfCheetah-v5_demo.mp4",
+    "variants": [
+     {
+      "frames": "10 frames, own size of the video",
+      "frame_size": [
+       480,
+       480
+      ],
+      "n_frames": 10,
+      "modes": {
+       "counted with 16,384": {
+        "tokens": 2909,
+        "error": null,
+        "num_ctx": 16384,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 13212167680,
+         "size_vram": 13212167680,
+         "context_length": 16384
+        }
+       },
+       "with 8,192": {
+        "tokens": 2909,
+        "error": null,
+        "num_ctx": 8192,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       },
+       "without a context option": {
+        "tokens": 2909,
+        "error": null,
+        "num_ctx": null,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       }
+      }
+     },
+     {
+      "frames": "10 frames, width 480",
+      "frame_size": [
+       480,
+       480
+      ],
+      "n_frames": 10,
+      "modes": {
+       "counted with 16,384": {
+        "tokens": 2909,
+        "error": null,
+        "num_ctx": 16384,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 13212167680,
+         "size_vram": 13212167680,
+         "context_length": 16384
+        }
+       },
+       "with 8,192": {
+        "tokens": 2909,
+        "error": null,
+        "num_ctx": 8192,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       },
+       "without a context option": {
+        "tokens": 2909,
+        "error": null,
+        "num_ctx": null,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       }
+      }
+     },
+     {
+      "frames": "20 frames (run video and demonstration), own size",
+      "frame_size": [
+       480,
+       480
+      ],
+      "n_frames": 20,
+      "modes": {
+       "counted with 16,384": {
+        "tokens": 5199,
+        "error": null,
+        "num_ctx": 16384,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 13212167680,
+         "size_vram": 13212167680,
+         "context_length": 16384
+        }
+       },
+       "with 8,192": {
+        "tokens": 5199,
+        "error": null,
+        "num_ctx": 8192,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       },
+       "without a context option": {
+        "tokens": 5199,
+        "error": null,
+        "num_ctx": null,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       }
+      }
+     }
+    ],
+    "text_tokens": 618
+   },
+   {
+    "env": "LunarLander-v3",
+    "folder": "LunarLander-v3_prop_20251217_084904",
+    "prompt_file": "20251217_114800_gen19_pop15_iter1_analyze_video_prompt.txt",
+    "frames_source": "stand-in frames of the usual render size (no video was read)",
+    "video": null,
+    "frames_problem": "RuntimeError: no video file found in the run folder",
+    "demonstration_video": "/mnt/share/raphael/EUREKA/demos/LunarLander-v3_demo.mp4",
+    "variants": [
+     {
+      "frames": "10 frames, own size of the video",
+      "frame_size": [
+       600,
+       400
+      ],
+      "n_frames": 10,
+      "modes": {
+       "counted with 16,384": {
+        "tokens": 2804,
+        "error": null,
+        "num_ctx": 16384,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 13212167680,
+         "size_vram": 13212167680,
+         "context_length": 16384
+        }
+       },
+       "with 8,192": {
+        "tokens": 2804,
+        "error": null,
+        "num_ctx": 8192,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       },
+       "without a context option": {
+        "tokens": 2804,
+        "error": null,
+        "num_ctx": null,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       }
+      }
+     },
+     {
+      "frames": "10 frames, width 480",
+      "frame_size": [
+       480,
+       320
+      ],
+      "n_frames": 10,
+      "modes": {
+       "counted with 16,384": {
+        "tokens": 2024,
+        "error": null,
+        "num_ctx": 16384,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 13212167680,
+         "size_vram": 13212167680,
+         "context_length": 16384
+        }
+       },
+       "with 8,192": {
+        "tokens": 2024,
+        "error": null,
+        "num_ctx": 8192,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       },
+       "without a context option": {
+        "tokens": 2024,
+        "error": null,
+        "num_ctx": null,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       }
+      }
+     },
+     {
+      "frames": "20 frames (run video and demonstration), own size",
+      "frame_size": [
+       600,
+       400
+      ],
+      "n_frames": 20,
+      "modes": {
+       "counted with 16,384": {
+        "tokens": 5124,
+        "error": null,
+        "num_ctx": 16384,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 13212167680,
+         "size_vram": 13212167680,
+         "context_length": 16384
+        }
+       },
+       "with 8,192": {
+        "tokens": 5124,
+        "error": null,
+        "num_ctx": 8192,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       },
+       "without a context option": {
+        "tokens": 5124,
+        "error": null,
+        "num_ctx": null,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       }
+      }
+     }
+    ],
+    "text_tokens": 483
+   },
+   {
+    "env": "Pendulum-v1",
+    "folder": "Pendulum-v1_prop_30gen_run01_20260123_144039",
+    "prompt_file": "20260126_175159_gen20_pop12_iter1_analyze_video_prompt.txt",
+    "frames_source": "stand-in frames of the usual render size (no video was read)",
+    "video": null,
+    "frames_problem": "RuntimeError: no video file found in the run folder",
+    "demonstration_video": "/mnt/share/raphael/EUREKA/demos/InvertedPendulum-v5_demo.mp4",
+    "variants": [
+     {
+      "frames": "10 frames, own size of the video",
+      "frame_size": [
+       500,
+       500
+      ],
+      "n_frames": 10,
+      "modes": {
+       "counted with 16,384": {
+        "tokens": 3161,
+        "error": null,
+        "num_ctx": 16384,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 13212167680,
+         "size_vram": 13212167680,
+         "context_length": 16384
+        }
+       },
+       "with 8,192": {
+        "tokens": 3161,
+        "error": null,
+        "num_ctx": 8192,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       },
+       "without a context option": {
+        "tokens": 3161,
+        "error": null,
+        "num_ctx": null,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       }
+      }
+     },
+     {
+      "frames": "10 frames, width 480",
+      "frame_size": [
+       480,
+       480
+      ],
+      "n_frames": 10,
+      "modes": {
+       "counted with 16,384": {
+        "tokens": 2851,
+        "error": null,
+        "num_ctx": 16384,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 13212167680,
+         "size_vram": 13212167680,
+         "context_length": 16384
+        }
+       },
+       "with 8,192": {
+        "tokens": 2851,
+        "error": null,
+        "num_ctx": 8192,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       },
+       "without a context option": {
+        "tokens": 2851,
+        "error": null,
+        "num_ctx": null,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       }
+      }
+     },
+     {
+      "frames": "20 frames (run video and demonstration), own size",
+      "frame_size": [
+       500,
+       500
+      ],
+      "n_frames": 20,
+      "modes": {
+       "counted with 16,384": {
+        "tokens": 5451,
+        "error": null,
+        "num_ctx": 16384,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 13212167680,
+         "size_vram": 13212167680,
+         "context_length": 16384
+        }
+       },
+       "with 8,192": {
+        "tokens": 5451,
+        "error": null,
+        "num_ctx": 8192,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       },
+       "without a context option": {
+        "tokens": 5451,
+        "error": null,
+        "num_ctx": null,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       }
+      }
+     }
+    ],
+    "text_tokens": 560
+   },
+   {
+    "env": "Reacher-v5",
+    "folder": "Reacher-v5_prop_20251217_220756",
+    "prompt_file": "20251218_013808_gen19_pop14_iter1_analyze_video_prompt.txt",
+    "frames_source": "stand-in frames of the usual render size (no video was read)",
+    "video": null,
+    "frames_problem": "RuntimeError: no video file found in the run folder",
+    "demonstration_video": "/mnt/share/raphael/EUREKA/demos/Reacher-v5_demo.mp4",
+    "variants": [
+     {
+      "frames": "10 frames, own size of the video",
+      "frame_size": [
+       480,
+       480
+      ],
+      "n_frames": 10,
+      "modes": {
+       "counted with 16,384": {
+        "tokens": 2842,
+        "error": null,
+        "num_ctx": 16384,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 13212167680,
+         "size_vram": 13212167680,
+         "context_length": 16384
+        }
+       },
+       "with 8,192": {
+        "tokens": 2842,
+        "error": null,
+        "num_ctx": 8192,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       },
+       "without a context option": {
+        "tokens": 2842,
+        "error": null,
+        "num_ctx": null,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       }
+      }
+     },
+     {
+      "frames": "10 frames, width 480",
+      "frame_size": [
+       480,
+       480
+      ],
+      "n_frames": 10,
+      "modes": {
+       "counted with 16,384": {
+        "tokens": 2842,
+        "error": null,
+        "num_ctx": 16384,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 13212167680,
+         "size_vram": 13212167680,
+         "context_length": 16384
+        }
+       },
+       "with 8,192": {
+        "tokens": 2842,
+        "error": null,
+        "num_ctx": 8192,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       },
+       "without a context option": {
+        "tokens": 2842,
+        "error": null,
+        "num_ctx": null,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       }
+      }
+     },
+     {
+      "frames": "20 frames (run video and demonstration), own size",
+      "frame_size": [
+       480,
+       480
+      ],
+      "n_frames": 20,
+      "modes": {
+       "counted with 16,384": {
+        "tokens": 5132,
+        "error": null,
+        "num_ctx": 16384,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 13212167680,
+         "size_vram": 13212167680,
+         "context_length": 16384
+        }
+       },
+       "with 8,192": {
+        "tokens": 5132,
+        "error": null,
+        "num_ctx": 8192,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       },
+       "without a context option": {
+        "tokens": 5132,
+        "error": null,
+        "num_ctx": null,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       }
+      }
+     }
+    ],
+    "text_tokens": 551
+   },
+   {
+    "env": "Swimmer-v5",
+    "folder": "Swimmer-v5_prop_30gen_run01_20260123_131142",
+    "prompt_file": "20260123_201312_gen15_pop16_iter1_analyze_video_prompt.txt",
+    "frames_source": "stand-in frames of the usual render size (no video was read)",
+    "video": null,
+    "frames_problem": "RuntimeError: no video file found in the run folder",
+    "demonstration_video": "/mnt/share/raphael/EUREKA/demos/reference_swimmer.mp4",
+    "variants": [
+     {
+      "frames": "10 frames, own size of the video",
+      "frame_size": [
+       480,
+       480
+      ],
+      "n_frames": 10,
+      "modes": {
+       "counted with 16,384": {
+        "tokens": 2878,
+        "error": null,
+        "num_ctx": 16384,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 13212167680,
+         "size_vram": 13212167680,
+         "context_length": 16384
+        }
+       },
+       "with 8,192": {
+        "tokens": 2878,
+        "error": null,
+        "num_ctx": 8192,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       },
+       "without a context option": {
+        "tokens": 2878,
+        "error": null,
+        "num_ctx": null,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       }
+      }
+     },
+     {
+      "frames": "10 frames, width 480",
+      "frame_size": [
+       480,
+       480
+      ],
+      "n_frames": 10,
+      "modes": {
+       "counted with 16,384": {
+        "tokens": 2878,
+        "error": null,
+        "num_ctx": 16384,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 13212167680,
+         "size_vram": 13212167680,
+         "context_length": 16384
+        }
+       },
+       "with 8,192": {
+        "tokens": 2878,
+        "error": null,
+        "num_ctx": 8192,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       },
+       "without a context option": {
+        "tokens": 2878,
+        "error": null,
+        "num_ctx": null,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       }
+      }
+     },
+     {
+      "frames": "20 frames (run video and demonstration), own size",
+      "frame_size": [
+       480,
+       480
+      ],
+      "n_frames": 20,
+      "modes": {
+       "counted with 16,384": {
+        "tokens": 4568,
+        "error": null,
+        "num_ctx": 16384,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 13212167680,
+         "size_vram": 13212167680,
+         "context_length": 16384
+        }
+       },
+       "with 8,192": {
+        "tokens": 4568,
+        "error": null,
+        "num_ctx": 8192,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       },
+       "without a context option": {
+        "tokens": 4568,
+        "error": null,
+        "num_ctx": null,
+        "server_context": {
+         "name": "qwen3-vl:8b",
+         "size": 12004208128,
+         "size_vram": 12004208128,
+         "context_length": 8192
+        },
+        "cut": false
+       }
+      }
+     }
+    ],
+    "text_tokens": 587
+   }
+  ]
+ },
+ "this_server_log": {
+  "file": "logs/campaign/analysis/context_window_ollama_5267.log",
+  "bytes": 294611,
+  "modified": "2026-12-06",
+  "cut_lines": 32,
+  "cut_examples": [
+   "time=2026-12-06T21:58:35.498-03:00 level=WARN source=runner.go:186 msg=\"truncating input prompt\" limit=16384 prompt=32058 keep=4 new=16384",
+   "time=2026-12-06T21:58:38.233-03:00 level=WARN source=runner.go:186 msg=\"truncating input prompt\" limit=16384 prompt=19098 keep=4 new=16384",
+   "time=2026-12-06T21:58:50.989-03:00 level=WARN source=runner.go:186 msg=\"truncating input prompt\" limit=16384 prompt=54305 keep=4 new=16384"
+  ],
+  "context_sizes": {},
+  "read_whole": true
+ },
+ "output": "/mnt/share/raphael/MLES/logs/campaign/analysis/context_window_check_20261206_215724.json"
+}
