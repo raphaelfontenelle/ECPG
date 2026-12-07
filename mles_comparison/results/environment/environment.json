@@ -1,0 +1,171 @@
+{
+ "python": "3.11.16",
+ "python_executable": "/mnt/share/raphael/miniconda3/envs/llm4ad_mles/bin/python3",
+ "conda_env": "llm4ad_mles",
+ "packages_listed": 132,
+ "mles_code": {
+  "remote": "https://github.com/QingL2000/MLES.git",
+  "commit": "acda6457adb30c6204884648496fb04115083fa1",
+  "commit_date_subject": "2026-03-08 fix readme",
+  "tracked_files_changed": [],
+  "untracked_entries": [
+   "example/mles_ecpg/",
+   "example/mles_moonlander/run_smoke_local.py",
+   "llm4ad/task/machine_learning/lunar_lander_ecpg/",
+   "llm4ad/task/machine_learning/pendulum_ecpg/",
+   "llm4ad/tools/llm/ollama_chat.py"
+  ]
+ },
+ "ollama_version": {
+  "stdout": "Warning: could not connect to a running Ollama instance\nWarning: client version is 0.13.0",
+  "stderr": "",
+  "returncode": 0
+ },
+ "ollama_models": {
+  "models_dir": "/mnt/share/raphael/ollama_models",
+  "found": true,
+  "models": [
+   {
+    "model": "qwen3-coder:30b",
+    "manifest": "registry.ollama.ai/library/qwen3-coder/30b",
+    "manifest_sha256": "06c1097efce0431c2045fe7b2e5108366e43bee1b4603a7aded8f21689e90bca",
+    "manifest_modified": "2025-12-04 07:59:58",
+    "config_digest": "sha256:24a94682582c6045f4950846fc7711479dcecb478b86759f0306a2ef8484d318",
+    "layers": [
+     {
+      "mediaType": "application/vnd.ollama.image.model",
+      "digest": "sha256:1194192cf2a187eb02722edcc3f77b11d21f537048ce04b67ccf8ba78863006a",
+      "size": 18556688736,
+      "blob_present": true,
+      "blob_modified": "2025-12-04 07:57:11"
+     },
+     {
+      "mediaType": "application/vnd.ollama.image.license",
+      "digest": "sha256:d18a5cc71b84bc4af394a31116bd3932b42241de70c77d2b76d69a314ec8aa12",
+      "size": 11338,
+      "blob_present": true,
+      "blob_modified": "2025-12-04 07:57:15"
+     },
+     {
+      "mediaType": "application/vnd.ollama.image.params",
+      "digest": "sha256:69aa441ea44ff5e1e7b56cac4f471e71e8a5e2e3963c29684a9234d5d5e5f7aa",
+      "size": 148,
+      "blob_present": true,
+      "blob_modified": "2025-12-04 07:57:17"
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:32b",
+    "manifest": "registry.ollama.ai/library/qwen3-vl/32b",
+    "manifest_sha256": "ff2e46876908853b8d0872595047c46d599d970056277e4864c8a1f0fd93fd3b",
+    "manifest_modified": "2025-12-01 08:10:20",
+    "config_digest": "sha256:50fcece1bf41295af164c935e4d43412440f4803ba6418f418b5b8672d0d956f",
+    "layers": [
+     {
+      "mediaType": "application/vnd.ollama.image.model",
+      "digest": "sha256:6e416d39200aae1cec3ea197c5a5ebbaf214ccddc9561bcc0ec7157c83b2a99b",
+      "size": 20910274496,
+      "blob_present": true,
+      "blob_modified": "2025-12-01 08:07:15"
+     },
+     {
+      "mediaType": "application/vnd.ollama.image.license",
+      "digest": "sha256:7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2",
+      "size": 11355,
+      "blob_present": true,
+      "blob_modified": "2025-12-01 08:07:18"
+     },
+     {
+      "mediaType": "application/vnd.ollama.image.license",
+      "digest": "sha256:7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2",
+      "size": 11355,
+      "blob_present": true,
+      "blob_modified": "2025-12-01 08:07:18"
+     },
+     {
+      "mediaType": "application/vnd.ollama.image.params",
+      "digest": "sha256:f6417cb1e26962991f8e875a93f3cb0f92bc9b4955e004881251ccbf934a19d2",
+      "size": 42,
+      "blob_present": true,
+      "blob_modified": "2025-12-01 08:07:19"
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:32b-instruct",
+    "manifest": "registry.ollama.ai/library/qwen3-vl/32b-instruct",
+    "manifest_sha256": "c9a60b1a1a13df1d07bf83fbb04662847c533646554e6d94dff6dbd5c6d736ae",
+    "manifest_modified": "2026-11-23 21:49:03",
+    "config_digest": "sha256:415cd9caf1a11b80ec3676645696713195ba6005421ec93fd14239bca5305b65",
+    "layers": [
+     {
+      "mediaType": "application/vnd.ollama.image.model",
+      "digest": "sha256:4c7fee11ee9e3b139575eedb4cd68521729ece7fc0a356150a6672e773c607ea",
+      "size": 20910274592,
+      "blob_present": true,
+      "blob_modified": "2026-11-23 21:46:01"
+     },
+     {
+      "mediaType": "application/vnd.ollama.image.license",
+      "digest": "sha256:7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2",
+      "size": 11355,
+      "blob_present": true,
+      "blob_modified": "2025-12-01 08:07:18"
+     },
+     {
+      "mediaType": "application/vnd.ollama.image.license",
+      "digest": "sha256:7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2",
+      "size": 11355,
+      "blob_present": true,
+      "blob_modified": "2025-12-01 08:07:18"
+     },
+     {
+      "mediaType": "application/vnd.ollama.image.params",
+      "digest": "sha256:f6417cb1e26962991f8e875a93f3cb0f92bc9b4955e004881251ccbf934a19d2",
+      "size": 42,
+      "blob_present": true,
+      "blob_modified": "2025-12-01 08:07:19"
+     }
+    ]
+   },
+   {
+    "model": "qwen3-vl:8b",
+    "manifest": "registry.ollama.ai/library/qwen3-vl/8b",
+    "manifest_sha256": "901cae73216286ea8c5aba8b46d307ff7188f737285ec500c795a12f05225d28",
+    "manifest_modified": "2025-12-04 07:50:49",
+    "config_digest": "sha256:17e666fbe4f4c95d19936e9e4089c50c980df275d2937734edbe2a8e7f02eb40",
+    "layers": [
+     {
+      "mediaType": "application/vnd.ollama.image.model",
+      "digest": "sha256:ed12a4674d727a74ac4816c906094ea9d3119fbea46ca93288c3ce4ffbe38c55",
+      "size": 6140392576,
+      "blob_present": true,
+      "blob_modified": "2025-12-04 07:49:54"
+     },
+     {
+      "mediaType": "application/vnd.ollama.image.license",
+      "digest": "sha256:7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2",
+      "size": 11355,
+      "blob_present": true,
+      "blob_modified": "2025-12-01 08:07:18"
+     },
+     {
+      "mediaType": "application/vnd.ollama.image.license",
+      "digest": "sha256:7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2",
+      "size": 11355,
+      "blob_present": true,
+      "blob_modified": "2025-12-01 08:07:18"
+     },
+     {
+      "mediaType": "application/vnd.ollama.image.params",
+      "digest": "sha256:f6417cb1e26962991f8e875a93f3cb0f92bc9b4955e004881251ccbf934a19d2",
+      "size": 42,
+      "blob_present": true,
+      "blob_modified": "2025-12-01 08:07:19"
+     }
+    ]
+   }
+  ]
+ }
+}

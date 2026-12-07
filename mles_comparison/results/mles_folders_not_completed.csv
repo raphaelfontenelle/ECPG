@@ -1,0 +1,8 @@
+condition,environment,run,folder,status,evaluation_records
+A,Pendulum-v1,3,run_03_20261129_002530,no run_done.json,555
+A,Pendulum-v1,3,run_03_20261129_011556,no run_done.json,434
+B,LunarLander-v3,1,run_01_20261128_192543,no run_done.json,620
+B,Pendulum-v1,1,run_01_20261128_174308,no run_done.json,28
+B,Pendulum-v1,1,run_01_20261128_175533,no run_done.json,973
+B,Pendulum-v1,1,run_01_20261129_011556,no run_done.json,92
+B,Pendulum-v1,7,run_07_20261128_194019,no run_done.json,915

@@ -123,6 +123,16 @@ pip install gymnasium
 python demo/pendulum_demo.py
 ```
 
+## Comparison with MLES
+
+`mles_comparison/` holds the comparison of ECPG with MLES (Multimodal
+LLM-Assisted Evolutionary Search for Programmatic Control Policies, Hu et al.,
+ICLR 2026): the code that runs the authors' MLES under the ECPG evaluation
+protocol, the per-run records of the 40 runs, the scripts that rebuild every
+table of the comparison from those records, and the checks made afterwards.
+Start with [mles_comparison/README.md](mles_comparison/README.md); the tables
+are in `mles_comparison/stats/`.
+
 ## Repository structure
 
 ```
@@ -134,6 +144,9 @@ policies/    The five thesis best-median policies (filenames preserved)
 data/        Final result artifacts (results_30runs.json, langprop_results.json, ...)
 prompts/     Prompt example
 demo/        pendulum_demo.py interpretability worked example
+mles_comparison/
+             Comparison with MLES: code, run records, tables and checks
+             (see its README)
 ```
 
 ## Citation

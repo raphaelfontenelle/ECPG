@@ -1,0 +1,3135 @@
+{
+ "written": "2026-12-06 12:56:05",
+ "root": "/mnt/share/raphael/MLES/logs/campaign",
+ "matched_budget": {
+  "LunarLander-v3": 600,
+  "Pendulum-v1": 1677
+ },
+ "runs": [
+  {
+   "folder": "run_01_20261130_161539",
+   "thought_multiline": true,
+   "calls": 749,
+   "kinds": {
+    "one line": 274,
+    "several lines": 449,
+    "no braces": 26,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 723,
+   "share_several_lines": 0.6210235131396957,
+   "kept_with_score": {
+    "one line": 263,
+    "several lines": 441
+   },
+   "braces_in_code": {
+    "one line": 9,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 19,
+     "several lines": 0,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 8,
+     "several lines": 175,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 165,
+     "several lines": 16,
+     "no braces": 1,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1": {
+     "one line": 51,
+     "several lines": 127,
+     "no braces": 4,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2": {
+     "one line": 31,
+     "several lines": 131,
+     "no braces": 21,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": 196.79830784923138,
+   "best_full_from": "both kinds",
+   "best_matched": 196.79830784923138,
+   "best_matched_from": "both kinds",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 1,
+   "records": 722,
+   "records_not_explained": 0,
+   "condition": "A",
+   "environment": "LunarLander-v3",
+   "run": 1,
+   "llm_calls_in_run_done": 749
+  },
+  {
+   "folder": "run_02_20261130_174909",
+   "thought_multiline": true,
+   "calls": 773,
+   "kinds": {
+    "one line": 161,
+    "several lines": 562,
+    "no braces": 50,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 723,
+   "share_several_lines": 0.7773167358229599,
+   "kept_with_score": {
+    "one line": 156,
+    "several lines": 549
+   },
+   "braces_in_code": {
+    "one line": 6,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 15,
+     "several lines": 4,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 1,
+     "several lines": 187,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 122,
+     "several lines": 66,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1": {
+     "one line": 19,
+     "several lines": 169,
+     "no braces": 1,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2": {
+     "one line": 4,
+     "several lines": 136,
+     "no braces": 49,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": 192.8826078339944,
+   "best_full_from": "several lines only",
+   "best_matched": 192.8826078339944,
+   "best_matched_from": "several lines only",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 2,
+   "records": 721,
+   "records_not_explained": 0,
+   "condition": "A",
+   "environment": "LunarLander-v3",
+   "run": 2,
+   "llm_calls_in_run_done": 773
+  },
+  {
+   "folder": "run_03_20261130_190548",
+   "thought_multiline": true,
+   "calls": 754,
+   "kinds": {
+    "one line": 240,
+    "several lines": 483,
+    "no braces": 31,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 723,
+   "share_several_lines": 0.6680497925311203,
+   "kept_with_score": {
+    "one line": 233,
+    "several lines": 474
+   },
+   "braces_in_code": {
+    "one line": 10,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 18,
+     "several lines": 1,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 9,
+     "several lines": 174,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 174,
+     "several lines": 9,
+     "no braces": 1,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1": {
+     "one line": 21,
+     "several lines": 161,
+     "no braces": 2,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2": {
+     "one line": 18,
+     "several lines": 138,
+     "no braces": 28,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": 244.69444111765057,
+   "best_full_from": "several lines only",
+   "best_matched": 244.03693315751144,
+   "best_matched_from": "several lines only",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 2,
+   "records": 721,
+   "records_not_explained": 0,
+   "condition": "A",
+   "environment": "LunarLander-v3",
+   "run": 3,
+   "llm_calls_in_run_done": 754
+  },
+  {
+   "folder": "run_04_20261130_202913",
+   "thought_multiline": true,
+   "calls": 748,
+   "kinds": {
+    "one line": 320,
+    "several lines": 403,
+    "no braces": 25,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 723,
+   "share_several_lines": 0.5573997233748271,
+   "kept_with_score": {
+    "one line": 311,
+    "several lines": 390
+   },
+   "braces_in_code": {
+    "one line": 14,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 17,
+     "several lines": 2,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 12,
+     "several lines": 170,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 180,
+     "several lines": 2,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1": {
+     "one line": 60,
+     "several lines": 120,
+     "no braces": 3,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2": {
+     "one line": 51,
+     "several lines": 109,
+     "no braces": 22,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": 233.8070676322187,
+   "best_full_from": "one line",
+   "best_matched": 233.8070676322187,
+   "best_matched_from": "one line",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 720,
+   "records_not_explained": 0,
+   "condition": "A",
+   "environment": "LunarLander-v3",
+   "run": 4,
+   "llm_calls_in_run_done": 748
+  },
+  {
+   "folder": "run_05_20261130_220719",
+   "thought_multiline": true,
+   "calls": 744,
+   "kinds": {
+    "one line": 375,
+    "several lines": 348,
+    "no braces": 21,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 723,
+   "share_several_lines": 0.48132780082987553,
+   "kept_with_score": {
+    "one line": 355,
+    "several lines": 324
+   },
+   "braces_in_code": {
+    "one line": 18,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 19,
+     "several lines": 0,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 9,
+     "several lines": 172,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 178,
+     "several lines": 2,
+     "no braces": 1,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1": {
+     "one line": 85,
+     "several lines": 92,
+     "no braces": 4,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2": {
+     "one line": 84,
+     "several lines": 82,
+     "no braces": 16,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": 11.58328643652527,
+   "best_full_from": "one line",
+   "best_matched": 11.58328643652527,
+   "best_matched_from": "one line",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 720,
+   "records_not_explained": 0,
+   "condition": "A",
+   "environment": "LunarLander-v3",
+   "run": 5,
+   "llm_calls_in_run_done": 744
+  },
+  {
+   "folder": "run_06_20261130_235651",
+   "thought_multiline": true,
+   "calls": 766,
+   "kinds": {
+    "one line": 221,
+    "several lines": 502,
+    "no braces": 43,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 723,
+   "share_several_lines": 0.69432918395574,
+   "kept_with_score": {
+    "one line": 215,
+    "several lines": 491
+   },
+   "braces_in_code": {
+    "one line": 9,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 18,
+     "several lines": 1,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 9,
+     "several lines": 176,
+     "no braces": 1,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 163,
+     "several lines": 24,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1": {
+     "one line": 21,
+     "several lines": 164,
+     "no braces": 3,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2": {
+     "one line": 10,
+     "several lines": 137,
+     "no braces": 39,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": 238.8115432893721,
+   "best_full_from": "several lines only",
+   "best_matched": 238.8115432893721,
+   "best_matched_from": "several lines only",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 720,
+   "records_not_explained": 0,
+   "condition": "A",
+   "environment": "LunarLander-v3",
+   "run": 6,
+   "llm_calls_in_run_done": 766
+  },
+  {
+   "folder": "run_07_20261201_012628",
+   "thought_multiline": true,
+   "calls": 754,
+   "kinds": {
+    "one line": 376,
+    "several lines": 347,
+    "no braces": 31,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 723,
+   "share_several_lines": 0.47994467496542187,
+   "kept_with_score": {
+    "one line": 368,
+    "several lines": 333
+   },
+   "braces_in_code": {
+    "one line": 7,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 18,
+     "several lines": 1,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 7,
+     "several lines": 177,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 183,
+     "several lines": 1,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1": {
+     "one line": 95,
+     "several lines": 85,
+     "no braces": 4,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2": {
+     "one line": 73,
+     "several lines": 83,
+     "no braces": 27,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": 14.27672861354813,
+   "best_full_from": "one line",
+   "best_matched": 3.938121650621383,
+   "best_matched_from": "one line",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 720,
+   "records_not_explained": 0,
+   "condition": "A",
+   "environment": "LunarLander-v3",
+   "run": 7,
+   "llm_calls_in_run_done": 754
+  },
+  {
+   "folder": "run_08_20261201_030358",
+   "thought_multiline": true,
+   "calls": 748,
+   "kinds": {
+    "one line": 509,
+    "several lines": 214,
+    "no braces": 25,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 723,
+   "share_several_lines": 0.2959889349930844,
+   "kept_with_score": {
+    "one line": 496,
+    "several lines": 201
+   },
+   "braces_in_code": {
+    "one line": 42,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 18,
+     "several lines": 1,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 27,
+     "several lines": 156,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 181,
+     "several lines": 0,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1": {
+     "one line": 153,
+     "several lines": 26,
+     "no braces": 3,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2": {
+     "one line": 130,
+     "several lines": 31,
+     "no braces": 22,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": 246.8319485214929,
+   "best_full_from": "one line",
+   "best_matched": 243.93266156730857,
+   "best_matched_from": "one line",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 720,
+   "records_not_explained": 0,
+   "condition": "A",
+   "environment": "LunarLander-v3",
+   "run": 8,
+   "llm_calls_in_run_done": 748
+  },
+  {
+   "folder": "run_09_20261201_045325",
+   "thought_multiline": true,
+   "calls": 759,
+   "kinds": {
+    "one line": 309,
+    "several lines": 414,
+    "no braces": 36,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 723,
+   "share_several_lines": 0.5726141078838174,
+   "kept_with_score": {
+    "one line": 302,
+    "several lines": 401
+   },
+   "braces_in_code": {
+    "one line": 14,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 16,
+     "several lines": 3,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 11,
+     "several lines": 173,
+     "no braces": 1,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 180,
+     "several lines": 5,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1": {
+     "one line": 47,
+     "several lines": 133,
+     "no braces": 5,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2": {
+     "one line": 55,
+     "several lines": 100,
+     "no braces": 30,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": 246.71573474397366,
+   "best_full_from": "several lines only",
+   "best_matched": 246.71573474397366,
+   "best_matched_from": "several lines only",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 2,
+   "records": 721,
+   "records_not_explained": 0,
+   "condition": "A",
+   "environment": "LunarLander-v3",
+   "run": 9,
+   "llm_calls_in_run_done": 759
+  },
+  {
+   "folder": "run_10_20261201_062953",
+   "thought_multiline": true,
+   "calls": 744,
+   "kinds": {
+    "one line": 286,
+    "several lines": 437,
+    "no braces": 21,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 723,
+   "share_several_lines": 0.6044260027662517,
+   "kept_with_score": {
+    "one line": 273,
+    "several lines": 422
+   },
+   "braces_in_code": {
+    "one line": 17,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 19,
+     "several lines": 0,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 15,
+     "several lines": 165,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 180,
+     "several lines": 1,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1": {
+     "one line": 56,
+     "several lines": 123,
+     "no braces": 3,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2": {
+     "one line": 16,
+     "several lines": 148,
+     "no braces": 18,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": 190.68560720962296,
+   "best_full_from": "several lines only",
+   "best_matched": 169.5030848476259,
+   "best_matched_from": "several lines only",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 2,
+   "records": 721,
+   "records_not_explained": 0,
+   "condition": "A",
+   "environment": "LunarLander-v3",
+   "run": 10,
+   "llm_calls_in_run_done": 744
+  },
+  {
+   "folder": "run_01_20261128_175539",
+   "thought_multiline": true,
+   "calls": 2127,
+   "kinds": {
+    "one line": 656,
+    "several lines": 1236,
+    "no braces": 235,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 1892,
+   "share_several_lines": 0.653276955602537,
+   "kept_with_score": {
+    "one line": 636,
+    "several lines": 1192
+   },
+   "braces_in_code": {
+    "one line": 9,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 19,
+     "several lines": 0,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 5,
+     "several lines": 520,
+     "no braces": 2,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 502,
+     "several lines": 25,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1": {
+     "one line": 88,
+     "several lines": 408,
+     "no braces": 31,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2": {
+     "one line": 42,
+     "several lines": 283,
+     "no braces": 202,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": -124.61096609484107,
+   "best_full_from": "one line",
+   "best_matched": -124.88079313437461,
+   "best_matched_from": "one line",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 4,
+   "records": 1888,
+   "records_not_explained": 0,
+   "condition": "A",
+   "environment": "Pendulum-v1",
+   "run": 1,
+   "llm_calls_in_run_done": 2127
+  },
+  {
+   "folder": "run_02_20261128_210137",
+   "thought_multiline": true,
+   "calls": 2132,
+   "kinds": {
+    "one line": 684,
+    "several lines": 1209,
+    "no braces": 239,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 1893,
+   "share_several_lines": 0.6386687797147385,
+   "kept_with_score": {
+    "one line": 680,
+    "several lines": 1197
+   },
+   "braces_in_code": {
+    "one line": 4,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 19,
+     "several lines": 0,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 4,
+     "several lines": 524,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 504,
+     "several lines": 25,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1": {
+     "one line": 124,
+     "several lines": 371,
+     "no braces": 33,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2": {
+     "one line": 33,
+     "several lines": 289,
+     "no braces": 206,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": -126.37021689578023,
+   "best_full_from": "several lines only",
+   "best_matched": -126.37309694520061,
+   "best_matched_from": "both kinds",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 1890,
+   "records_not_explained": 0,
+   "condition": "A",
+   "environment": "Pendulum-v1",
+   "run": 2,
+   "llm_calls_in_run_done": 2132
+  },
+  {
+   "folder": "run_03_20261129_144353",
+   "thought_multiline": true,
+   "calls": 2141,
+   "kinds": {
+    "one line": 477,
+    "several lines": 1416,
+    "no braces": 248,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 1893,
+   "share_several_lines": 0.7480190174326465,
+   "kept_with_score": {
+    "one line": 473,
+    "several lines": 1388
+   },
+   "braces_in_code": {
+    "one line": 0,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 19,
+     "several lines": 0,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 1,
+     "several lines": 529,
+     "no braces": 1,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 391,
+     "several lines": 140,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1": {
+     "one line": 47,
+     "several lines": 448,
+     "no braces": 35,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2": {
+     "one line": 19,
+     "several lines": 299,
+     "no braces": 212,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": -124.14995151869579,
+   "best_full_from": "several lines only",
+   "best_matched": -124.14995151869579,
+   "best_matched_from": "several lines only",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 1890,
+   "records_not_explained": 0,
+   "condition": "A",
+   "environment": "Pendulum-v1",
+   "run": 3,
+   "llm_calls_in_run_done": 2141
+  },
+  {
+   "folder": "run_04_20261129_172518",
+   "thought_multiline": true,
+   "calls": 2105,
+   "kinds": {
+    "one line": 652,
+    "several lines": 1240,
+    "no braces": 213,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 1892,
+   "share_several_lines": 0.6553911205073996,
+   "kept_with_score": {
+    "one line": 630,
+    "several lines": 1212
+   },
+   "braces_in_code": {
+    "one line": 4,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 19,
+     "several lines": 0,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 10,
+     "several lines": 509,
+     "no braces": 2,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 506,
+     "several lines": 16,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1": {
+     "one line": 71,
+     "several lines": 420,
+     "no braces": 31,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2": {
+     "one line": 46,
+     "several lines": 295,
+     "no braces": 180,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": -125.22768957629644,
+   "best_full_from": "one line",
+   "best_matched": -125.25992912425687,
+   "best_matched_from": "several lines only",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 2,
+   "records": 1890,
+   "records_not_explained": 0,
+   "condition": "A",
+   "environment": "Pendulum-v1",
+   "run": 4,
+   "llm_calls_in_run_done": 2105
+  },
+  {
+   "folder": "run_05_20261129_200423",
+   "thought_multiline": true,
+   "calls": 2143,
+   "kinds": {
+    "one line": 882,
+    "several lines": 1011,
+    "no braces": 250,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 1893,
+   "share_several_lines": 0.5340729001584786,
+   "kept_with_score": {
+    "one line": 873,
+    "several lines": 991
+   },
+   "braces_in_code": {
+    "one line": 2,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 19,
+     "several lines": 0,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 3,
+     "several lines": 523,
+     "no braces": 5,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 506,
+     "several lines": 25,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1": {
+     "one line": 245,
+     "several lines": 253,
+     "no braces": 33,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2": {
+     "one line": 109,
+     "several lines": 210,
+     "no braces": 212,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": -125.16487237505068,
+   "best_full_from": "one line",
+   "best_matched": -125.16487237505068,
+   "best_matched_from": "one line",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 4,
+   "records": 1889,
+   "records_not_explained": 0,
+   "condition": "A",
+   "environment": "Pendulum-v1",
+   "run": 5,
+   "llm_calls_in_run_done": 2143
+  },
+  {
+   "folder": "run_06_20261129_231830",
+   "thought_multiline": true,
+   "calls": 2008,
+   "kinds": {
+    "one line": 992,
+    "several lines": 901,
+    "no braces": 115,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 1893,
+   "share_several_lines": 0.47596407818277864,
+   "kept_with_score": {
+    "one line": 974,
+    "several lines": 875
+   },
+   "braces_in_code": {
+    "one line": 333,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 19,
+     "several lines": 0,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 25,
+     "several lines": 471,
+     "no braces": 2,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 484,
+     "several lines": 14,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1": {
+     "one line": 242,
+     "several lines": 239,
+     "no braces": 15,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2": {
+     "one line": 222,
+     "several lines": 177,
+     "no braces": 98,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": -124.12651529616919,
+   "best_full_from": "one line",
+   "best_matched": -125.03788633259416,
+   "best_matched_from": "one line",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 4,
+   "records": 1889,
+   "records_not_explained": 0,
+   "condition": "A",
+   "environment": "Pendulum-v1",
+   "run": 6,
+   "llm_calls_in_run_done": 2008
+  },
+  {
+   "folder": "run_07_20261130_025529",
+   "thought_multiline": true,
+   "calls": 2124,
+   "kinds": {
+    "one line": 697,
+    "several lines": 1196,
+    "no braces": 231,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 1893,
+   "share_several_lines": 0.6318013734812467,
+   "kept_with_score": {
+    "one line": 673,
+    "several lines": 1149
+   },
+   "braces_in_code": {
+    "one line": 27,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 19,
+     "several lines": 0,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 27,
+     "several lines": 498,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 505,
+     "several lines": 21,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1": {
+     "one line": 102,
+     "several lines": 392,
+     "no braces": 33,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2": {
+     "one line": 44,
+     "several lines": 285,
+     "no braces": 198,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": -122.61260687700518,
+   "best_full_from": "several lines only",
+   "best_matched": -122.72898822783168,
+   "best_matched_from": "one line",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 1890,
+   "records_not_explained": 0,
+   "condition": "A",
+   "environment": "Pendulum-v1",
+   "run": 7,
+   "llm_calls_in_run_done": 2124
+  },
+  {
+   "folder": "run_08_20261130_055520",
+   "thought_multiline": true,
+   "calls": 2086,
+   "kinds": {
+    "one line": 570,
+    "several lines": 1323,
+    "no braces": 193,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 1893,
+   "share_several_lines": 0.6988906497622821,
+   "kept_with_score": {
+    "one line": 537,
+    "several lines": 1275
+   },
+   "braces_in_code": {
+    "one line": 32,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 19,
+     "several lines": 0,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 29,
+     "several lines": 486,
+     "no braces": 2,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 445,
+     "several lines": 71,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1": {
+     "one line": 55,
+     "several lines": 448,
+     "no braces": 14,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2": {
+     "one line": 22,
+     "several lines": 318,
+     "no braces": 177,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": -126.67838692066759,
+   "best_full_from": "several lines only",
+   "best_matched": -126.67838692066759,
+   "best_matched_from": "several lines only",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 1890,
+   "records_not_explained": 0,
+   "condition": "A",
+   "environment": "Pendulum-v1",
+   "run": 8,
+   "llm_calls_in_run_done": 2086
+  },
+  {
+   "folder": "run_09_20261130_094911",
+   "thought_multiline": true,
+   "calls": 2161,
+   "kinds": {
+    "one line": 611,
+    "several lines": 1282,
+    "no braces": 268,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 1893,
+   "share_several_lines": 0.6772319070258849,
+   "kept_with_score": {
+    "one line": 601,
+    "several lines": 1250
+   },
+   "braces_in_code": {
+    "one line": 2,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 20,
+     "several lines": 0,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 4,
+     "several lines": 531,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 486,
+     "several lines": 50,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1": {
+     "one line": 83,
+     "several lines": 418,
+     "no braces": 34,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2": {
+     "one line": 18,
+     "several lines": 283,
+     "no braces": 234,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": -124.81976312367985,
+   "best_full_from": "several lines only",
+   "best_matched": -125.06039851919273,
+   "best_matched_from": "several lines only",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 1890,
+   "records_not_explained": 0,
+   "condition": "A",
+   "environment": "Pendulum-v1",
+   "run": 9,
+   "llm_calls_in_run_done": 2161
+  },
+  {
+   "folder": "run_10_20261130_123616",
+   "thought_multiline": true,
+   "calls": 2131,
+   "kinds": {
+    "one line": 713,
+    "several lines": 1180,
+    "no braces": 238,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 1893,
+   "share_several_lines": 0.6233491811938722,
+   "kept_with_score": {
+    "one line": 686,
+    "several lines": 1125
+   },
+   "braces_in_code": {
+    "one line": 51,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 19,
+     "several lines": 0,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 47,
+     "several lines": 480,
+     "no braces": 1,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 520,
+     "several lines": 8,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1": {
+     "one line": 86,
+     "several lines": 418,
+     "no braces": 25,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2": {
+     "one line": 41,
+     "several lines": 274,
+     "no braces": 212,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": -122.50523645244601,
+   "best_full_from": "several lines only",
+   "best_matched": -122.54110107818228,
+   "best_matched_from": "several lines only",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 1890,
+   "records_not_explained": 0,
+   "condition": "A",
+   "environment": "Pendulum-v1",
+   "run": 10,
+   "llm_calls_in_run_done": 2131
+  },
+  {
+   "folder": "run_01_20261129_021300",
+   "thought_multiline": true,
+   "calls": 733,
+   "kinds": {
+    "one line": 362,
+    "several lines": 361,
+    "no braces": 10,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 723,
+   "share_several_lines": 0.49930843706777317,
+   "kept_with_score": {
+    "one line": 320,
+    "several lines": 324
+   },
+   "braces_in_code": {
+    "one line": 10,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 0,
+     "several lines": 19,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 37,
+     "several lines": 142,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 148,
+     "several lines": 26,
+     "no braces": 4,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1_M": {
+     "one line": 81,
+     "several lines": 91,
+     "no braces": 6,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2_M": {
+     "one line": 96,
+     "several lines": 83,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": 196.88074651796583,
+   "best_full_from": "several lines only",
+   "best_matched": 196.88074651796583,
+   "best_matched_from": "several lines only",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 4,
+   "records": 719,
+   "records_not_explained": 0,
+   "condition": "B",
+   "environment": "LunarLander-v3",
+   "run": 1,
+   "llm_calls_in_run_done": 733
+  },
+  {
+   "folder": "run_02_20261129_105521",
+   "thought_multiline": true,
+   "calls": 733,
+   "kinds": {
+    "one line": 353,
+    "several lines": 370,
+    "no braces": 10,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 723,
+   "share_several_lines": 0.5117565698478561,
+   "kept_with_score": {
+    "one line": 335,
+    "several lines": 343
+   },
+   "braces_in_code": {
+    "one line": 10,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 0,
+     "several lines": 20,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 47,
+     "several lines": 129,
+     "no braces": 2,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 147,
+     "several lines": 27,
+     "no braces": 4,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1_M": {
+     "one line": 63,
+     "several lines": 111,
+     "no braces": 4,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2_M": {
+     "one line": 96,
+     "several lines": 83,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": 236.03425249265987,
+   "best_full_from": "several lines only",
+   "best_matched": 220.6059130424754,
+   "best_matched_from": "several lines only",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 4,
+   "records": 719,
+   "records_not_explained": 0,
+   "condition": "B",
+   "environment": "LunarLander-v3",
+   "run": 2,
+   "llm_calls_in_run_done": 733
+  },
+  {
+   "folder": "run_03_20261129_201020",
+   "thought_multiline": true,
+   "calls": 730,
+   "kinds": {
+    "one line": 369,
+    "several lines": 354,
+    "no braces": 7,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 723,
+   "share_several_lines": 0.4896265560165975,
+   "kept_with_score": {
+    "one line": 353,
+    "several lines": 347
+   },
+   "braces_in_code": {
+    "one line": 13,
+    "several lines": 1
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 0,
+     "several lines": 19,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 32,
+     "several lines": 145,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 156,
+     "several lines": 19,
+     "no braces": 3,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1_M": {
+     "one line": 85,
+     "several lines": 89,
+     "no braces": 4,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2_M": {
+     "one line": 96,
+     "several lines": 82,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": 281.4197897024949,
+   "best_full_from": "one line",
+   "best_matched": 279.4088735692309,
+   "best_matched_from": "several lines only",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 720,
+   "records_not_explained": 0,
+   "condition": "B",
+   "environment": "LunarLander-v3",
+   "run": 3,
+   "llm_calls_in_run_done": 730
+  },
+  {
+   "folder": "run_04_20261130_042623",
+   "thought_multiline": true,
+   "calls": 729,
+   "kinds": {
+    "one line": 446,
+    "several lines": 277,
+    "no braces": 6,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 723,
+   "share_several_lines": 0.3831258644536653,
+   "kept_with_score": {
+    "one line": 425,
+    "several lines": 264
+   },
+   "braces_in_code": {
+    "one line": 4,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 0,
+     "several lines": 20,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 73,
+     "several lines": 104,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 164,
+     "several lines": 9,
+     "no braces": 4,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1_M": {
+     "one line": 93,
+     "several lines": 83,
+     "no braces": 2,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2_M": {
+     "one line": 116,
+     "several lines": 61,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": 236.99569642822254,
+   "best_full_from": "one line",
+   "best_matched": 236.99569642822254,
+   "best_matched_from": "one line",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 720,
+   "records_not_explained": 0,
+   "condition": "B",
+   "environment": "LunarLander-v3",
+   "run": 4,
+   "llm_calls_in_run_done": 729
+  },
+  {
+   "folder": "run_05_20261130_120724",
+   "thought_multiline": true,
+   "calls": 738,
+   "kinds": {
+    "one line": 272,
+    "several lines": 451,
+    "no braces": 15,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 723,
+   "share_several_lines": 0.623789764868603,
+   "kept_with_score": {
+    "one line": 263,
+    "several lines": 440
+   },
+   "braces_in_code": {
+    "one line": 8,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 0,
+     "several lines": 19,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 42,
+     "several lines": 138,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 140,
+     "several lines": 31,
+     "no braces": 8,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1_M": {
+     "one line": 40,
+     "several lines": 133,
+     "no braces": 7,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2_M": {
+     "one line": 50,
+     "several lines": 130,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": -10.361185497890745,
+   "best_full_from": "several lines only",
+   "best_matched": -10.361185497890745,
+   "best_matched_from": "several lines only",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 720,
+   "records_not_explained": 0,
+   "condition": "B",
+   "environment": "LunarLander-v3",
+   "run": 5,
+   "llm_calls_in_run_done": 738
+  },
+  {
+   "folder": "run_06_20261130_192634",
+   "thought_multiline": true,
+   "calls": 738,
+   "kinds": {
+    "one line": 358,
+    "several lines": 365,
+    "no braces": 15,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 723,
+   "share_several_lines": 0.5048409405255878,
+   "kept_with_score": {
+    "one line": 338,
+    "several lines": 355
+   },
+   "braces_in_code": {
+    "one line": 4,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 0,
+     "several lines": 19,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 49,
+     "several lines": 130,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 153,
+     "several lines": 21,
+     "no braces": 6,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1_M": {
+     "one line": 68,
+     "several lines": 104,
+     "no braces": 8,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2_M": {
+     "one line": 88,
+     "several lines": 91,
+     "no braces": 1,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": 251.55328597452885,
+   "best_full_from": "several lines only",
+   "best_matched": 236.28639544096035,
+   "best_matched_from": "one line",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 720,
+   "records_not_explained": 0,
+   "condition": "B",
+   "environment": "LunarLander-v3",
+   "run": 6,
+   "llm_calls_in_run_done": 738
+  },
+  {
+   "folder": "run_07_20261201_033348",
+   "thought_multiline": true,
+   "calls": 738,
+   "kinds": {
+    "one line": 395,
+    "several lines": 328,
+    "no braces": 15,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 723,
+   "share_several_lines": 0.4536652835408022,
+   "kept_with_score": {
+    "one line": 370,
+    "several lines": 316
+   },
+   "braces_in_code": {
+    "one line": 4,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 0,
+     "several lines": 20,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 56,
+     "several lines": 124,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 159,
+     "several lines": 15,
+     "no braces": 5,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1_M": {
+     "one line": 63,
+     "several lines": 108,
+     "no braces": 9,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2_M": {
+     "one line": 117,
+     "several lines": 61,
+     "no braces": 1,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": 259.5252929282672,
+   "best_full_from": "one line",
+   "best_matched": 259.5252929282672,
+   "best_matched_from": "one line",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 720,
+   "records_not_explained": 0,
+   "condition": "B",
+   "environment": "LunarLander-v3",
+   "run": 7,
+   "llm_calls_in_run_done": 738
+  },
+  {
+   "folder": "run_08_20261201_120312",
+   "thought_multiline": true,
+   "calls": 737,
+   "kinds": {
+    "one line": 394,
+    "several lines": 329,
+    "no braces": 14,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 723,
+   "share_several_lines": 0.45504840940525587,
+   "kept_with_score": {
+    "one line": 371,
+    "several lines": 317
+   },
+   "braces_in_code": {
+    "one line": 5,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 0,
+     "several lines": 19,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 45,
+     "several lines": 135,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 156,
+     "several lines": 18,
+     "no braces": 5,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1_M": {
+     "one line": 85,
+     "several lines": 86,
+     "no braces": 8,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2_M": {
+     "one line": 108,
+     "several lines": 71,
+     "no braces": 1,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": 249.42263531854115,
+   "best_full_from": "one line",
+   "best_matched": 238.0948089572297,
+   "best_matched_from": "several lines only",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 720,
+   "records_not_explained": 0,
+   "condition": "B",
+   "environment": "LunarLander-v3",
+   "run": 8,
+   "llm_calls_in_run_done": 737
+  },
+  {
+   "folder": "run_09_20261201_081244",
+   "thought_multiline": true,
+   "calls": 726,
+   "kinds": {
+    "one line": 468,
+    "several lines": 255,
+    "no braces": 3,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 723,
+   "share_several_lines": 0.35269709543568467,
+   "kept_with_score": {
+    "one line": 450,
+    "several lines": 249
+   },
+   "braces_in_code": {
+    "one line": 15,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 0,
+     "several lines": 19,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 70,
+     "several lines": 107,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 159,
+     "several lines": 16,
+     "no braces": 2,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1_M": {
+     "one line": 105,
+     "several lines": 71,
+     "no braces": 1,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2_M": {
+     "one line": 134,
+     "several lines": 42,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": 284.8784292344342,
+   "best_full_from": "one line",
+   "best_matched": 282.7811168503313,
+   "best_matched_from": "one line",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 720,
+   "records_not_explained": 0,
+   "condition": "B",
+   "environment": "LunarLander-v3",
+   "run": 9,
+   "llm_calls_in_run_done": 726
+  },
+  {
+   "folder": "run_10_20261201_022444",
+   "thought_multiline": true,
+   "calls": 738,
+   "kinds": {
+    "one line": 372,
+    "several lines": 351,
+    "no braces": 15,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 723,
+   "share_several_lines": 0.4854771784232365,
+   "kept_with_score": {
+    "one line": 353,
+    "several lines": 330
+   },
+   "braces_in_code": {
+    "one line": 7,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 0,
+     "several lines": 20,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 41,
+     "several lines": 138,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 149,
+     "several lines": 25,
+     "no braces": 6,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1_M": {
+     "one line": 86,
+     "several lines": 85,
+     "no braces": 8,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2_M": {
+     "one line": 96,
+     "several lines": 83,
+     "no braces": 1,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": 237.0789690631651,
+   "best_full_from": "several lines only",
+   "best_matched": 231.31214457190822,
+   "best_matched_from": "one line",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 720,
+   "records_not_explained": 0,
+   "condition": "B",
+   "environment": "LunarLander-v3",
+   "run": 10,
+   "llm_calls_in_run_done": 738
+  },
+  {
+   "folder": "run_01_20261129_144353",
+   "thought_multiline": true,
+   "calls": 1929,
+   "kinds": {
+    "one line": 673,
+    "several lines": 1220,
+    "no braces": 36,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 1893,
+   "share_several_lines": 0.6444796619123085,
+   "kept_with_score": {
+    "one line": 656,
+    "several lines": 1199
+   },
+   "braces_in_code": {
+    "one line": 10,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 0,
+     "several lines": 20,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 129,
+     "several lines": 348,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 363,
+     "several lines": 94,
+     "no braces": 20,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1_M": {
+     "one line": 90,
+     "several lines": 372,
+     "no braces": 15,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2_M": {
+     "one line": 91,
+     "several lines": 386,
+     "no braces": 1,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": -124.90597453916807,
+   "best_full_from": "several lines only",
+   "best_matched": -124.90597453916807,
+   "best_matched_from": "several lines only",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 1890,
+   "records_not_explained": 0,
+   "condition": "B",
+   "environment": "Pendulum-v1",
+   "run": 1,
+   "llm_calls_in_run_done": 1929
+  },
+  {
+   "folder": "run_02_20261130_042906",
+   "thought_multiline": true,
+   "calls": 1928,
+   "kinds": {
+    "one line": 1051,
+    "several lines": 842,
+    "no braces": 35,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 1893,
+   "share_several_lines": 0.44479661912308505,
+   "kept_with_score": {
+    "one line": 1012,
+    "several lines": 799
+   },
+   "braces_in_code": {
+    "one line": 4,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 1,
+     "several lines": 18,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 158,
+     "several lines": 319,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 423,
+     "several lines": 36,
+     "no braces": 18,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1_M": {
+     "one line": 230,
+     "several lines": 232,
+     "no braces": 15,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2_M": {
+     "one line": 239,
+     "several lines": 237,
+     "no braces": 2,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": -122.71318212284807,
+   "best_full_from": "one line",
+   "best_matched": -122.71318212284807,
+   "best_matched_from": "one line",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 1890,
+   "records_not_explained": 0,
+   "condition": "B",
+   "environment": "Pendulum-v1",
+   "run": 2,
+   "llm_calls_in_run_done": 1928
+  },
+  {
+   "folder": "run_03_20261130_174446",
+   "thought_multiline": true,
+   "calls": 1912,
+   "kinds": {
+    "one line": 1117,
+    "several lines": 776,
+    "no braces": 19,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 1893,
+   "share_several_lines": 0.40993132593766507,
+   "kept_with_score": {
+    "one line": 1023,
+    "several lines": 713
+   },
+   "braces_in_code": {
+    "one line": 5,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 0,
+     "several lines": 19,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 180,
+     "several lines": 292,
+     "no braces": 1,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 421,
+     "several lines": 46,
+     "no braces": 6,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1_M": {
+     "one line": 266,
+     "several lines": 197,
+     "no braces": 11,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2_M": {
+     "one line": 250,
+     "several lines": 222,
+     "no braces": 1,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": -125.44454834663658,
+   "best_full_from": "several lines only",
+   "best_matched": -125.44454834663658,
+   "best_matched_from": "several lines only",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 5,
+   "records": 1888,
+   "records_not_explained": 0,
+   "condition": "B",
+   "environment": "Pendulum-v1",
+   "run": 3,
+   "llm_calls_in_run_done": 1912
+  },
+  {
+   "folder": "run_04_20261201_102303",
+   "thought_multiline": true,
+   "calls": 1914,
+   "kinds": {
+    "one line": 1160,
+    "several lines": 733,
+    "no braces": 21,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 1893,
+   "share_several_lines": 0.387216059165346,
+   "kept_with_score": {
+    "one line": 1146,
+    "several lines": 720
+   },
+   "braces_in_code": {
+    "one line": 4,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 2,
+     "several lines": 18,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 138,
+     "several lines": 336,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 454,
+     "several lines": 16,
+     "no braces": 3,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1_M": {
+     "one line": 270,
+     "several lines": 186,
+     "no braces": 17,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2_M": {
+     "one line": 296,
+     "several lines": 177,
+     "no braces": 1,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": -124.32871901282444,
+   "best_full_from": "one line",
+   "best_matched": -124.32871901282444,
+   "best_matched_from": "one line",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 1890,
+   "records_not_explained": 0,
+   "condition": "B",
+   "environment": "Pendulum-v1",
+   "run": 4,
+   "llm_calls_in_run_done": 1914
+  },
+  {
+   "folder": "run_05_20261201_232442",
+   "thought_multiline": true,
+   "calls": 1938,
+   "kinds": {
+    "one line": 1117,
+    "several lines": 776,
+    "no braces": 45,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 1893,
+   "share_several_lines": 0.40993132593766507,
+   "kept_with_score": {
+    "one line": 1093,
+    "several lines": 749
+   },
+   "braces_in_code": {
+    "one line": 2,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 3,
+     "several lines": 17,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 141,
+     "several lines": 337,
+     "no braces": 1,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 427,
+     "several lines": 36,
+     "no braces": 17,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1_M": {
+     "one line": 251,
+     "several lines": 202,
+     "no braces": 26,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2_M": {
+     "one line": 295,
+     "several lines": 184,
+     "no braces": 1,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": -124.79416850721415,
+   "best_full_from": "several lines only",
+   "best_matched": -124.86528778540534,
+   "best_matched_from": "one line",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 1890,
+   "records_not_explained": 0,
+   "condition": "B",
+   "environment": "Pendulum-v1",
+   "run": 5,
+   "llm_calls_in_run_done": 1938
+  },
+  {
+   "folder": "run_06_20261201_110050",
+   "thought_multiline": true,
+   "calls": 1917,
+   "kinds": {
+    "one line": 1163,
+    "several lines": 730,
+    "no braces": 24,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 1893,
+   "share_several_lines": 0.3856312731114633,
+   "kept_with_score": {
+    "one line": 1097,
+    "several lines": 683
+   },
+   "braces_in_code": {
+    "one line": 3,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 2,
+     "several lines": 18,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 155,
+     "several lines": 319,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 421,
+     "several lines": 45,
+     "no braces": 8,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1_M": {
+     "one line": 281,
+     "several lines": 180,
+     "no braces": 14,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2_M": {
+     "one line": 304,
+     "several lines": 168,
+     "no braces": 2,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": -125.59392891334905,
+   "best_full_from": "one line",
+   "best_matched": -125.59392891334905,
+   "best_matched_from": "one line",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 1890,
+   "records_not_explained": 0,
+   "condition": "B",
+   "environment": "Pendulum-v1",
+   "run": 6,
+   "llm_calls_in_run_done": 1917
+  },
+  {
+   "folder": "run_07_20261129_020955",
+   "thought_multiline": true,
+   "calls": 1933,
+   "kinds": {
+    "one line": 1197,
+    "several lines": 696,
+    "no braces": 40,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 1893,
+   "share_several_lines": 0.3676703645007924,
+   "kept_with_score": {
+    "one line": 1173,
+    "several lines": 678
+   },
+   "braces_in_code": {
+    "one line": 4,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 1,
+     "several lines": 18,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 189,
+     "several lines": 290,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 431,
+     "several lines": 30,
+     "no braces": 17,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1_M": {
+     "one line": 268,
+     "several lines": 188,
+     "no braces": 23,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2_M": {
+     "one line": 308,
+     "several lines": 170,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": -126.30074486891783,
+   "best_full_from": "one line",
+   "best_matched": -127.20506949934908,
+   "best_matched_from": "one line",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 1890,
+   "records_not_explained": 0,
+   "condition": "B",
+   "environment": "Pendulum-v1",
+   "run": 7,
+   "llm_calls_in_run_done": 1933
+  },
+  {
+   "folder": "run_08_20261129_140309",
+   "thought_multiline": true,
+   "calls": 1948,
+   "kinds": {
+    "one line": 818,
+    "several lines": 1075,
+    "no braces": 55,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 1893,
+   "share_several_lines": 0.5678816693079768,
+   "kept_with_score": {
+    "one line": 797,
+    "several lines": 1044
+   },
+   "braces_in_code": {
+    "one line": 1,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 1,
+     "several lines": 18,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 134,
+     "several lines": 349,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 369,
+     "several lines": 73,
+     "no braces": 40,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1_M": {
+     "one line": 140,
+     "several lines": 328,
+     "no braces": 14,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2_M": {
+     "one line": 174,
+     "several lines": 307,
+     "no braces": 1,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": -124.40942037369166,
+   "best_full_from": "several lines only",
+   "best_matched": -124.40942037369166,
+   "best_matched_from": "several lines only",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 1890,
+   "records_not_explained": 0,
+   "condition": "B",
+   "environment": "Pendulum-v1",
+   "run": 8,
+   "llm_calls_in_run_done": 1948
+  },
+  {
+   "folder": "run_09_20261130_013412",
+   "thought_multiline": true,
+   "calls": 1911,
+   "kinds": {
+    "one line": 1221,
+    "several lines": 672,
+    "no braces": 18,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 1893,
+   "share_several_lines": 0.3549920760697306,
+   "kept_with_score": {
+    "one line": 1174,
+    "several lines": 637
+   },
+   "braces_in_code": {
+    "one line": 2,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 4,
+     "several lines": 18,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 196,
+     "several lines": 277,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 454,
+     "several lines": 10,
+     "no braces": 8,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1_M": {
+     "one line": 271,
+     "several lines": 192,
+     "no braces": 9,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2_M": {
+     "one line": 296,
+     "several lines": 175,
+     "no braces": 1,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": -125.74268063614316,
+   "best_full_from": "several lines only",
+   "best_matched": -125.74268063614316,
+   "best_matched_from": "several lines only",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 1890,
+   "records_not_explained": 0,
+   "condition": "B",
+   "environment": "Pendulum-v1",
+   "run": 9,
+   "llm_calls_in_run_done": 1911
+  },
+  {
+   "folder": "run_10_20261130_133248",
+   "thought_multiline": true,
+   "calls": 1944,
+   "kinds": {
+    "one line": 1047,
+    "several lines": 846,
+    "no braces": 51,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 1893,
+   "share_several_lines": 0.4469096671949287,
+   "kept_with_score": {
+    "one line": 991,
+    "several lines": 800
+   },
+   "braces_in_code": {
+    "one line": 4,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 0,
+     "several lines": 19,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 125,
+     "several lines": 357,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 412,
+     "several lines": 52,
+     "no braces": 17,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1_M": {
+     "one line": 248,
+     "several lines": 203,
+     "no braces": 30,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2_M": {
+     "one line": 262,
+     "several lines": 215,
+     "no braces": 4,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full": -125.30098731699005,
+   "best_full_from": "several lines only",
+   "best_matched": -125.30098731699005,
+   "best_matched_from": "several lines only",
+   "answers_cut_in_log": 0,
+   "kept_answers_without_record": 3,
+   "records": 1890,
+   "records_not_explained": 0,
+   "condition": "B",
+   "environment": "Pendulum-v1",
+   "run": 10,
+   "llm_calls_in_run_done": 1944
+  }
+ ],
+ "groups": {
+  "A/LunarLander-v3": {
+   "runs": 10,
+   "kinds": {
+    "one line": 3071,
+    "several lines": 4159,
+    "no braces": 309,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 7230,
+   "share_several_lines": 0.5752420470262793,
+   "kept_with_score": {
+    "one line": 2972,
+    "several lines": 4026
+   },
+   "braces_in_code": {
+    "one line": 146,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 177,
+     "several lines": 13,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 108,
+     "several lines": 1725,
+     "no braces": 2,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 1706,
+     "several lines": 126,
+     "no braces": 3,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1": {
+     "one line": 608,
+     "several lines": 1200,
+     "no braces": 32,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2": {
+     "one line": 472,
+     "several lines": 1095,
+     "no braces": 272,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full_from": {
+    "both kinds": 1,
+    "several lines only": 5,
+    "one line": 4
+   },
+   "best_matched_from": {
+    "both kinds": 1,
+    "several lines only": 5,
+    "one line": 4
+   },
+   "checks": {
+    "answers_cut_in_log": 0,
+    "kept_answers_without_record": 24,
+    "records_not_explained": 0
+   }
+  },
+  "A/Pendulum-v1": {
+   "runs": 10,
+   "kinds": {
+    "one line": 6934,
+    "several lines": 11994,
+    "no braces": 2230,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 18928,
+   "share_several_lines": 0.6336644125105664,
+   "kept_with_score": {
+    "one line": 6763,
+    "several lines": 11654
+   },
+   "braces_in_code": {
+    "one line": 464,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 191,
+     "several lines": 0,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 155,
+     "several lines": 5071,
+     "no braces": 15,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 4849,
+     "several lines": 395,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1": {
+     "one line": 1143,
+     "several lines": 3815,
+     "no braces": 284,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2": {
+     "one line": 596,
+     "several lines": 2713,
+     "no braces": 1931,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full_from": {
+    "one line": 4,
+    "several lines only": 6
+   },
+   "best_matched_from": {
+    "one line": 4,
+    "both kinds": 1,
+    "several lines only": 5
+   },
+   "checks": {
+    "answers_cut_in_log": 0,
+    "kept_answers_without_record": 32,
+    "records_not_explained": 0
+   }
+  },
+  "B/LunarLander-v3": {
+   "runs": 10,
+   "kinds": {
+    "one line": 3789,
+    "several lines": 3441,
+    "no braces": 110,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 7230,
+   "share_several_lines": 0.4759336099585062,
+   "kept_with_score": {
+    "one line": 3578,
+    "several lines": 3285
+   },
+   "braces_in_code": {
+    "one line": 80,
+    "several lines": 1
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 0,
+     "several lines": 194,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 492,
+     "several lines": 1292,
+     "no braces": 2,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 1531,
+     "several lines": 207,
+     "no braces": 47,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1_M": {
+     "one line": 769,
+     "several lines": 961,
+     "no braces": 57,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2_M": {
+     "one line": 997,
+     "several lines": 787,
+     "no braces": 4,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full_from": {
+    "several lines only": 5,
+    "one line": 5
+   },
+   "best_matched_from": {
+    "several lines only": 5,
+    "one line": 5
+   },
+   "checks": {
+    "answers_cut_in_log": 0,
+    "kept_answers_without_record": 32,
+    "records_not_explained": 0
+   }
+  },
+  "B/Pendulum-v1": {
+   "runs": 10,
+   "kinds": {
+    "one line": 10564,
+    "several lines": 8366,
+    "no braces": 344,
+    "no function": 0,
+    "no answer": 0
+   },
+   "kept": 18930,
+   "share_several_lines": 0.44194400422609614,
+   "kept_with_score": {
+    "one line": 10162,
+    "several lines": 8022
+   },
+   "braces_in_code": {
+    "one line": 39,
+    "several lines": 0
+   },
+   "by_operator": {
+    "Initialization": {
+     "one line": 14,
+     "several lines": 183,
+     "no braces": 0,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e1": {
+     "one line": 1545,
+     "several lines": 3224,
+     "no braces": 2,
+     "no function": 0,
+     "no answer": 0
+    },
+    "e2": {
+     "one line": 4175,
+     "several lines": 438,
+     "no braces": 154,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m1_M": {
+     "one line": 2315,
+     "several lines": 2280,
+     "no braces": 174,
+     "no function": 0,
+     "no answer": 0
+    },
+    "m2_M": {
+     "one line": 2515,
+     "several lines": 2241,
+     "no braces": 14,
+     "no function": 0,
+     "no answer": 0
+    }
+   },
+   "best_full_from": {
+    "several lines only": 6,
+    "one line": 4
+   },
+   "best_matched_from": {
+    "several lines only": 5,
+    "one line": 5
+   },
+   "checks": {
+    "answers_cut_in_log": 0,
+    "kept_answers_without_record": 32,
+    "records_not_explained": 0
+   }
+  }
+ }
+}
