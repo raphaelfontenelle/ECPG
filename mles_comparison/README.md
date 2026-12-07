@@ -1,14 +1,16 @@
-# ECPG and MLES under one evaluation protocol
+# ECPG and MLES scored by the same metric on the same seeds
 
 This folder holds the comparison between **ECPG** (Evolutionary Code Policy
 Generation, the system of this repository) and **MLES** (Multimodal
 LLM-Assisted Evolutionary Search for Programmatic Control Policies, Hu et al.,
 ICLR 2026, arXiv:2508.05433).
 
-It holds the code that runs MLES under the evaluation protocol of ECPG, the
-per-run records of the campaign, the script that builds every table of the
-comparison from those records, and the checks made after the records were
-packed.
+It holds the code that runs MLES with the fitness and the evaluation seeds of
+ECPG, the per-run records of the campaign, the script that builds every table
+of the comparison from those records, and the checks made after the records
+were packed. The two sides share the score definition and the seed blocks; each
+keeps its own evaluator code, and the differences between the two evaluators
+are listed and measured below.
 
 ## What was run
 
@@ -23,9 +25,12 @@ packed.
   population 16, 4 samplers, 4 evaluators, context of 16,384 tokens.
 - Fitness, as in ECPG: the median return of 21 episodes on seeds 42 to 62, raw
   Gymnasium reward. The score of a run is the best median it reached.
-- Budget: a run stops when the samples registered by MLES reach the number of
-  code versions an ECPG run may evaluate in the same environment, 720 for
-  LunarLander-v3 and 1,890 for Pendulum-v1.
+- Budget: the sample budget given to MLES is the number of code versions an
+  ECPG run may evaluate in the same environment, 720 for LunarLander-v3 and
+  1,890 for Pendulum-v1. These are nominal targets: a run stops when the
+  samples registered by MLES reach the budget, and the runs ended with 719 to
+  722 and 1,888 to 1,890 evaluation records (`stats/text_numbers.md`,
+  section 1).
 - Held-out check: the best program of every run is re-evaluated on seeds 100 to
   120, which the search never sees.
 
@@ -52,17 +57,17 @@ complete package list and the digests of the model files are under
 
 | File | Purpose |
 |---|---|
-| `llm4ad/task/machine_learning/lunar_lander_ecpg/` | LunarLander-v3 evaluator and prompt template under the ECPG protocol |
-| `llm4ad/task/machine_learning/pendulum_ecpg/` | Pendulum-v1 evaluator and prompt template under the ECPG protocol |
+| `llm4ad/task/machine_learning/lunar_lander_ecpg/` | LunarLander-v3 evaluator and prompt template with the ECPG fitness and seeds |
+| `llm4ad/task/machine_learning/pendulum_ecpg/` | Pendulum-v1 evaluator and prompt template with the ECPG fitness and seeds |
 | `llm4ad/tools/llm/ollama_chat.py` | Ollama provider that passes the `messages` of the MLES operators to `/api/chat`, refuses to send images to a model without vision, and logs every call |
-| `example/mles_ecpg/run_ecpg.py` | One MLES run under the ECPG protocol; writes `run_meta.json`, `evaluations.jsonl`, `programs/` and `run_done.json` |
+| `example/mles_ecpg/run_ecpg.py` | One MLES run with the ECPG fitness, seeds and budget; writes `run_meta.json`, `evaluations.jsonl`, `programs/` and `run_done.json` |
 | `example/mles_ecpg/campaign_job.sh` | One SLURM job: starts Ollama on its GPU and makes a series of runs of one condition and environment; completed runs are skipped |
 | `example/mles_ecpg/thought_rule.py` | Optional rule that accepts a `{thought}` written over several lines |
 | `example/mles_ecpg/operator_label.py` | Names the MLES operator behind each LLM call in the call log |
 | `example/mles_ecpg/parse_doctor.py` | Follows every logged LLM call of a run to its end and reports, per operator, where samples are lost |
 | `example/mles_ecpg/selftest.py` | Offline self-test of the two evaluators, without LLM or GPU |
 | `example/mles_ecpg/heldout_eval.py` | Re-evaluates the best program of every completed run on the evaluation seeds and on the held-out seeds; `--cap` reads each run at a smaller budget |
-| `example/mles_ecpg/ecpg_heldout_eval.py` | The same two seed blocks for the best policy of each published ECPG run, with the protocol of the ECPG executor |
+| `example/mles_ecpg/ecpg_heldout_eval.py` | The same two seed blocks for the best policy of each published ECPG run, with the episode loop of the ECPG executor |
 | `example/mles_ecpg/ecpg_selection_replay.py` | Replays the rule that selected the 30 ECPG runs of each configuration and lists what it kept and left out |
 | `example/mles_ecpg/pack_public_results.py` | Collects the per-run records, the analysis files and the environment description into one pack |
 | `example/mles_ecpg/thought_rule_rates.py` | Sorts every stored answer of the counted runs by the form of its `{thought}` (one line, several lines, none) with the authors' own parser, and reports what the several-line rule kept |
@@ -115,8 +120,8 @@ These are declared in the paper.
    an error-based fitness.
 2. **Templates.** The LunarLander template keeps the authors' signature,
    docstring and task description but not the heuristic controller they ship as
-   the example body, which already scores a median of 266.4 under this
-   protocol (`stats/checks.md`, section 2). The Pendulum template is the
+   the example body, which already scores a median of 266.4 in this
+   evaluator (`stats/checks.md`, section 2). The Pendulum template is the
    authors' function under a preface of `math` and `numpy` imports; names the
    preface misses are supplied by a safety net and recorded per evaluation.
 3. **Provider.** `ollama_chat.py` in place of the stock Ollama provider, which
@@ -144,8 +149,13 @@ run again without the step and the best ECPG policies with it. Under either
 evaluator, condition B stays ahead of ECPG on both seed blocks; the result for
 condition A depends on the evaluator chosen. None of the best MLES programs
 draws random numbers or returned an invalid action, so the other two
-differences do not affect them. Whether the step changes what a search finds
-was not measured.
+differences cannot change an MLES score. On the ECPG side they were measured
+on the 60 best policies (`stats/text_numbers.md`, section 5): none returned an
+action that the MLES-side evaluator would refuse; 13 mention `random` and 8 of
+them draw numbers that reach the action; with the generators seeded before
+every episode, as on the MLES side, the group means move by less than one
+point and no test of the comparison changes its outcome. Whether the step or
+these rules change what a search finds was not measured.
 
 ## Settings
 
@@ -204,8 +214,8 @@ The result files below were written after the pack was built. They are under
 were written on the cluster; their scripts are under `overlay/` as they ran.
 The four that follow the first three were written on another machine from the
 `policies/` folder of this repository; their scripts are under `ecpg_checks/`.
-The two `noop_step` files and `pendulum_starts` were made from `results/`
-alone; their scripts are under `evaluator_checks/`.
+The two `noop_step` files, `pendulum_starts` and `seeding_check` were made from
+`results/` alone; their scripts are under `evaluator_checks/`.
 
 | Path | Content |
 |---|---|
@@ -220,6 +230,7 @@ alone; their scripts are under `evaluator_checks/`.
 | `checks/context_window_check_20261206_215724.json` and `checks/context_window_check_5267.out` | The lines of the request code of the ECPG campaigns that set the context and sample the video frames; what the job logs of the campaigns print about the vision path; the model-server logs kept on disk; prompt tokens of every MLES call; the largest ECPG code prompts of each environment counted in tokens; one vision request per environment with 16,384, with 8,192 and with no context option; the `.out` file is the printed output of the job |
 | `checks/prompt_sizes_check_20261206_222604.json` and `checks/prompt_sizes_check_5268.out` | The 653,645 code prompts of the 780 published ECPG runs by size (1 kB histograms per environment, configuration and type, also for prompt plus answer); 232 of them counted in tokens, with every file of 28 kB or more; the history of `ollama_wrapper.py`; first and last prompt of every run; the context the server gives each model when a request sets none |
 | `checks/pendulum_starts_20261207.json` | Pendulum-v1: the initial angle of each seed of both blocks, and the stored episode returns of ECPG prop and of each MLES condition above the success level, for the starts up to 2.1 rad and above it |
+| `checks/seeding_check_20261207.json` | The best policy of each of the 60 published ECPG prop runs on both seed blocks, every return: with the loop of the comparison, with the generators seeded before every episode as on the MLES side, and, for the 13 policies that mention `random`, with the generators seeded once with 0 to 9; the count of the actions outside the valid range |
 
 `thought_rule_rates.py` reads the call log of each run (`llm_calls.jsonl`, every
 prompt and answer, about 400 MB for the campaign). The call logs are not in the
@@ -286,16 +297,25 @@ pip install "gymnasium==1.3.0" "numpy==1.26.4" "Box2D==2.3.10"
 python3 evaluator_checks/noop_step_best.py   --out checks/noop_step_best_<date>.json
 python3 evaluator_checks/noop_step_sample.py --out checks/noop_step_sample_<date>.json
 python3 evaluator_checks/pendulum_starts.py  --out checks/pendulum_starts_<date>.json
+python3 evaluator_checks/seeding_check.py    --out checks/seeding_check_<date>.json
 ```
 
 `loops.py` holds a copy of the episode loop of each evaluator, with the no-op
-step as an option. Both scripts first check that the copy gives the returns
-stored in `results/` (the MLES programs with the step, the ECPG policies
-without it) and stop when it does not; with the three versions above, which are
-those of the comparison, the returns are equal to the last digit. The first
-script takes about half a minute and the second about five minutes on two
+step as an option. The two `noop_step` scripts first check that the copy gives
+the returns stored in `results/` (the MLES programs with the step, the ECPG
+policies without it) and stop when it does not; with the three versions above,
+which are those of the comparison, the returns are equal to the last digit. The
+first script takes about half a minute and the second about five minutes on two
 cores. `pendulum_starts.py` runs no policy: it reads the initial angle of each
 seed from the environment and splits the stored returns by it.
+`seeding_check.py` runs the 60 ECPG policies with a copy of the loop of the
+comparison, once as compared and once with the generators seeded before every
+episode, and counts the actions outside the valid range; it takes about one
+minute on two cores. It makes the same check against the stored returns on
+LunarLander-v3. On Pendulum-v1 the machine that made the file reproduced the
+stored returns only approximately with the same three versions (in the last
+digits for most policies, by more for the policies that never settle); the two
+seeding rules are therefore compared on returns computed in the same run.
 
 ## Tables
 
@@ -313,8 +333,18 @@ per condition, each MLES condition against ECPG `prop` on both seed blocks at
 the matched and at the full budget (Mann-Whitney U, Cohen's d, Fisher exact
 test, Holm correction), the size of each difference, the drop from the
 evaluation seeds to the held-out seeds, and what the sample sizes can detect.
-The copy of `stats/tables.md` in the repository was built with numpy 2.5.3 and
-scipy 1.18.1.
+
+The files of `stats/` in the repository were built with Python 3.13.18,
+numpy 2.5.3 and scipy 1.18.1, the versions that `stats/requirements.txt` names.
+The Wilcoxon signed-rank test of the paired scores is computed by `wilcoxon_p`
+of `build_tables.py` and not by the library, because the default method of
+`scipy.stats.wilcoxon` is not the same in every version: zero differences are
+dropped; the p-value is exact when no difference is zero and none are tied (up
+to 50 pairs) and, with zeros or ties, when there are at most 13 pairs;
+otherwise it is the normal approximation without continuity correction. That
+is the default of SciPy 1.18.1. With numpy 1.26.4 and scipy 1.13.1 the five
+`.md` files come out the same and the numbers of `tables.json` agree to ten
+digits.
 
 `build_checks.py` reads only `checks/` and writes `stats/checks.md`: the answer
 counts by form of the `{thought}`, by operator and by origin of the best
@@ -344,8 +374,10 @@ the ablation with and without them. It needs numpy and scipy.
 numbers that the paper gives in its running text and that no other table file
 prints (candidate programs and LLM calls per run, the evaluation records with a
 score within the record cutoff, the pooled success-rate test on Pendulum-v1,
-the drop on unseen seeds at the matched budget, and the Pendulum-v1 returns by
-initial angle). It needs numpy and scipy.
+the drop on unseen seeds at the matched budget, the Pendulum-v1 returns by
+initial angle, and the ECPG policies under the seeding rule and the action rule
+of the MLES-side evaluators). It also reads the `seeding_check` file of
+`checks/`. It needs numpy and scipy.
 
 ## Licence and credit
 

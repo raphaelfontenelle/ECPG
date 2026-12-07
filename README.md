@@ -127,9 +127,10 @@ python demo/pendulum_demo.py
 
 `mles_comparison/` holds the comparison of ECPG with MLES (Multimodal
 LLM-Assisted Evolutionary Search for Programmatic Control Policies, Hu et al.,
-ICLR 2026): the code that runs the authors' MLES under the ECPG evaluation
-protocol, the per-run records of the 40 runs, the scripts that rebuild every
-table of the comparison from those records, and the checks made afterwards.
+ICLR 2026): the code that runs the authors' MLES with the ECPG fitness and
+evaluation seeds, the per-run records of the 40 runs, the scripts that rebuild
+every table of the comparison from those records, and the checks made
+afterwards.
 Start with [mles_comparison/README.md](mles_comparison/README.md); the tables
 are in `mles_comparison/stats/`.
 

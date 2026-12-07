@@ -14,14 +14,16 @@ the run reached. Held-out score: the median return of that best program on seeds
 Success level: at least 200 for LunarLander-v3, above -150 for Pendulum-v1. Tests: Mann-Whitney U,
 two-sided, each MLES condition against ECPG prop; Holm correction over the four planned tests;
 Fisher exact test on the runs at the success level; Cohen's d with the pooled standard deviation
-(positive = MLES higher); confidence intervals of a mean with Student's t.
-Needs numpy and scipy.
+(positive = MLES higher); confidence intervals of a mean with Student's t; Wilcoxon signed-rank test
+for paired scores, computed by wilcoxon_p below so that every SciPy version gives the same number.
+Needs numpy and scipy; stats/requirements.txt names the versions that built the files of the repository.
 """
 
 from __future__ import annotations
 
 import csv
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -117,6 +119,49 @@ def shift(a, b) -> tuple:
     rng = np.random.default_rng(42)
     boot = [np.median(np.subtract.outer(rng.choice(a, len(a)), rng.choice(b, len(b)))) for _ in range(5000)]
     return float(np.median(np.subtract.outer(a, b))), float(np.percentile(boot, 2.5)), float(np.percentile(boot, 97.5))
+
+
+def wilcoxon_p(a, b) -> float:
+    """Two-sided p-value of the Wilcoxon signed-rank test for paired scores.
+
+    The pairs with a difference of zero are dropped (Wilcoxon's rule); the other differences are ranked by
+    absolute value, tied values share the mean of their ranks; the statistic is the sum of the ranks of the
+    positive differences. The p-value is twice the smaller tail, at most 1.
+
+      exact      when no difference is zero and no two are tied (up to 50 pairs), and, with zeros or ties,
+                 when there are at most 13 pairs: the null distribution is that of the statistic over all
+                 assignments of signs to the observed ranks;
+      normal     otherwise: normal approximation with the correction of the variance for ties and without
+                 continuity correction.
+
+    This is what scipy.stats.wilcoxon(a, b) does by default in SciPy 1.18.1, the version that built the
+    files of the repository. Older versions (1.13.1 was tried) use the normal approximation whenever a
+    difference is zero, which gives other numbers for groups of 10 runs; this function does not depend on
+    the version. It returns nan when every difference is zero.
+    """
+    d = np.asarray(a, float) - np.asarray(b, float)
+    pairs = len(d)
+    d = d[d != 0]
+    n = len(d)
+    if n == 0:
+        return float("nan")
+    ranks = stats.rankdata(np.abs(d))
+    statistic = float(ranks[d > 0].sum())
+    tied = len(set(ranks.tolist())) < n
+    if (not tied and n == pairs and pairs <= 50) or ((tied or n < pairs) and pairs <= 13):
+        doubled = [int(round(2 * r)) for r in ranks]          # ranks are multiples of one half
+        counts = [1] + [0] * sum(doubled)                     # counts[s]: sign assignments with rank sum s / 2
+        for r in doubled:
+            for s in range(len(counts) - 1, r - 1, -1):
+                counts[s] += counts[s - r]
+        at = int(round(2 * statistic))
+        total = 2 ** n
+        lower, upper = sum(counts[:at + 1]) / total, sum(counts[at:]) / total
+        return float(min(1.0, 2 * min(lower, upper)))
+    _, sizes = np.unique(ranks, return_counts=True)
+    mean = n * (n + 1) / 4
+    sd = math.sqrt(n * (n + 1) * (2 * n + 1) / 24 - float((sizes ** 3 - sizes).sum()) / 48)
+    return float(math.erfc(abs(statistic - mean) / sd / math.sqrt(2)))
 
 
 def holm(pvalues: dict) -> dict:
@@ -233,7 +278,7 @@ def main() -> None:
         series = [("ECPG prop (rerun)", [r["rerun"] for r in ecpg[env]], [r["held"] for r in ecpg[env]])]
         series += [(name, [r["best"] for r in mles[("full", cond, env)]], [r["held"] for r in mles[("full", cond, env)]]) for cond, name in CONDITIONS.items()]
         for name, best, held in series:
-            p = float(stats.wilcoxon(best, held).pvalue)
+            p = wilcoxon_p(best, held)
             drops[f"{env}|{name}"] = {"mean_42": float(np.mean(best)), "mean_100": float(np.mean(held)), "drop": float(np.mean(best) - np.mean(held)), "p": p}
             md.append(f"| {name} | {env} | {f(np.mean(best))} | {f(np.mean(held))} | {f(np.mean(best) - np.mean(held))} | {p:.2g} |")
     md += ["", "For ECPG the 42+e column is the re-evaluation of the best policy of each run, not the published value.", ""]

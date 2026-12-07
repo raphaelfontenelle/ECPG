@@ -1,2 +1,5 @@
-numpy
-scipy
+# The versions that built the files of stats/ in this repository, with Python 3.13.18.
+# With numpy 1.26.4 and scipy 1.13.1 the five .md files come out the same and the numbers of
+# tables.json agree to ten digits.
+numpy==2.5.3
+scipy==1.18.1
