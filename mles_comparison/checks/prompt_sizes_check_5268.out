@@ -1,0 +1,120 @@
+[2026-12-06 22:26:02] job 5268 on lvci-03, port 26268, CUDA_VISIBLE_DEVICES=0
+python 3.11.14
+NVIDIA GeForce RTX 4090, 24564 MiB, 43 MiB
+[2026-12-06 22:26:04] model server ready at http://127.0.0.1:26268
+Reading the prompt folders of 780 published ECPG runs under /mnt/share/raphael/EUREKA/outputs ...
+Counting a sample of code prompts with qwen3-coder:30b ...
+Reading the context the server gives without an option ...
+====================================================================================================
+PROMPT SIZES OF THE PUBLISHED ECPG RUNS   20261206_222604   node lvci-03
+====================================================================================================
+
+1. THE REQUEST CODE (/mnt/share/raphael/EUREKA)
+  ollama_wrapper.py                    45,677 bytes, 1,200 lines, modified 2025-12-19 07:37; requests at lines [122]; line 108: "options": {"num_ctx": 8192},
+  git history of ollama_wrapper.py:
+      87b2c134 2025-12-18 19:32:32 -0300 Add InvertedPendulum-v5 env, fix context window (num_ctx 8192), update demo paths
+      d7871451 2025-12-14 15:19:28 -0300 Fix 4 critical bugs: validator, best_reward_ever, metrics filtering, parent_reward
+      0ce93c29 2025-12-06 19:31:32 -0300 Ablation study: CLI args, parallel execution, POPULATION_SIZE=18
+      949695ae 2025-12-06 10:11:22 -0300 Advisor requirements implementation: - EPISODES_PER_EVAL increased from 9 to 21 - Added VIDEO_ANALYSIS_MODE=median for median
+      d2447685 2025-12-05 09:40:16 -0300 Fix: Discrete action templates for LunarLander (Ollama wrapper)
+      a18fce88 2025-12-04 14:54:25 -0300 Update files
+      ac2c61cb 2025-12-04 14:06:34 -0300 Update files
+      f4d3139c 2025-12-03 18:51:28 -0300 Fix: adiciona método generate() ao OllamaLLMWrapper
+      d940f0e4 2025-12-03 06:56:06 -0300 Estado antes de adicionar
+
+2. WHERE A DEFAULT CONTEXT COULD COME FROM
+  OLLAMA_* variables of this job: OLLAMA_HOST=127.0.0.1:26268, OLLAMA_MODELS=/mnt/share/raphael/ollama_models
+  /home/raphael/.bashrc (modified 2025-12-06 15:59): no line mentions ollama
+  /home/raphael/.profile (modified 2025-12-06 15:59): no line mentions ollama
+
+3. THE PUBLISHED RUNS BY THE TIME OF THEIR FIRST PROMPT (780 of 780 folders read)
+  month of the first prompt: 202512 180, 202601 70, 202602 50, 202603 392, 202604 88
+  runs whose first prompt is earlier than 2025-12-17: 4
+      LunarLander-v3_BL_20251214_174240            first prompt 20251214_181103, last prompt 20251214_224527, 397 prompt files
+      LunarLander-v3_ab3_20251214_215017           first prompt 20251214_215027, last prompt 20251214_225710, 683 prompt files
+      Reacher-v5_ab3_20251215_153430               first prompt 20251215_153439, last prompt 20251215_172223, 644 prompt files
+      Reacher-v5_BL_20251216_171130                first prompt 20251216_171142, last prompt 20251216_173108, 360 prompt files
+  /mnt/share/raphael/EUREKA/outputs_bug_context: not found
+
+4. PROMPT FILES BY SIZE (all published runs; a file holds a short header and the prompt)
+  type                      files     >=10kB   >=14kB   >=18kB   >=22kB   >=28kB   >=34kB   >=40kB   >=50kB   >=64kB  >=100kB
+  initial_policy               763          0        0        0        0        0        0        0        0        0        0
+  variation                268,708     70,170   11,282      696       17        0        0        0        0        0        0
+  aggressive_variation      22,681      7,825    1,268       93        1        0        0        0        0        0        0
+  improve_policy           328,951    192,815   52,227    8,236      219       22        3        2        2        2        1
+  fix_errors                32,542      7,249    1,546      338       74       24       16       11        5        4        4
+
+5. TOKEN SAMPLE (qwen3-coder:30b; up to 6 prompts of each size class, 12 from 24 to 50 kB; window 8,192; a one-letter prompt counts 33 tokens)
+  type                  size class          files  sampled  above the window  tokens of the sample
+  variation             12 to 14 kB        17,512        6                 0  2,742, 2,859, 2,927, 3,033, 3,192, 3,587
+  variation             14 to 16 kB         6,770        6                 0  3,296, 3,413, 3,469, 3,525, 3,548, 3,760
+  variation             16 to 18 kB         3,816        6                 0  4,127, 4,141, 4,361, 4,449, 4,456, 4,905
+  variation             18 to 20 kB           645        6                 0  4,274, 4,299, 4,322, 4,517, 4,518, 4,808
+  variation             20 to 22 kB            34        6                 0  4,639, 4,639, 4,747, 4,834, 5,932, 6,068
+  variation             22 to 24 kB            12        6                 0  5,958, 5,958, 5,958, 6,036, 6,036, 6,036
+  variation             24 to 26 kB             4        3                 0  7,122, 7,122, 7,122
+  variation             26 to 28 kB             1        1                 0  5,911
+  aggressive_variation  12 to 14 kB         1,776        6                 0  2,731, 2,774, 2,829, 2,864, 3,113, 3,351
+  aggressive_variation  14 to 16 kB           778        6                 0  3,255, 3,352, 3,502, 3,739, 3,848, 4,176
+  aggressive_variation  16 to 18 kB           397        6                 0  4,110, 4,141, 4,190, 4,545, 4,851, 4,984
+  aggressive_variation  18 to 20 kB            88        6                 0  4,223, 4,381, 4,394, 4,459, 4,599, 5,141
+  aggressive_variation  20 to 22 kB             4        4                 0  4,734, 4,837, 4,920, 5,665
+  aggressive_variation  22 to 24 kB             1        1                 0  6,131
+  improve_policy        12 to 14 kB        56,690        6                 0  3,051, 3,228, 3,407, 3,498, 3,656, 3,996
+  improve_policy        14 to 16 kB        29,403        6                 0  3,728, 3,783, 3,817, 3,826, 4,048, 4,181
+  improve_policy        16 to 18 kB        14,588        6                 0  4,055, 4,114, 4,256, 4,273, 4,395, 4,624
+  improve_policy        18 to 20 kB         6,466        6                 0  4,603, 4,738, 4,814, 4,917, 5,001, 5,424
+  improve_policy        20 to 22 kB         1,551        6                 0  5,104, 5,266, 5,531, 5,681, 5,707, 5,830
+  improve_policy        22 to 24 kB           139        6                 0  5,416, 5,424, 6,178, 6,193, 6,297, 6,994
+  improve_policy        24 to 26 kB            35       12                 1  5,439, 6,039, 6,234, 6,411, 6,446, 6,493, 6,565, 6,701, 6,736, 7,300, 7,333, 8,242
+  improve_policy        26 to 28 kB            23       12                 0  6,516, 6,586, 6,731, 6,739, 6,887, 6,974, 7,136, 7,224, 7,360, 7,394, 7,599, 7,926
+  improve_policy        28 to 30 kB            11       11                 2  6,548, 7,222, 7,389, 7,503, 7,564, 7,666, 7,731, 7,764, 7,891, 8,676, 8,822
+  improve_policy        30 to 32 kB             7        7                 3  7,068, 7,871, 7,924, 7,925, 8,915, 8,987, 16,384  (some at the limit of the count)
+  improve_policy        32 to 34 kB             1        1                 0  7,700
+  improve_policy        38 to 40 kB             1        1                 1  9,578
+  improve_policy        64 to 100 kB            1        1                 1  16,384  (some at the limit of the count)
+  improve_policy        100 kB or more          1        1                 1  16,384  (some at the limit of the count)
+  fix_errors            12 to 14 kB         1,716        6                 0  2,797, 2,879, 3,172, 3,199, 3,247, 3,295
+  fix_errors            14 to 16 kB           792        6                 0  3,184, 3,463, 3,483, 3,546, 3,674, 3,785
+  fix_errors            16 to 18 kB           416        6                 0  3,656, 3,935, 3,949, 3,969, 4,086, 4,444
+  fix_errors            18 to 20 kB           186        6                 0  4,054, 4,332, 4,519, 4,531, 4,678, 5,031
+  fix_errors            20 to 22 kB            78        6                 0  4,547, 5,180, 5,289, 5,472, 5,495, 5,648
+  fix_errors            22 to 24 kB            27        6                 0  5,068, 5,306, 5,610, 5,621, 5,757, 5,772
+  fix_errors            24 to 26 kB            14       12                 0  5,524, 5,566, 5,800, 6,034, 6,104, 6,153, 6,267, 6,329, 6,771, 6,815, 6,869, 7,100
+  fix_errors            26 to 28 kB             9        9                 0  5,401, 5,418, 6,365, 6,512, 6,522, 6,691, 6,716, 6,859, 7,115
+  fix_errors            28 to 30 kB             3        3                 0  5,770, 7,536, 7,868
+  fix_errors            30 to 32 kB             4        4                 0  6,798, 7,042, 7,234, 7,541
+  fix_errors            32 to 34 kB             1        1                 0  6,998
+  fix_errors            34 to 36 kB             2        2                 2  8,744, 9,693
+  fix_errors            36 to 38 kB             1        1                 1  8,881
+  fix_errors            38 to 40 kB             2        2                 1  7,897, 8,741
+  fix_errors            42 to 44 kB             2        2                 1  7,786, 8,489
+  fix_errors            44 to 46 kB             1        1                 1  11,379
+  fix_errors            46 to 48 kB             2        2                 2  10,976, 11,835
+  fix_errors            48 to 50 kB             1        1                 1  8,976
+  fix_errors            50 to 64 kB             1        1                 1  14,315
+  fix_errors            100 kB or more          4        4                 4  16,384, 16,384, 16,384, 16,384  (some at the limit of the count)
+  bytes per token in the sample: smallest 3.03, median 3.91, largest 5.46 (225 prompts below the limit of the count)
+  Estimated prompts above the window (files of each class times the share of its sample that is above):
+      initial_policy                  0 of       763 (0.00%); 0 in classes where the whole sample is above, 0 in mixed classes
+      variation                       0 of   268,708 (0.00%); 0 in classes where the whole sample is above, 0 in mixed classes
+      aggressive_variation            0 of    22,681 (0.00%); 0 in classes where the whole sample is above, 0 in mixed classes
+      improve_policy                 11 of   328,951 (0.00%); 3 in classes where the whole sample is above, 53 in mixed classes
+      fix_errors                     14 of    32,542 (0.04%); 12 in classes where the whole sample is above, 4 in mixed classes
+      all code prompts               25 of   653,645 (0.00%)
+      HalfCheetah-v5                 12 of    90,220 (0.01%); runs with at least one: 7 to 25 of 60
+      LunarLander-v3                  4 of   187,879 (0.00%); runs with at least one: 3 to 7 of 300
+      Pendulum-v1                     1 of   101,794 (0.00%); runs with at least one: 0 to 6 of 60
+      Reacher-v5                      3 of   174,749 (0.00%); runs with at least one: 1 to 8 of 300
+      Swimmer-v5                      5 of    99,003 (0.01%); runs with at least one: 4 to 11 of 60
+      runs with at least one prompt above the window: 15 (in a class all above) to 57 (in a class partly above) of 780
+      (per configuration: in the JSON file)
+
+6. CONTEXT THE SERVER GIVES WHEN THE REQUEST SETS NONE
+  server version 0.13.0, GPU NVIDIA GeForce RTX 4090, 24564 MiB
+  qwen3-coder:30b    {'name': 'qwen3-coder:30b', 'size': 19114866816, 'size_vram': 19114866816, 'context_length': 4096}
+  qwen3-vl:8b        {'name': 'qwen3-vl:8b', 'size': 12004208128, 'size_vram': 12004208128, 'context_length': 8192}
+
+Written: /mnt/share/raphael/MLES/logs/campaign/analysis/prompt_sizes_check_20261206_222604.json
+[2026-12-06 22:30:14] prompt_sizes_check.py ended with status 0; lines of the model server log that mention a cut prompt: 7
+[2026-12-06 22:30:14] model server stopped, job ends
