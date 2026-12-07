@@ -1,0 +1,1482 @@
+{
+  "method": "LangProp",
+  "environment": "Swimmer-v5",
+  "run": 7,
+  "generation": 199,
+  "population_idx": 0,
+  "iteration": 0,
+  "all_generations": [
+    [
+      {
+        "reward": 18.077168436124634,
+        "pop_num": 0,
+        "step": "init_0"
+      }
+    ],
+    [
+      {
+        "reward": 15.816186565401258,
+        "pop_num": 0,
+        "step": "init_1"
+      }
+    ],
+    [
+      {
+        "reward": 5.892694832139664,
+        "pop_num": 0,
+        "step": "init_2"
+      }
+    ],
+    [
+      {
+        "reward": 17.937167111072203,
+        "pop_num": 0,
+        "step": "init_3"
+      }
+    ],
+    [
+      {
+        "reward": -19.4636139377032,
+        "pop_num": 0,
+        "step": "init_4"
+      }
+    ],
+    [
+      {
+        "reward": -15.217628157692708,
+        "pop_num": 0,
+        "step": "init_5"
+      }
+    ],
+    [
+      {
+        "reward": 2.0776190355611655,
+        "pop_num": 0,
+        "step": "init_6"
+      }
+    ],
+    [
+      {
+        "reward": 15.816186565401258,
+        "pop_num": 0,
+        "step": "init_7"
+      }
+    ],
+    [
+      {
+        "reward": 23.100822624561193,
+        "pop_num": 0,
+        "step": "step_0"
+      }
+    ],
+    [
+      {
+        "reward": 20.212054389805694,
+        "pop_num": 0,
+        "step": "step_1"
+      }
+    ],
+    [
+      {
+        "reward": 18.765113233805177,
+        "pop_num": 0,
+        "step": "step_2"
+      }
+    ],
+    [
+      {
+        "reward": 18.432467216493215,
+        "pop_num": 0,
+        "step": "step_3"
+      }
+    ],
+    [
+      {
+        "reward": 19.602577840421514,
+        "pop_num": 0,
+        "step": "step_4"
+      }
+    ],
+    [
+      {
+        "reward": 20.179241044961724,
+        "pop_num": 0,
+        "step": "step_5"
+      }
+    ],
+    [
+      {
+        "reward": 18.432467216493215,
+        "pop_num": 0,
+        "step": "step_6"
+      }
+    ],
+    [
+      {
+        "reward": 20.0738123471325,
+        "pop_num": 0,
+        "step": "step_7"
+      }
+    ],
+    [
+      {
+        "reward": 20.79357140653261,
+        "pop_num": 0,
+        "step": "step_8"
+      }
+    ],
+    [
+      {
+        "reward": 22.37392863400656,
+        "pop_num": 0,
+        "step": "step_9"
+      }
+    ],
+    [
+      {
+        "reward": 22.26958622348386,
+        "pop_num": 0,
+        "step": "step_10"
+      }
+    ],
+    [
+      {
+        "reward": 19.986606122710874,
+        "pop_num": 0,
+        "step": "step_11"
+      }
+    ],
+    [
+      {
+        "reward": 20.7723760157914,
+        "pop_num": 0,
+        "step": "step_12"
+      }
+    ],
+    [
+      {
+        "reward": 20.179241044961724,
+        "pop_num": 0,
+        "step": "step_13"
+      }
+    ],
+    [
+      {
+        "reward": 20.179241044961724,
+        "pop_num": 0,
+        "step": "step_14"
+      }
+    ],
+    [
+      {
+        "reward": 19.858735020354196,
+        "pop_num": 0,
+        "step": "step_15"
+      }
+    ],
+    [
+      {
+        "reward": 18.432467216493215,
+        "pop_num": 0,
+        "step": "step_16"
+      }
+    ],
+    [
+      {
+        "reward": 22.26958622348386,
+        "pop_num": 0,
+        "step": "step_17"
+      }
+    ],
+    [
+      {
+        "reward": 20.252632315021152,
+        "pop_num": 0,
+        "step": "step_18"
+      }
+    ],
+    [
+      {
+        "reward": 18.432467216493215,
+        "pop_num": 0,
+        "step": "step_19"
+      }
+    ],
+    [
+      {
+        "reward": 22.26958622348386,
+        "pop_num": 0,
+        "step": "step_20"
+      }
+    ],
+    [
+      {
+        "reward": 19.986606122710874,
+        "pop_num": 0,
+        "step": "step_21"
+      }
+    ],
+    [
+      {
+        "reward": 20.179241044961724,
+        "pop_num": 0,
+        "step": "step_22"
+      }
+    ],
+    [
+      {
+        "reward": 20.558643663894987,
+        "pop_num": 0,
+        "step": "step_23"
+      }
+    ],
+    [
+      {
+        "reward": 20.179241044961724,
+        "pop_num": 0,
+        "step": "step_24"
+      }
+    ],
+    [
+      {
+        "reward": 21.612499585130305,
+        "pop_num": 0,
+        "step": "step_25"
+      }
+    ],
+    [
+      {
+        "reward": 20.080623645659514,
+        "pop_num": 0,
+        "step": "step_26"
+      }
+    ],
+    [
+      {
+        "reward": 20.179241044961724,
+        "pop_num": 0,
+        "step": "step_27"
+      }
+    ],
+    [
+      {
+        "reward": 21.612499585130305,
+        "pop_num": 0,
+        "step": "step_28"
+      }
+    ],
+    [
+      {
+        "reward": 19.986606122710874,
+        "pop_num": 0,
+        "step": "step_29"
+      }
+    ],
+    [
+      {
+        "reward": 18.432467216493215,
+        "pop_num": 0,
+        "step": "step_30"
+      }
+    ],
+    [
+      {
+        "reward": 22.344313119333872,
+        "pop_num": 0,
+        "step": "step_31"
+      }
+    ],
+    [
+      {
+        "reward": 22.26958622348386,
+        "pop_num": 0,
+        "step": "step_32"
+      }
+    ],
+    [
+      {
+        "reward": 18.432467216493215,
+        "pop_num": 0,
+        "step": "step_33"
+      }
+    ],
+    [
+      {
+        "reward": 20.212054389805694,
+        "pop_num": 0,
+        "step": "step_34"
+      }
+    ],
+    [
+      {
+        "reward": 19.986606122710874,
+        "pop_num": 0,
+        "step": "step_35"
+      }
+    ],
+    [
+      {
+        "reward": 20.080623645659514,
+        "pop_num": 0,
+        "step": "step_36"
+      }
+    ],
+    [
+      {
+        "reward": 21.612499585130305,
+        "pop_num": 0,
+        "step": "step_37"
+      }
+    ],
+    [
+      {
+        "reward": 21.612499585130305,
+        "pop_num": 0,
+        "step": "step_38"
+      }
+    ],
+    [
+      {
+        "reward": 20.212054389805694,
+        "pop_num": 0,
+        "step": "step_39"
+      }
+    ],
+    [
+      {
+        "reward": 20.308763275788223,
+        "pop_num": 0,
+        "step": "step_40"
+      }
+    ],
+    [
+      {
+        "reward": 19.590658540489354,
+        "pop_num": 0,
+        "step": "step_41"
+      }
+    ],
+    [
+      {
+        "reward": 21.612499585130305,
+        "pop_num": 0,
+        "step": "step_42"
+      }
+    ],
+    [
+      {
+        "reward": 21.612499585130305,
+        "pop_num": 0,
+        "step": "step_43"
+      }
+    ],
+    [
+      {
+        "reward": 18.432467216493215,
+        "pop_num": 0,
+        "step": "step_44"
+      }
+    ],
+    [
+      {
+        "reward": 21.612499585130305,
+        "pop_num": 0,
+        "step": "step_45"
+      }
+    ],
+    [
+      {
+        "reward": 21.144794582492157,
+        "pop_num": 0,
+        "step": "step_46"
+      }
+    ],
+    [
+      {
+        "reward": 20.338603156927462,
+        "pop_num": 0,
+        "step": "step_47"
+      }
+    ],
+    [
+      {
+        "reward": 21.612499585130305,
+        "pop_num": 0,
+        "step": "step_48"
+      }
+    ],
+    [
+      {
+        "reward": 18.432467216493215,
+        "pop_num": 0,
+        "step": "step_49"
+      }
+    ],
+    [
+      {
+        "reward": 20.212054389805694,
+        "pop_num": 0,
+        "step": "step_50"
+      }
+    ],
+    [
+      {
+        "reward": 21.612499585130305,
+        "pop_num": 0,
+        "step": "step_51"
+      }
+    ],
+    [
+      {
+        "reward": 19.992401636626813,
+        "pop_num": 0,
+        "step": "step_52"
+      }
+    ],
+    [
+      {
+        "reward": 18.432467216493215,
+        "pop_num": 0,
+        "step": "step_53"
+      }
+    ],
+    [
+      {
+        "reward": 18.432467216493215,
+        "pop_num": 0,
+        "step": "step_54"
+      }
+    ],
+    [
+      {
+        "reward": 19.602577840421514,
+        "pop_num": 0,
+        "step": "step_55"
+      }
+    ],
+    [
+      {
+        "reward": 20.083262616276905,
+        "pop_num": 0,
+        "step": "step_56"
+      }
+    ],
+    [
+      {
+        "reward": 19.602577840421514,
+        "pop_num": 0,
+        "step": "step_57"
+      }
+    ],
+    [
+      {
+        "reward": 20.179241044961724,
+        "pop_num": 0,
+        "step": "step_58"
+      }
+    ],
+    [
+      {
+        "reward": 20.212054389805694,
+        "pop_num": 0,
+        "step": "step_59"
+      }
+    ],
+    [
+      {
+        "reward": 20.184980427374224,
+        "pop_num": 0,
+        "step": "step_60"
+      }
+    ],
+    [
+      {
+        "reward": 22.203289173103155,
+        "pop_num": 0,
+        "step": "step_61"
+      }
+    ],
+    [
+      {
+        "reward": 22.693050325595234,
+        "pop_num": 0,
+        "step": "step_62"
+      }
+    ],
+    [
+      {
+        "reward": 20.179241044961724,
+        "pop_num": 0,
+        "step": "step_63"
+      }
+    ],
+    [
+      {
+        "reward": 21.612499585130305,
+        "pop_num": 0,
+        "step": "step_64"
+      }
+    ],
+    [
+      {
+        "reward": 21.612499585130305,
+        "pop_num": 0,
+        "step": "step_65"
+      }
+    ],
+    [
+      {
+        "reward": 20.179241044961724,
+        "pop_num": 0,
+        "step": "step_66"
+      }
+    ],
+    [
+      {
+        "reward": 22.00526034428498,
+        "pop_num": 0,
+        "step": "step_67"
+      }
+    ],
+    [
+      {
+        "reward": 21.612499585130305,
+        "pop_num": 0,
+        "step": "step_68"
+      }
+    ],
+    [
+      {
+        "reward": 19.986606122710874,
+        "pop_num": 0,
+        "step": "step_69"
+      }
+    ],
+    [
+      {
+        "reward": 20.179241044961724,
+        "pop_num": 0,
+        "step": "step_70"
+      }
+    ],
+    [
+      {
+        "reward": 19.942140629554828,
+        "pop_num": 0,
+        "step": "step_71"
+      }
+    ],
+    [
+      {
+        "reward": 20.7723760157914,
+        "pop_num": 0,
+        "step": "step_72"
+      }
+    ],
+    [
+      {
+        "reward": 18.432467216493215,
+        "pop_num": 0,
+        "step": "step_73"
+      }
+    ],
+    [
+      {
+        "reward": 19.98359929909712,
+        "pop_num": 0,
+        "step": "step_74"
+      }
+    ],
+    [
+      {
+        "reward": 19.602577840421514,
+        "pop_num": 0,
+        "step": "step_75"
+      }
+    ],
+    [
+      {
+        "reward": 20.179241044961724,
+        "pop_num": 0,
+        "step": "step_76"
+      }
+    ],
+    [
+      {
+        "reward": 20.212054389805694,
+        "pop_num": 0,
+        "step": "step_77"
+      }
+    ],
+    [
+      {
+        "reward": 21.612499585130305,
+        "pop_num": 0,
+        "step": "step_78"
+      }
+    ],
+    [
+      {
+        "reward": 19.678918278877763,
+        "pop_num": 0,
+        "step": "step_79"
+      }
+    ],
+    [
+      {
+        "reward": 22.00526034428498,
+        "pop_num": 0,
+        "step": "step_80"
+      }
+    ],
+    [
+      {
+        "reward": 21.612499585130305,
+        "pop_num": 0,
+        "step": "step_81"
+      }
+    ],
+    [
+      {
+        "reward": 18.432467216493215,
+        "pop_num": 0,
+        "step": "step_82"
+      }
+    ],
+    [
+      {
+        "reward": 19.78588757554929,
+        "pop_num": 0,
+        "step": "step_83"
+      }
+    ],
+    [
+      {
+        "reward": 20.212054389805694,
+        "pop_num": 0,
+        "step": "step_84"
+      }
+    ],
+    [
+      {
+        "reward": 2.819409460529361,
+        "pop_num": 0,
+        "step": "step_85"
+      }
+    ],
+    [
+      {
+        "reward": 20.179241044961724,
+        "pop_num": 0,
+        "step": "step_86"
+      }
+    ],
+    [
+      {
+        "reward": 20.821200538579273,
+        "pop_num": 0,
+        "step": "step_87"
+      }
+    ],
+    [
+      {
+        "reward": 20.7723760157914,
+        "pop_num": 0,
+        "step": "step_88"
+      }
+    ],
+    [
+      {
+        "reward": 20.218634823530962,
+        "pop_num": 0,
+        "step": "step_89"
+      }
+    ],
+    [
+      {
+        "reward": 21.612499585130305,
+        "pop_num": 0,
+        "step": "step_90"
+      }
+    ],
+    [
+      {
+        "reward": 20.179241044961724,
+        "pop_num": 0,
+        "step": "step_91"
+      }
+    ],
+    [
+      {
+        "reward": 20.993973205449247,
+        "pop_num": 0,
+        "step": "step_92"
+      }
+    ],
+    [
+      {
+        "reward": 19.986606122710874,
+        "pop_num": 0,
+        "step": "step_93"
+      }
+    ],
+    [
+      {
+        "reward": 18.432467216493215,
+        "pop_num": 0,
+        "step": "step_94"
+      }
+    ],
+    [
+      {
+        "reward": 20.179241044961724,
+        "pop_num": 0,
+        "step": "step_95"
+      }
+    ],
+    [
+      {
+        "reward": 20.179241044961724,
+        "pop_num": 0,
+        "step": "step_96"
+      }
+    ],
+    [
+      {
+        "reward": 20.212054389805694,
+        "pop_num": 0,
+        "step": "step_97"
+      }
+    ],
+    [
+      {
+        "reward": 21.612499585130305,
+        "pop_num": 0,
+        "step": "step_98"
+      }
+    ],
+    [
+      {
+        "reward": 22.203289173103155,
+        "pop_num": 0,
+        "step": "step_99"
+      }
+    ],
+    [
+      {
+        "reward": 20.212054389805694,
+        "pop_num": 0,
+        "step": "step_100"
+      }
+    ],
+    [
+      {
+        "reward": 20.274277660184527,
+        "pop_num": 0,
+        "step": "step_101"
+      }
+    ],
+    [
+      {
+        "reward": 20.7723760157914,
+        "pop_num": 0,
+        "step": "step_102"
+      }
+    ],
+    [
+      {
+        "reward": 18.432467216493215,
+        "pop_num": 0,
+        "step": "step_103"
+      }
+    ],
+    [
+      {
+        "reward": 20.212054389805694,
+        "pop_num": 0,
+        "step": "step_104"
+      }
+    ],
+    [
+      {
+        "reward": 20.179241044961724,
+        "pop_num": 0,
+        "step": "step_105"
+      }
+    ],
+    [
+      {
+        "reward": 19.602577840421514,
+        "pop_num": 0,
+        "step": "step_106"
+      }
+    ],
+    [
+      {
+        "reward": 20.179241044961724,
+        "pop_num": 0,
+        "step": "step_107"
+      }
+    ],
+    [
+      {
+        "reward": 22.693050325595234,
+        "pop_num": 0,
+        "step": "step_108"
+      }
+    ],
+    [
+      {
+        "reward": 20.179241044961724,
+        "pop_num": 0,
+        "step": "step_109"
+      }
+    ],
+    [
+      {
+        "reward": 18.432467216493215,
+        "pop_num": 0,
+        "step": "step_110"
+      }
+    ],
+    [
+      {
+        "reward": 20.179241044961724,
+        "pop_num": 0,
+        "step": "step_111"
+      }
+    ],
+    [
+      {
+        "reward": 20.821200538579273,
+        "pop_num": 0,
+        "step": "step_112"
+      }
+    ],
+    [
+      {
+        "reward": 18.432467216493215,
+        "pop_num": 0,
+        "step": "step_113"
+      }
+    ],
+    [
+      {
+        "reward": 20.212054389805694,
+        "pop_num": 0,
+        "step": "step_114"
+      }
+    ],
+    [
+      {
+        "reward": 22.203289173103155,
+        "pop_num": 0,
+        "step": "step_115"
+      }
+    ],
+    [
+      {
+        "reward": 18.432467216493215,
+        "pop_num": 0,
+        "step": "step_116"
+      }
+    ],
+    [
+      {
+        "reward": 20.7723760157914,
+        "pop_num": 0,
+        "step": "step_117"
+      }
+    ],
+    [
+      {
+        "reward": 18.432467216493215,
+        "pop_num": 0,
+        "step": "step_118"
+      }
+    ],
+    [
+      {
+        "reward": 19.315107803183796,
+        "pop_num": 0,
+        "step": "step_119"
+      }
+    ],
+    [
+      {
+        "reward": 21.612499585130305,
+        "pop_num": 0,
+        "step": "step_120"
+      }
+    ],
+    [
+      {
+        "reward": 20.212054389805694,
+        "pop_num": 0,
+        "step": "step_121"
+      }
+    ],
+    [
+      {
+        "reward": 21.612499585130305,
+        "pop_num": 0,
+        "step": "step_122"
+      }
+    ],
+    [
+      {
+        "reward": 18.432467216493215,
+        "pop_num": 0,
+        "step": "step_123"
+      }
+    ],
+    [
+      {
+        "reward": 19.858686071550732,
+        "pop_num": 0,
+        "step": "step_124"
+      }
+    ],
+    [
+      {
+        "reward": 20.179241044961724,
+        "pop_num": 0,
+        "step": "step_125"
+      }
+    ],
+    [
+      {
+        "reward": 18.432467216493215,
+        "pop_num": 0,
+        "step": "step_126"
+      }
+    ],
+    [
+      {
+        "reward": 20.179241044961724,
+        "pop_num": 0,
+        "step": "step_127"
+      }
+    ],
+    [
+      {
+        "reward": 19.12416095294621,
+        "pop_num": 0,
+        "step": "step_128"
+      }
+    ],
+    [
+      {
+        "reward": 19.728702706921624,
+        "pop_num": 0,
+        "step": "step_129"
+      }
+    ],
+    [
+      {
+        "reward": 21.144794582492157,
+        "pop_num": 0,
+        "step": "step_130"
+      }
+    ],
+    [
+      {
+        "reward": 20.179241044961724,
+        "pop_num": 0,
+        "step": "step_131"
+      }
+    ],
+    [
+      {
+        "reward": 21.612499585130305,
+        "pop_num": 0,
+        "step": "step_132"
+      }
+    ],
+    [
+      {
+        "reward": 20.179241044961724,
+        "pop_num": 0,
+        "step": "step_133"
+      }
+    ],
+    [
+      {
+        "reward": 21.612499585130305,
+        "pop_num": 0,
+        "step": "step_134"
+      }
+    ],
+    [
+      {
+        "reward": 20.79357140653261,
+        "pop_num": 0,
+        "step": "step_135"
+      }
+    ],
+    [
+      {
+        "reward": 19.986606122710874,
+        "pop_num": 0,
+        "step": "step_136"
+      }
+    ],
+    [
+      {
+        "reward": 20.179241044961724,
+        "pop_num": 0,
+        "step": "step_137"
+      }
+    ],
+    [
+      {
+        "reward": 18.432467216493215,
+        "pop_num": 0,
+        "step": "step_138"
+      }
+    ],
+    [
+      {
+        "reward": 20.080623645659514,
+        "pop_num": 0,
+        "step": "step_139"
+      }
+    ],
+    [
+      {
+        "reward": 18.432467216493215,
+        "pop_num": 0,
+        "step": "step_140"
+      }
+    ],
+    [
+      {
+        "reward": 20.218634823530962,
+        "pop_num": 0,
+        "step": "step_141"
+      }
+    ],
+    [
+      {
+        "reward": 21.144794582492157,
+        "pop_num": 0,
+        "step": "step_142"
+      }
+    ],
+    [
+      {
+        "reward": 18.432467216493215,
+        "pop_num": 0,
+        "step": "step_143"
+      }
+    ],
+    [
+      {
+        "reward": 19.665118310609092,
+        "pop_num": 0,
+        "step": "step_144"
+      }
+    ],
+    [
+      {
+        "reward": 20.212054389805694,
+        "pop_num": 0,
+        "step": "step_145"
+      }
+    ],
+    [
+      {
+        "reward": 21.612499585130305,
+        "pop_num": 0,
+        "step": "step_146"
+      }
+    ],
+    [
+      {
+        "reward": 20.218634823530962,
+        "pop_num": 0,
+        "step": "step_147"
+      }
+    ],
+    [
+      {
+        "reward": 21.612499585130305,
+        "pop_num": 0,
+        "step": "step_148"
+      }
+    ],
+    [
+      {
+        "reward": 20.179241044961724,
+        "pop_num": 0,
+        "step": "step_149"
+      }
+    ],
+    [
+      {
+        "reward": 20.212054389805694,
+        "pop_num": 0,
+        "step": "step_150"
+      }
+    ],
+    [
+      {
+        "reward": 21.612499585130305,
+        "pop_num": 0,
+        "step": "step_151"
+      }
+    ],
+    [
+      {
+        "reward": 18.432467216493215,
+        "pop_num": 0,
+        "step": "step_152"
+      }
+    ],
+    [
+      {
+        "reward": 21.612499585130305,
+        "pop_num": 0,
+        "step": "step_153"
+      }
+    ],
+    [
+      {
+        "reward": 21.612499585130305,
+        "pop_num": 0,
+        "step": "step_154"
+      }
+    ],
+    [
+      {
+        "reward": 22.1492597862074,
+        "pop_num": 0,
+        "step": "step_155"
+      }
+    ],
+    [
+      {
+        "reward": 20.7723760157914,
+        "pop_num": 0,
+        "step": "step_156"
+      }
+    ],
+    [
+      {
+        "reward": 21.612499585130305,
+        "pop_num": 0,
+        "step": "step_157"
+      }
+    ],
+    [
+      {
+        "reward": 22.137503011662293,
+        "pop_num": 0,
+        "step": "step_158"
+      }
+    ],
+    [
+      {
+        "reward": 23.371088759365428,
+        "pop_num": 0,
+        "step": "step_159"
+      }
+    ],
+    [
+      {
+        "reward": 22.090596680611068,
+        "pop_num": 0,
+        "step": "step_160"
+      }
+    ],
+    [
+      {
+        "reward": 19.9219544466903,
+        "pop_num": 0,
+        "step": "step_161"
+      }
+    ],
+    [
+      {
+        "reward": 21.446498148126484,
+        "pop_num": 0,
+        "step": "step_162"
+      }
+    ],
+    [
+      {
+        "reward": 19.594576048407493,
+        "pop_num": 0,
+        "step": "step_163"
+      }
+    ],
+    [
+      {
+        "reward": 22.333357167695947,
+        "pop_num": 0,
+        "step": "step_164"
+      }
+    ],
+    [
+      {
+        "reward": 22.28904668834896,
+        "pop_num": 0,
+        "step": "step_165"
+      }
+    ],
+    [
+      {
+        "reward": 19.9219544466903,
+        "pop_num": 0,
+        "step": "step_166"
+      }
+    ],
+    [
+      {
+        "reward": 19.78185672293671,
+        "pop_num": 0,
+        "step": "step_167"
+      }
+    ],
+    [
+      {
+        "reward": 20.136761280939044,
+        "pop_num": 0,
+        "step": "step_168"
+      }
+    ],
+    [
+      {
+        "reward": 19.515647069179412,
+        "pop_num": 0,
+        "step": "step_169"
+      }
+    ],
+    [
+      {
+        "reward": 22.219977459327893,
+        "pop_num": 0,
+        "step": "step_170"
+      }
+    ],
+    [
+      {
+        "reward": 22.521924075633933,
+        "pop_num": 0,
+        "step": "step_171"
+      }
+    ],
+    [
+      {
+        "reward": 20.03912545364512,
+        "pop_num": 0,
+        "step": "step_172"
+      }
+    ],
+    [
+      {
+        "reward": 21.16327015518487,
+        "pop_num": 0,
+        "step": "step_173"
+      }
+    ],
+    [
+      {
+        "reward": 20.00202390260615,
+        "pop_num": 0,
+        "step": "step_174"
+      }
+    ],
+    [
+      {
+        "reward": 21.914517717190744,
+        "pop_num": 0,
+        "step": "step_175"
+      }
+    ],
+    [
+      {
+        "reward": 22.677989435998466,
+        "pop_num": 0,
+        "step": "step_176"
+      }
+    ],
+    [
+      {
+        "reward": 20.636359051291503,
+        "pop_num": 0,
+        "step": "step_177"
+      }
+    ],
+    [
+      {
+        "reward": 23.696150543932188,
+        "pop_num": 0,
+        "step": "step_178"
+      }
+    ],
+    [
+      {
+        "reward": 21.954820108415433,
+        "pop_num": 0,
+        "step": "step_179"
+      }
+    ],
+    [
+      {
+        "reward": 22.228768676729516,
+        "pop_num": 0,
+        "step": "step_180"
+      }
+    ],
+    [
+      {
+        "reward": 21.797368050390514,
+        "pop_num": 0,
+        "step": "step_181"
+      }
+    ],
+    [
+      {
+        "reward": 24.24678256497902,
+        "pop_num": 0,
+        "step": "step_182"
+      }
+    ],
+    [
+      {
+        "reward": 18.075409736990984,
+        "pop_num": 0,
+        "step": "step_183"
+      }
+    ],
+    [
+      {
+        "reward": 22.571302987079385,
+        "pop_num": 0,
+        "step": "step_184"
+      }
+    ],
+    [
+      {
+        "reward": 20.849818156376323,
+        "pop_num": 0,
+        "step": "step_185"
+      }
+    ],
+    [
+      {
+        "reward": 21.913084230685502,
+        "pop_num": 0,
+        "step": "step_186"
+      }
+    ],
+    [
+      {
+        "reward": 24.437020043391325,
+        "pop_num": 0,
+        "step": "step_187"
+      }
+    ],
+    [
+      {
+        "reward": 16.364462714382668,
+        "pop_num": 0,
+        "step": "step_188"
+      }
+    ],
+    [
+      {
+        "reward": 19.533879313610544,
+        "pop_num": 0,
+        "step": "step_189"
+      }
+    ],
+    [
+      {
+        "reward": 18.372316875562436,
+        "pop_num": 0,
+        "step": "step_190"
+      }
+    ],
+    [
+      {
+        "reward": 22.269351307864046,
+        "pop_num": 0,
+        "step": "step_191"
+      }
+    ],
+    [
+      {
+        "reward": 21.810852597321585,
+        "pop_num": 0,
+        "step": "step_192"
+      }
+    ],
+    [
+      {
+        "reward": 23.472872576713705,
+        "pop_num": 0,
+        "step": "step_193"
+      }
+    ],
+    [
+      {
+        "reward": 21.831631657595366,
+        "pop_num": 0,
+        "step": "step_194"
+      }
+    ],
+    [
+      {
+        "reward": 2.419804046309246,
+        "pop_num": 0,
+        "step": "step_195"
+      }
+    ],
+    [
+      {
+        "reward": -4.102443543313371,
+        "pop_num": 0,
+        "step": "step_196"
+      }
+    ],
+    [
+      {
+        "reward": 23.078551755050285,
+        "pop_num": 0,
+        "step": "step_197"
+      }
+    ],
+    [
+      {
+        "reward": 19.629045242624056,
+        "pop_num": 0,
+        "step": "step_198"
+      }
+    ],
+    [
+      {
+        "reward": 22.418754564165354,
+        "pop_num": 0,
+        "step": "step_199"
+      }
+    ]
+  ],
+  "best_reward_ever": 24.437020043391325,
+  "best_policy_ever": "import numpy as np\n\nclass Policy():\n    def __init__(self, state_dims, action_dims):\n        self.state_dims = state_dims\n        self.action_dims = action_dims\n        self.prev_position = 0.0\n        self.integration = np.zeros(2)\n        self.kp = 1.2\n        self.ki = 0.1\n        self.kd = 0.1\n        self.target_velocity = 0.8\n        self.prev_error = np.zeros(2)\n        self.prev_velocity = np.zeros(2)\n        self.integral_clamp = 2.0\n        self.max_action = 1.0\n        self.prev_actions = np.zeros((5, 2))\n        self.step_count = 0\n        self.angle_integral = np.zeros(2)\n        self.angle_integral_clamp = 1.0\n        self.velocity_history = np.zeros(5)\n        self.angle_history = np.zeros((5, 2))\n        \n    def __call__(self, state):\n        # Extract relevant state components\n        position = state[0]\n        velocity_x = state[3]\n        velocity_y = state[4]\n        angular_velocity = state[5]\n        rotor1_angle = state[1]\n        rotor2_angle = state[2]\n        \n        # Calculate error for velocity control\n        error = self.target_velocity - velocity_x\n        \n        # PID control for each motor with better tuning\n        action1 = self.kp * error\n        action2 = self.kp * error\n        \n        # Add integral term\n        self.integration[0] += error * 0.04  # dt = 0.04\n        self.integration[1] += error * 0.04\n        \n        # Clamp integration to prevent windup\n        self.integration[0] = np.clip(self.integration[0], -self.integral_clamp, self.integral_clamp)\n        self.integration[1] = np.clip(self.integration[1], -self.integral_clamp, self.integral_clamp)\n        \n        action1 += self.ki * self.integration[0]\n        action2 += self.ki * self.integration[1]\n        \n        # Add derivative term\n        derivative1 = (error - self.prev_error[0]) / 0.04\n        derivative2 = (error - self.prev_error[1]) / 0.04\n        \n        action1 -= self.kd * derivative1\n        action2 -= self.kd * derivative2\n        \n        # Additional feedback based on angular velocity and rotor angles\n        angular_feedback = 0.05 * angular_velocity\n        action1 -= angular_feedback\n        action2 += angular_feedback\n        \n        # Feedback based on rotor angles to maintain swimming motion\n        angle_feedback = 0.03 * (rotor1_angle + rotor2_angle)\n        action1 -= angle_feedback\n        action2 += angle_feedback\n        \n        # Add some bias to maintain forward motion\n        action1 += 0.12\n        action2 += 0.12\n        \n        # Adaptive action scaling based on velocity\n        if velocity_x > 0.7:\n            action1 *= 0.85\n            action2 *= 0.85\n        elif velocity_x < 0.3:\n            action1 *= 1.1\n            action2 *= 1.1\n            \n        # Add anti-windup based on previous actions\n        action1 += 0.02 * (self.prev_actions[-1, 0] - self.prev_actions[-2, 0])\n        action2 += 0.02 * (self.prev_actions[-1, 1] - self.prev_actions[-2, 1])\n        \n        # Add angle-based integral feedback\n        self.angle_integral[0] += rotor1_angle * 0.04\n        self.angle_integral[1] += rotor2_angle * 0.04\n        \n        self.angle_integral[0] = np.clip(self.angle_integral[0], -self.angle_integral_clamp, self.angle_integral_clamp)\n        self.angle_integral[1] = np.clip(self.angle_integral[1], -self.angle_integral_clamp, self.angle_integral_clamp)\n        \n        action1 -= 0.01 * self.angle_integral[0]\n        action2 -= 0.01 * self.angle_integral[1]\n        \n        # Velocity-based action adjustment\n        self.velocity_history[:-1] = self.velocity_history[1:]\n        self.velocity_history[-1] = velocity_x\n        if np.std(self.velocity_history) < 0.01 and velocity_x > 0.4:\n            action1 += 0.05\n            action2 += 0.05\n            \n        # Angle-based action adjustment\n        self.angle_history[:-1] = self.angle_history[1:]\n        self.angle_history[-1] = [rotor1_angle, rotor2_angle]\n        angle_diff = np.mean(np.diff(self.angle_history[:, 0])) + np.mean(np.diff(self.angle_history[:, 1]))\n        if abs(angle_diff) < 0.05 and velocity_x > 0.5:\n            action1 += 0.03\n            action2 += 0.03\n            \n        # Clip to valid range\n        action1 = np.clip(action1, -self.max_action, self.max_action)\n        action2 = np.clip(action2, -self.max_action, self.max_action)\n        \n        # Store previous values\n        self.prev_error[0] = error\n        self.prev_error[1] = error\n        self.prev_actions[:-1] = self.prev_actions[1:]\n        self.prev_actions[-1] = [action1, action2]\n        \n        # Return as array with correct dimensions\n        return np.array([action1, action2])",
+  "best_policy_info": {
+    "step": "step_187",
+    "score": 24.437020043391325,
+    "best_episode": 30.8193578933263,
+    "origin": "refine_from_refine_from_refine_from_refine_from_refine_from_init_0"
+  },
+  "langprop_config": {
+    "n_initial": 10,
+    "n_steps": 200,
+    "bank_size": 10,
+    "uses_visual_feedback": false,
+    "search_strategy": "single-lineage sequential refinement"
+  },
+  "timestamp": "2026-07-09 18:34:21"
+}

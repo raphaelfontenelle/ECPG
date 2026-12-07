@@ -1,0 +1,1384 @@
+{
+  "method": "LangProp",
+  "environment": "HalfCheetah-v5",
+  "run": 16,
+  "generation": 199,
+  "population_idx": 0,
+  "iteration": 0,
+  "all_generations": [
+    [
+      {
+        "reward": -597.636531349882,
+        "pop_num": 0,
+        "step": "init_1"
+      }
+    ],
+    [
+      {
+        "reward": -2170.184255850639,
+        "pop_num": 0,
+        "step": "init_2"
+      }
+    ],
+    [
+      {
+        "reward": -387.680002206195,
+        "pop_num": 0,
+        "step": "init_3"
+      }
+    ],
+    [
+      {
+        "reward": -2626.7846031408167,
+        "pop_num": 0,
+        "step": "init_5"
+      }
+    ],
+    [
+      {
+        "reward": -599.392336589571,
+        "pop_num": 0,
+        "step": "init_6"
+      }
+    ],
+    [
+      {
+        "reward": -1764.1659522278887,
+        "pop_num": 0,
+        "step": "init_8"
+      }
+    ],
+    [
+      {
+        "reward": -595.493564419054,
+        "pop_num": 0,
+        "step": "init_9"
+      }
+    ],
+    [
+      {
+        "reward": -435.9293035265645,
+        "pop_num": 0,
+        "step": "step_0"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_1"
+      }
+    ],
+    [
+      {
+        "reward": -411.24152005740086,
+        "pop_num": 0,
+        "step": "step_2"
+      }
+    ],
+    [
+      {
+        "reward": -280.24747645641503,
+        "pop_num": 0,
+        "step": "step_3"
+      }
+    ],
+    [
+      {
+        "reward": -1.666282848687638,
+        "pop_num": 0,
+        "step": "step_4"
+      }
+    ],
+    [
+      {
+        "reward": -134.72285882753943,
+        "pop_num": 0,
+        "step": "step_5"
+      }
+    ],
+    [
+      {
+        "reward": -337.58315080701755,
+        "pop_num": 0,
+        "step": "step_6"
+      }
+    ],
+    [
+      {
+        "reward": -52.12159244486051,
+        "pop_num": 0,
+        "step": "step_7"
+      }
+    ],
+    [
+      {
+        "reward": -6.321323340731084,
+        "pop_num": 0,
+        "step": "step_8"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_9"
+      }
+    ],
+    [
+      {
+        "reward": -439.57739917435134,
+        "pop_num": 0,
+        "step": "step_10"
+      }
+    ],
+    [
+      {
+        "reward": -0.05136709534689268,
+        "pop_num": 0,
+        "step": "step_11"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_12"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_13"
+      }
+    ],
+    [
+      {
+        "reward": -323.1813449848318,
+        "pop_num": 0,
+        "step": "step_14"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_15"
+      }
+    ],
+    [
+      {
+        "reward": -0.05136709534689268,
+        "pop_num": 0,
+        "step": "step_16"
+      }
+    ],
+    [
+      {
+        "reward": -0.05136709534689268,
+        "pop_num": 0,
+        "step": "step_17"
+      }
+    ],
+    [
+      {
+        "reward": -1.0226323066827179,
+        "pop_num": 0,
+        "step": "step_18"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_19"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_20"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_21"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_22"
+      }
+    ],
+    [
+      {
+        "reward": -0.05136709534689268,
+        "pop_num": 0,
+        "step": "step_23"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_24"
+      }
+    ],
+    [
+      {
+        "reward": -177.25625956702228,
+        "pop_num": 0,
+        "step": "step_25"
+      }
+    ],
+    [
+      {
+        "reward": -0.5967430319295964,
+        "pop_num": 0,
+        "step": "step_26"
+      }
+    ],
+    [
+      {
+        "reward": -386.7381862401875,
+        "pop_num": 0,
+        "step": "step_27"
+      }
+    ],
+    [
+      {
+        "reward": -0.05136709534689268,
+        "pop_num": 0,
+        "step": "step_28"
+      }
+    ],
+    [
+      {
+        "reward": -0.05136709534689268,
+        "pop_num": 0,
+        "step": "step_29"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_30"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_31"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_32"
+      }
+    ],
+    [
+      {
+        "reward": -0.05136709534689268,
+        "pop_num": 0,
+        "step": "step_33"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_34"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_35"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_36"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_37"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_38"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_39"
+      }
+    ],
+    [
+      {
+        "reward": -262.4911345350461,
+        "pop_num": 0,
+        "step": "step_40"
+      }
+    ],
+    [
+      {
+        "reward": -376.40293336864386,
+        "pop_num": 0,
+        "step": "step_41"
+      }
+    ],
+    [
+      {
+        "reward": -0.32640136321619484,
+        "pop_num": 0,
+        "step": "step_42"
+      }
+    ],
+    [
+      {
+        "reward": -348.9432647406906,
+        "pop_num": 0,
+        "step": "step_43"
+      }
+    ],
+    [
+      {
+        "reward": -0.2568608319260167,
+        "pop_num": 0,
+        "step": "step_44"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_45"
+      }
+    ],
+    [
+      {
+        "reward": -0.05136709534689268,
+        "pop_num": 0,
+        "step": "step_46"
+      }
+    ],
+    [
+      {
+        "reward": -386.94345058333755,
+        "pop_num": 0,
+        "step": "step_47"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_48"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_49"
+      }
+    ],
+    [
+      {
+        "reward": -488.710000460509,
+        "pop_num": 0,
+        "step": "step_50"
+      }
+    ],
+    [
+      {
+        "reward": -0.12122223152574589,
+        "pop_num": 0,
+        "step": "step_51"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_52"
+      }
+    ],
+    [
+      {
+        "reward": -0.05136709534689268,
+        "pop_num": 0,
+        "step": "step_53"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_54"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_55"
+      }
+    ],
+    [
+      {
+        "reward": -276.3083959628167,
+        "pop_num": 0,
+        "step": "step_56"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_57"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_58"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_59"
+      }
+    ],
+    [
+      {
+        "reward": -1.5205372097436647,
+        "pop_num": 0,
+        "step": "step_60"
+      }
+    ],
+    [
+      {
+        "reward": -0.05136709534689268,
+        "pop_num": 0,
+        "step": "step_61"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_62"
+      }
+    ],
+    [
+      {
+        "reward": -1.1479956166832546,
+        "pop_num": 0,
+        "step": "step_63"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_64"
+      }
+    ],
+    [
+      {
+        "reward": -0.06459346749417759,
+        "pop_num": 0,
+        "step": "step_65"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_66"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_67"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_68"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_69"
+      }
+    ],
+    [
+      {
+        "reward": -0.05136709534689268,
+        "pop_num": 0,
+        "step": "step_70"
+      }
+    ],
+    [
+      {
+        "reward": -0.12122223152574589,
+        "pop_num": 0,
+        "step": "step_71"
+      }
+    ],
+    [
+      {
+        "reward": -358.1871030123049,
+        "pop_num": 0,
+        "step": "step_72"
+      }
+    ],
+    [
+      {
+        "reward": -336.74087490715806,
+        "pop_num": 0,
+        "step": "step_73"
+      }
+    ],
+    [
+      {
+        "reward": -0.05136709534689268,
+        "pop_num": 0,
+        "step": "step_74"
+      }
+    ],
+    [
+      {
+        "reward": -0.05136709534689268,
+        "pop_num": 0,
+        "step": "step_75"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_76"
+      }
+    ],
+    [
+      {
+        "reward": -0.2568455960093336,
+        "pop_num": 0,
+        "step": "step_77"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_78"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_79"
+      }
+    ],
+    [
+      {
+        "reward": -0.05136709534689268,
+        "pop_num": 0,
+        "step": "step_80"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_81"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_82"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_83"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_84"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_85"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_86"
+      }
+    ],
+    [
+      {
+        "reward": -314.8166673994422,
+        "pop_num": 0,
+        "step": "step_87"
+      }
+    ],
+    [
+      {
+        "reward": -0.05136709534689268,
+        "pop_num": 0,
+        "step": "step_88"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_89"
+      }
+    ],
+    [
+      {
+        "reward": -390.8796732324874,
+        "pop_num": 0,
+        "step": "step_90"
+      }
+    ],
+    [
+      {
+        "reward": -1.149810521214679,
+        "pop_num": 0,
+        "step": "step_91"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_92"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_93"
+      }
+    ],
+    [
+      {
+        "reward": -296.5734528633037,
+        "pop_num": 0,
+        "step": "step_94"
+      }
+    ],
+    [
+      {
+        "reward": -0.05136709534689268,
+        "pop_num": 0,
+        "step": "step_95"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_96"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_97"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_98"
+      }
+    ],
+    [
+      {
+        "reward": -0.05136709534689268,
+        "pop_num": 0,
+        "step": "step_99"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_100"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_101"
+      }
+    ],
+    [
+      {
+        "reward": -1.1480185667156526,
+        "pop_num": 0,
+        "step": "step_102"
+      }
+    ],
+    [
+      {
+        "reward": -322.89731329141506,
+        "pop_num": 0,
+        "step": "step_103"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_104"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_105"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_106"
+      }
+    ],
+    [
+      {
+        "reward": -0.05136709534689268,
+        "pop_num": 0,
+        "step": "step_107"
+      }
+    ],
+    [
+      {
+        "reward": -0.05136709534689268,
+        "pop_num": 0,
+        "step": "step_108"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_109"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756929359699945,
+        "pop_num": 0,
+        "step": "step_110"
+      }
+    ],
+    [
+      {
+        "reward": -0.05031703920419977,
+        "pop_num": 0,
+        "step": "step_111"
+      }
+    ],
+    [
+      {
+        "reward": -0.0665970674124844,
+        "pop_num": 0,
+        "step": "step_112"
+      }
+    ],
+    [
+      {
+        "reward": -0.8966295565615277,
+        "pop_num": 0,
+        "step": "step_113"
+      }
+    ],
+    [
+      {
+        "reward": -0.06833668628303823,
+        "pop_num": 0,
+        "step": "step_114"
+      }
+    ],
+    [
+      {
+        "reward": -0.05971530481087876,
+        "pop_num": 0,
+        "step": "step_115"
+      }
+    ],
+    [
+      {
+        "reward": -0.05018234543456499,
+        "pop_num": 0,
+        "step": "step_116"
+      }
+    ],
+    [
+      {
+        "reward": -0.16696395065390332,
+        "pop_num": 0,
+        "step": "step_117"
+      }
+    ],
+    [
+      {
+        "reward": -0.05345672863761917,
+        "pop_num": 0,
+        "step": "step_118"
+      }
+    ],
+    [
+      {
+        "reward": -0.1899528184427527,
+        "pop_num": 0,
+        "step": "step_119"
+      }
+    ],
+    [
+      {
+        "reward": 0.40807725771225045,
+        "pop_num": 0,
+        "step": "step_120"
+      }
+    ],
+    [
+      {
+        "reward": -503.85741037246373,
+        "pop_num": 0,
+        "step": "step_121"
+      }
+    ],
+    [
+      {
+        "reward": 0.5241785663631731,
+        "pop_num": 0,
+        "step": "step_122"
+      }
+    ],
+    [
+      {
+        "reward": 0.12322730422835239,
+        "pop_num": 0,
+        "step": "step_123"
+      }
+    ],
+    [
+      {
+        "reward": 0.3319665228867634,
+        "pop_num": 0,
+        "step": "step_124"
+      }
+    ],
+    [
+      {
+        "reward": -0.6843105662503357,
+        "pop_num": 0,
+        "step": "step_125"
+      }
+    ],
+    [
+      {
+        "reward": -0.3334446917991263,
+        "pop_num": 0,
+        "step": "step_126"
+      }
+    ],
+    [
+      {
+        "reward": 0.5494337159504482,
+        "pop_num": 0,
+        "step": "step_128"
+      }
+    ],
+    [
+      {
+        "reward": 0.5494337159504482,
+        "pop_num": 0,
+        "step": "step_129"
+      }
+    ],
+    [
+      {
+        "reward": -0.5370633559813182,
+        "pop_num": 0,
+        "step": "step_130"
+      }
+    ],
+    [
+      {
+        "reward": -0.11657446595676196,
+        "pop_num": 0,
+        "step": "step_132"
+      }
+    ],
+    [
+      {
+        "reward": -0.1510524000250978,
+        "pop_num": 0,
+        "step": "step_133"
+      }
+    ],
+    [
+      {
+        "reward": -0.18457138944033227,
+        "pop_num": 0,
+        "step": "step_134"
+      }
+    ],
+    [
+      {
+        "reward": -0.21225848893177368,
+        "pop_num": 0,
+        "step": "step_135"
+      }
+    ],
+    [
+      {
+        "reward": -542.3742834162842,
+        "pop_num": 0,
+        "step": "step_137"
+      }
+    ],
+    [
+      {
+        "reward": -0.3360088269517181,
+        "pop_num": 0,
+        "step": "step_138"
+      }
+    ],
+    [
+      {
+        "reward": -0.0633362979472,
+        "pop_num": 0,
+        "step": "step_139"
+      }
+    ],
+    [
+      {
+        "reward": -0.1510524000250978,
+        "pop_num": 0,
+        "step": "step_141"
+      }
+    ],
+    [
+      {
+        "reward": -0.24094997579411967,
+        "pop_num": 0,
+        "step": "step_142"
+      }
+    ],
+    [
+      {
+        "reward": 0.5494337159504482,
+        "pop_num": 0,
+        "step": "step_143"
+      }
+    ],
+    [
+      {
+        "reward": -0.4921386984881043,
+        "pop_num": 0,
+        "step": "step_145"
+      }
+    ],
+    [
+      {
+        "reward": -0.4523693713122965,
+        "pop_num": 0,
+        "step": "step_146"
+      }
+    ],
+    [
+      {
+        "reward": -0.1615028121251166,
+        "pop_num": 0,
+        "step": "step_147"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_148"
+      }
+    ],
+    [
+      {
+        "reward": 0.5158073105052657,
+        "pop_num": 0,
+        "step": "step_149"
+      }
+    ],
+    [
+      {
+        "reward": -0.2322570430623793,
+        "pop_num": 0,
+        "step": "step_150"
+      }
+    ],
+    [
+      {
+        "reward": -0.0633362979472,
+        "pop_num": 0,
+        "step": "step_151"
+      }
+    ],
+    [
+      {
+        "reward": -0.0633362979472,
+        "pop_num": 0,
+        "step": "step_152"
+      }
+    ],
+    [
+      {
+        "reward": -0.18371311946722899,
+        "pop_num": 0,
+        "step": "step_153"
+      }
+    ],
+    [
+      {
+        "reward": -0.1599533526291809,
+        "pop_num": 0,
+        "step": "step_154"
+      }
+    ],
+    [
+      {
+        "reward": -0.30266850430319076,
+        "pop_num": 0,
+        "step": "step_155"
+      }
+    ],
+    [
+      {
+        "reward": -0.22895120874113348,
+        "pop_num": 0,
+        "step": "step_156"
+      }
+    ],
+    [
+      {
+        "reward": 0.018458422682466256,
+        "pop_num": 0,
+        "step": "step_157"
+      }
+    ],
+    [
+      {
+        "reward": -0.3360088269517181,
+        "pop_num": 0,
+        "step": "step_158"
+      }
+    ],
+    [
+      {
+        "reward": -0.11657446595676196,
+        "pop_num": 0,
+        "step": "step_159"
+      }
+    ],
+    [
+      {
+        "reward": -0.1798621220492168,
+        "pop_num": 0,
+        "step": "step_163"
+      }
+    ],
+    [
+      {
+        "reward": -0.6023017548695195,
+        "pop_num": 0,
+        "step": "step_164"
+      }
+    ],
+    [
+      {
+        "reward": -0.11657446595676196,
+        "pop_num": 0,
+        "step": "step_166"
+      }
+    ],
+    [
+      {
+        "reward": -0.4523693713122965,
+        "pop_num": 0,
+        "step": "step_167"
+      }
+    ],
+    [
+      {
+        "reward": 0.16874046266849274,
+        "pop_num": 0,
+        "step": "step_168"
+      }
+    ],
+    [
+      {
+        "reward": -0.3360088269517181,
+        "pop_num": 0,
+        "step": "step_169"
+      }
+    ],
+    [
+      {
+        "reward": -0.11657446595676196,
+        "pop_num": 0,
+        "step": "step_170"
+      }
+    ],
+    [
+      {
+        "reward": -0.08163281315555375,
+        "pop_num": 0,
+        "step": "step_171"
+      }
+    ],
+    [
+      {
+        "reward": -0.3360088269517181,
+        "pop_num": 0,
+        "step": "step_172"
+      }
+    ],
+    [
+      {
+        "reward": -0.4523693713122965,
+        "pop_num": 0,
+        "step": "step_173"
+      }
+    ],
+    [
+      {
+        "reward": -0.11657446595676196,
+        "pop_num": 0,
+        "step": "step_174"
+      }
+    ],
+    [
+      {
+        "reward": -0.0633362979472,
+        "pop_num": 0,
+        "step": "step_175"
+      }
+    ],
+    [
+      {
+        "reward": -0.35472974453467576,
+        "pop_num": 0,
+        "step": "step_176"
+      }
+    ],
+    [
+      {
+        "reward": -0.1510524000250978,
+        "pop_num": 0,
+        "step": "step_177"
+      }
+    ],
+    [
+      {
+        "reward": 1.4355193662394403,
+        "pop_num": 0,
+        "step": "step_178"
+      }
+    ],
+    [
+      {
+        "reward": 1.4936365978539228,
+        "pop_num": 0,
+        "step": "step_179"
+      }
+    ],
+    [
+      {
+        "reward": 2.088319468167537,
+        "pop_num": 0,
+        "step": "step_180"
+      }
+    ],
+    [
+      {
+        "reward": 1.4936365978539228,
+        "pop_num": 0,
+        "step": "step_181"
+      }
+    ],
+    [
+      {
+        "reward": -1.9665604395306784,
+        "pop_num": 0,
+        "step": "step_183"
+      }
+    ],
+    [
+      {
+        "reward": -0.1598687988940483,
+        "pop_num": 0,
+        "step": "step_184"
+      }
+    ],
+    [
+      {
+        "reward": -1.9665604395306784,
+        "pop_num": 0,
+        "step": "step_186"
+      }
+    ],
+    [
+      {
+        "reward": -1.9665604395306784,
+        "pop_num": 0,
+        "step": "step_187"
+      }
+    ],
+    [
+      {
+        "reward": -1.9665604395306784,
+        "pop_num": 0,
+        "step": "step_188"
+      }
+    ],
+    [
+      {
+        "reward": -0.05136709534689268,
+        "pop_num": 0,
+        "step": "step_189"
+      }
+    ],
+    [
+      {
+        "reward": -11.802972154070348,
+        "pop_num": 0,
+        "step": "step_190"
+      }
+    ],
+    [
+      {
+        "reward": 2.088319468167537,
+        "pop_num": 0,
+        "step": "step_191"
+      }
+    ],
+    [
+      {
+        "reward": -1.9665604395306784,
+        "pop_num": 0,
+        "step": "step_192"
+      }
+    ],
+    [
+      {
+        "reward": -11.802972154070348,
+        "pop_num": 0,
+        "step": "step_194"
+      }
+    ],
+    [
+      {
+        "reward": -0.7894596356735699,
+        "pop_num": 0,
+        "step": "step_195"
+      }
+    ],
+    [
+      {
+        "reward": 2.0883194681675334,
+        "pop_num": 0,
+        "step": "step_196"
+      }
+    ],
+    [
+      {
+        "reward": -0.21756936864374493,
+        "pop_num": 0,
+        "step": "step_197"
+      }
+    ],
+    [
+      {
+        "reward": -0.1598687988940483,
+        "pop_num": 0,
+        "step": "step_198"
+      }
+    ]
+  ],
+  "best_reward_ever": 2.088319468167537,
+  "best_policy_ever": "import numpy as np\n\nclass Policy():\n    def __init__(self, state_dims, action_dims):\n        self.state_dims = state_dims\n        self.action_dims = action_dims\n        self.prev_action = np.zeros(6)\n        self.integral = np.zeros(6)\n        self.kp = np.array([25.0, 25.0, 25.0, 25.0, 25.0, 25.0])\n        self.ki = np.array([3.0, 3.0, 3.0, 3.0, 3.0, 3.0])\n        self.kd = np.array([12.0, 12.0, 12.0, 12.0, 12.0, 12.0])\n        self.dt = 0.05\n        self.prev_rootx = 0.0\n        self.max_velocity = 0.0\n        self.velocity_history = []\n        self.stability_counter = 0\n        self.stable_threshold = 5\n        self.prev_error = np.zeros(6)\n        self.adaptation_counter = 0\n        self.adaptation_threshold = 10\n        self.learning_rate = 0.01\n        self.target_velocity = 0.0\n        self.velocity_integral = 0.0\n        self.prev_velocity = 0.0\n        self.velocity_derivative = 0.0\n        self.stable_count = 0\n        self.max_stable_count = 100\n        self.min_velocity = 0.1\n        self.max_velocity_limit = 5.0\n        self.control_effort = 0.0\n        self.prev_velocity_history = []\n        self.velocity_window = 5\n        self.gait_phase = 0.0\n        self.gait_frequency = 2.0\n        self.foot_contact = np.zeros(4)\n        self.prev_foot_contact = np.zeros(4)\n        self.contact_threshold = 0.05\n        self.stance_duration = np.zeros(4)\n        self.stance_counter = np.zeros(4)\n        self.max_stance_duration = 10\n        self.balance_adjustment = np.zeros(6)\n        self.balance_gain = 0.6\n        self.velocity_gain = 0.4\n        self.orientation_gain = 0.3\n        self.feedback_gain = 0.15\n        self.prev_orientation = 0.0\n        self.orientation_integral = 0.0\n        self.prev_velocity_history = []\n        self.velocity_window = 5\n        self.velocity_filter = []\n        self.acceleration = 0.0\n        self.prev_acceleration = 0.0\n        self.velocity_error_integral = 0.0\n        self.max_velocity_error_integral = 10.0\n        self.min_velocity_error_integral = -10.0\n        self.adaptive_gain_factor = 1.0\n        self.stability_window = 10\n        self.stability_count = 0\n        self.prev_velocity_window = []\n        self.velocity_stability_threshold = 0.05\n        self.stable_velocity_count = 0\n        self.max_stable_velocity_count = 10\n        self.max_stability_count = 20\n        self.trajectory_tracking = np.zeros(6)\n        self.trajectory_gain = 0.1\n        self.damping_factor = 0.8\n        self.feedforward_gain = 0.2\n        self.gait_pattern = np.array([0.0, 0.5, 1.0, 0.5])\n        self.gait_counter = 0\n        self.gait_cycle = 4\n        self.balance_integral = np.zeros(3)\n        self.balance_integral_limit = 1.0\n        self.balance_derivative = np.zeros(3)\n        self.balance_derivative_gain = 0.1\n        self.stance_gain = 0.3\n        self.stance_threshold = 0.02\n        self.stance_counter = np.zeros(4)\n        self.stance_duration = np.zeros(4)\n        self.stance_limit = 10\n        self.velocity_error_history = []\n        self.max_velocity_error_history = 10\n        self.prev_velocity_error = 0.0\n        \n    def __call__(self, state):\n        # Extract state components\n        rootx = state[0]\n        rooty = state[1]\n        bthigh = state[2]\n        bshin = state[3]\n        bfoot = state[4]\n        fthigh = state[5]\n        fshin = state[6]\n        ffoot = state[7]\n        rootvx = state[8]\n        rootvz = state[9]\n        rootvy = state[10]\n        bthigh_vel = state[11]\n        bshin_vel = state[12]\n        bfoot_vel = state[13]\n        fthigh_vel = state[14]\n        fshin_vel = state[15]\n        ffoot_vel = state[16]\n        \n        # Calculate forward velocity\n        dx = rootx - self.prev_rootx\n        velocity = dx / self.dt\n        self.prev_rootx = rootx\n        \n        # Velocity filtering\n        self.velocity_filter.append(velocity)\n        if len(self.velocity_filter) > self.velocity_window:\n            self.velocity_filter.pop(0)\n        filtered_velocity = np.mean(self.velocity_filter) if len(self.velocity_filter) > 0 else 0.0\n        \n        # Acceleration calculation\n        self.acceleration = (filtered_velocity - self.prev_velocity) / self.dt\n        self.prev_velocity = filtered_velocity\n        \n        # Velocity derivative\n        self.velocity_derivative = (velocity - self.prev_velocity) / self.dt\n        \n        # Keep track of velocity for stability assessment\n        self.velocity_history.append(velocity)\n        if len(self.velocity_history) > self.velocity_window:\n            self.velocity_history.pop(0)\n            \n        # Stability assessment\n        avg_velocity = np.mean(self.velocity_history) if len(self.velocity_history) > 0 else 0\n        if abs(velocity - avg_velocity) < 0.1 and velocity > 0.5:\n            self.stability_counter += 1\n        else:\n            self.stability_counter = 0\n            \n        # Adaptive gains based on performance\n        if velocity > self.max_velocity:\n            self.max_velocity = velocity\n        elif velocity < self.max_velocity * 0.8:\n            # Reduce gains if performance drops\n            self.kp *= 0.95\n            self.ki *= 0.95\n            self.kd *= 0.95\n            \n        # Increase gains if stable and improving\n        if self.stability_counter > self.stable_threshold and velocity > 1.0:\n            self.kp = np.minimum(self.kp * 1.02, 40.0)\n            self.ki = np.minimum(self.ki * 1.02, 8.0)\n            self.kd = np.minimum(self.kd * 1.02, 25.0)\n        \n        # Gait phase calculation for better coordination\n        self.gait_phase += self.gait_frequency * self.dt\n        if self.gait_phase > 2 * np.pi:\n            self.gait_phase -= 2 * np.pi\n            \n        # Target angles for maintaining forward motion and balance\n        target_bthigh = -0.3 * np.sin(rooty) - 0.1 * rootvy - 0.05 * velocity\n        target_bshin = 0.4 * np.sin(rooty) - 0.1 * rootvy - 0.05 * velocity\n        target_bfoot = 0.2 * np.sin(rooty) - 0.1 * rootvy - 0.05 * velocity\n        target_fthigh = 0.4 * np.sin(rooty) + 0.1 * rootvy + 0.05 * velocity\n        target_fshin = -0.4 * np.sin(rooty) + 0.1 * rootvy + 0.05 * velocity\n        target_ffoot = -0.2 * np.sin(rooty) + 0.1 * rootvy + 0.05 * velocity\n        \n        # Add gait-based adjustments for better coordination\n        target_bthigh += 0.1 * np.sin(self.gait_phase)\n        target_bshin += 0.1 * np.sin(self.gait_phase + np.pi/2)\n        target_bfoot += 0.1 * np.sin(self.gait_phase + np.pi)\n        target_fthigh += 0.1 * np.sin(self.gait_phase + np.pi/2)\n        target_fshin += 0.1 * np.sin(self.gait_phase + np.pi)\n        target_ffoot += 0.1 * np.sin(self.gait_phase + 3*np.pi/2)\n        \n        # Add some feedforward terms to improve tracking\n        target_bthigh += 0.1 * rootvx\n        target_bshin += 0.1 * rootvx\n        target_bfoot += 0.1 * rootvx\n        target_fthigh += 0.1 * rootvx\n        target_fshin += 0.1 * rootvx\n        target_ffoot += 0.1 * rootvx\n        \n        # Add velocity-based adjustments\n        target_bthigh += 0.05 * velocity\n        target_bshin += 0.05 * velocity\n        target_bfoot += 0.05 * velocity\n        target_fthigh += 0.05 * velocity\n        target_fshin += 0.05 * velocity\n        target_ffoot += 0.05 * velocity\n        \n        # Add velocity tracking for better adaptation\n        self.velocity_integral += (velocity - self.target_velocity) * self.dt\n        self.target_velocity = 0.8 * self.target_velocity + 0.2 * velocity\n        \n        # Add integral term to target angles for better tracking\n        target_bthigh += 0.02 * self.velocity_integral\n        target_bshin += 0.02 * self.velocity_integral\n        target_bfoot += 0.02 * self.velocity_integral\n        target_fthigh += 0.02 * self.velocity_integral\n        target_fshin += 0.02 * self.velocity_integral\n        target_ffoot += 0.02 * self.velocity_integral\n        \n        # Add derivative term for better response\n        target_bthigh += 0.05 * self.velocity_derivative\n        target_bshin += 0.05 * self.velocity_derivative\n        target_bfoot += 0.05 * self.velocity_derivative\n        target_fthigh += 0.05 * self.velocity_derivative\n        target_fshin += 0.05 * self.velocity_derivative\n        target_ffoot += 0.05 * self.velocity_derivative\n        \n        # Add more sophisticated angle adjustments based on body dynamics\n        target_bthigh += 0.02 * np.sin(2 * rooty)\n        target_bshin += 0.02 * np.sin(2 * rooty)\n        target_bfoot += 0.02 * np.sin(2 * rooty)\n        target_fthigh += 0.02 * np.sin(2 * rooty)\n        target_fshin += 0.02 * np.sin(2 * rooty)\n        target_ffoot += 0.02 * np.sin(2 * rooty)\n        \n        # Add balance adjustments\n        balance_adjustment = self.balance_gain * (rooty - self.prev_orientation)\n        self.orientation_integral += (rooty - self.prev_orientation) * self.dt\n        balance_adjustment += self.orientation_integral * 0.1\n        \n        target_bthigh += balance_adjustment * 0.5\n        target_bshin += balance_adjustment * 0.3\n        target_bfoot += balance_adjustment * 0.1\n        target_fthigh += balance_adjustment * 0.5\n        target_fshin += balance_adjustment * 0.3\n        target_ffoot += balance_adjustment * 0.1\n        \n        self.prev_orientation = rooty\n        \n        # Calculate errors\n        error_bthigh = target_bthigh - bthigh\n        error_bshin = target_bshin - bshin\n        error_bfoot = target_bfoot - bfoot\n        error_fthigh = target_fthigh - fthigh\n        error_fshin = target_fshin - fshin\n        error_ffoot = target_ffoot - ffoot\n        \n        # PID control with anti-windup\n        action = np.zeros(6)\n        action[0] = self.kp[0] * error_bthigh + self.ki[0] * self.integral[0] + self.kd[0] * bthigh_vel\n        action[1] = self.kp[1] * error_bshin + self.ki[1] * self.integral[1] + self.kd[1] * bshin_vel\n        action[2] = self.kp[2] * error_bfoot + self.ki[2] * self.integral[2] + self.kd[2] * bfoot_vel\n        action[3] = self.kp[3] * error_fthigh + self.ki[3] * self.integral[3] + self.kd[3] * fthigh_vel\n        action[4] = self.kp[4] * error_fshin + self.ki[4] * self.integral[4] + self.kd[4] * fshin_vel\n        action[5] = self.kp[5] * error_ffoot + self.ki[5] * self.integral[5] + self.kd[5] * ffoot_vel\n        \n        # Update integral terms with anti-windup\n        self.integral[0] += error_bthigh * self.dt\n        self.integral[1] += error_bshin * self.dt\n        self.integral[2] += error_bfoot * self.dt\n        self.integral[3] += error_fthigh * self.dt\n        self.integral[4] += error_fshin * self.dt\n        self.integral[5] += error_ffoot * self.dt\n        \n        # Clamp integral terms to prevent windup\n        for i in range(6):\n            self.integral[i] = np.clip(self.integral[i], -10.0, 10.0)\n        \n        # Add some damping to prevent oscillations\n        action = action * self.damping_factor + self.prev_action * (1 - self.damping_factor)\n        \n        # Add feedforward term for better tracking\n        action += self.feedforward_gain * (self.prev_action - self.prev_error)\n        \n        # Clip to valid range\n        action = np.clip(action, -1.0, 1.0)\n        \n        # Store previous action and error\n        self.prev_action = action\n        self.prev_error = np.array([error_bthigh, error_bshin, error_bfoot, error_fthigh, error_fshin, error_ffoot])\n        \n        return action",
+  "best_policy_info": {
+    "step": "step_180",
+    "score": 2.088319468167537,
+    "best_episode": 136.95941157656796,
+    "origin": "refine_from_refine_from_refine_from_refine_from_refine_from_refine_from_refine_from_refine_from_refine_from_refine_from_init_3"
+  },
+  "langprop_config": {
+    "n_initial": 10,
+    "n_steps": 200,
+    "bank_size": 10,
+    "uses_visual_feedback": false,
+    "search_strategy": "single-lineage sequential refinement"
+  },
+  "timestamp": "2026-07-13 08:14:35"
+}
